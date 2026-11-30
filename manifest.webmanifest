@@ -1,0 +1,18 @@
+{
+  "name": "MiniGram",
+  "short_name": "MiniGram",
+  "start_url": "/Monogram/",
+  "scope": "/Monogram/",
+  "display": "standalone",
+  "background_color": "#070b10",
+  "theme_color": "#0e151f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://2z66fwwgmt-blip.github.io/Monogram/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
