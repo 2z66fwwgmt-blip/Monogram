@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MiniGram</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0e151f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -45,6 +49,21 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Экран запуска (Splash) */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 100;
+      transition: opacity 0.28s ease;
+    }
+    #splash-screen.fade-out { opacity: 0; pointer-events: none; }
 
     /* Авторизация */
     #auth-screen {
@@ -119,7 +138,7 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s, opacity 0.15s, filter 0.15s;
+      transition: transform 0.12s, opacity 0.15s;
     }
 
     button:active { transform: scale(0.97); opacity: 0.92; }
@@ -173,10 +192,20 @@
       min-height: 14px;
     }
 
+    .net-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+      flex-shrink: 0;
+    }
+    .net-dot.offline { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.7); }
+
     .icon-btn {
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.18);
-      padding: 7px 10px;
+      padding: 7px 9px;
       border-radius: 12px;
       font-size: 12px;
       font-weight: 600;
@@ -261,7 +290,6 @@
       transition: background 0.15s;
     }
 
-    .chat-item:hover { background: rgba(255, 255, 255, 0.025); }
     .chat-item:active { background: #141f2e; }
 
     .avatar {
@@ -362,7 +390,7 @@
     .msg.other { background: var(--other-bg); border: 1px solid var(--border-subtle); border-bottom-left-radius: 5px; }
     .msg-author { font-size: 12px; color: #7dd3fc; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
     .msg-reply-quote { background: rgba(0, 0, 0, 0.26); border-left: 3px solid var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 12px; color: #bae6fd; margin-bottom: 5px; }
-    .msg-img { max-width: 245px; max-height: 265px; border-radius: 13px; display: block; margin-bottom: 5px; object-fit: cover; }
+    .msg-img { max-width: 245px; max-height: 265px; border-radius: 13px; display: block; margin-bottom: 5px; object-fit: cover; cursor: zoom-in; }
     .msg-audio { width: 220px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
     .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 10px; color: #cbd5e1; opacity: 0.78; margin-top: 3px; }
 
@@ -389,7 +417,6 @@
       padding: 2px 7px;
       font-size: 11px;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
     .tool-chip.active { background: rgba(56, 189, 248, 0.2); color: #fff; border-color: var(--accent); }
 
@@ -397,7 +424,7 @@
     #scroll-bottom-btn {
       position: absolute;
       right: 16px;
-      bottom: 114px;
+      bottom: 76px;
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -431,7 +458,6 @@
       white-space: nowrap;
       cursor: pointer;
     }
-    .quick-chip:active { border-color: var(--accent); color: #7dd3fc; }
 
     /* Плашка ответа / редактирования */
     #reply-banner {
@@ -476,7 +502,7 @@
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
-    /* Профиль и карточка собеседника */
+    /* Профиль и карточка собеседника/группы */
     #profile-view, #peer-view {
       display: flex;
       flex-direction: column;
@@ -508,16 +534,16 @@
     .admin-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .hint-box { font-size: 12px; color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); padding: 10px 12px; border-radius: 12px; line-height: 1.45; }
 
-    /* Модалка пересылки */
-    #forward-modal {
+    /* Модальные окна */
+    #forward-modal, #lightbox-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 50;
+      z-index: 60;
       padding: 16px;
     }
     .modal-card {
@@ -540,12 +566,20 @@
       font-weight: 700;
     }
     .modal-list { overflow-y: auto; }
+    #lightbox-img { max-width: 96vw; max-height: 88dvh; border-radius: 16px; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
   </style>
 </head>
 <body>
 
+  <!-- Экран запуска -->
+  <div id="splash-screen">
+    <div class="brand-logo">✈️</div>
+    <strong style="font-size:20px; letter-spacing:-0.3px;">MiniGram</strong>
+    <span style="font-size:12px; color:#94a3b8;">Загрузка чатов...</span>
+  </div>
+
   <!-- Авторизация -->
-  <div id="auth-screen">
+  <div id="auth-screen" class="hidden">
     <div class="brand-logo">✈️</div>
     <h2>MiniGram</h2>
     <div class="auth-sub">Мессенджер нового поколения</div>
@@ -562,8 +596,8 @@
     <!-- Список чатов -->
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
-        <h3>MiniGram</h3>
-        <div style="display:flex; gap:5px; align-items:center;">
+        <h3><span id="net-dot" class="net-dot" title="Статус сети"></span>MiniGram</h3>
+        <div style="display:flex; gap:4px; align-items:center;">
           <button class="icon-btn" onclick="openSavedMessages()">Избранное</button>
           <button class="icon-btn" onclick="openProfile()">Профиль</button>
           <button class="icon-btn" onclick="createDirectChat()">Личка</button>
@@ -588,7 +622,7 @@
     <div id="room-view" class="hidden">
       <div class="header">
         <button class="icon-btn ghost" onclick="closeChat()">← Назад</button>
-        <div style="min-width:0; flex:1; cursor:pointer;" onclick="openPeerFromHeader()">
+        <div style="min-width:0; flex:1; cursor:pointer;" onclick="openRoomInfo()">
           <h3 id="room-title">Чат</h3>
           <div id="typing-indicator" class="header-sub"></div>
         </div>
@@ -692,11 +726,11 @@
       </div>
     </div>
 
-    <!-- Просмотр профиля собеседника -->
+    <!-- Просмотр профиля собеседника или участников группы -->
     <div id="peer-view" class="hidden">
       <div class="header">
         <button class="icon-btn ghost" onclick="closePeerView()">← Назад</button>
-        <h3>Информация</h3>
+        <h3 id="peer-header-title">Информация</h3>
         <div style="width:52px;"></div>
       </div>
       <div class="profile-card">
@@ -705,9 +739,13 @@
           <div id="peer-display-name" class="profile-nick">@user</div>
         </div>
         <div id="peer-verify-box" class="verify-status">Обычный аккаунт</div>
-        <div>
+        <div id="peer-bio-wrap">
           <span class="field-label">О себе</span>
           <div id="peer-bio" class="bio-box">Пользователь пока ничего не написал о себе.</div>
+        </div>
+        <div id="group-members-wrap" class="hidden">
+          <span class="field-label">Участники группы</span>
+          <div id="group-members-list" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
         </div>
       </div>
     </div>
@@ -721,6 +759,11 @@
         </div>
         <div id="forward-chat-list" class="modal-list"></div>
       </div>
+    </div>
+
+    <!-- Просмотр фото на весь экран -->
+    <div id="lightbox-modal" class="hidden" onclick="closeLightbox()">
+      <img id="lightbox-img" src="" alt="full" />
     </div>
   </div>
 
@@ -776,11 +819,34 @@
       return (currentUser?.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
     }
 
+    function updateNetStatus() {
+      const dot = document.getElementById('net-dot');
+      if (dot) dot.classList.toggle('offline', !navigator.onLine);
+    }
+    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('offline', updateNetStatus);
+
+    function hideSplash() {
+      const splash = document.getElementById('splash-screen');
+      if (!splash) return;
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.classList.add('hidden'), 300);
+    }
+
     async function init() {
-      const { data: { session } } = await db.auth.getSession();
-      if (session) {
-        currentUser = session.user;
-        showApp();
+      updateNetStatus();
+      try {
+        const { data: { session } } = await db.auth.getSession();
+        if (session) {
+          currentUser = session.user;
+          await showApp();
+        } else {
+          document.getElementById('auth-screen').classList.remove('hidden');
+        }
+      } catch {
+        document.getElementById('auth-screen').classList.remove('hidden');
+      } finally {
+        hideSplash();
       }
     }
 
@@ -870,28 +936,74 @@
       document.getElementById('admin-verify-msg').textContent = '';
     }
 
-    function openPeerFromHeader() {
-      if (!currentChatMeta || currentChatMeta.isGroup || currentChatMeta.isSaved || !currentChatMeta.dmProfile) return;
-      const peer = profilesCache[currentChatMeta.dmProfile.id] || currentChatMeta.dmProfile;
+    async function openRoomInfo() {
+      if (!currentChatMeta || currentChatMeta.isSaved) return;
+
       document.getElementById('room-view').classList.add('hidden');
       document.getElementById('peer-view').classList.remove('hidden');
 
-      document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(peer.avatar_url, peer.username);
-      document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}`;
-      const vBox = document.getElementById('peer-verify-box');
-      if (peer.is_verified) {
-        vBox.className = 'verify-status ' + (peer.badge_type === 'gold' ? 'gold' : 'ok');
-        vBox.textContent = peer.badge_type === 'gold' ? 'Подтверждённый аккаунт (Gold)' : 'Подтверждённый аккаунт';
-      } else {
-        vBox.className = 'verify-status';
-        vBox.textContent = 'Пользователь MiniGram';
+      if (!currentChatMeta.isGroup && currentChatMeta.dmProfile) {
+        const peer = profilesCache[currentChatMeta.dmProfile.id] || currentChatMeta.dmProfile;
+        document.getElementById('peer-header-title').textContent = 'Профиль';
+        document.getElementById('peer-avatar').className = 'avatar lg';
+        document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(peer.avatar_url, peer.username);
+        document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}`;
+        const vBox = document.getElementById('peer-verify-box');
+        if (peer.is_verified) {
+          vBox.className = 'verify-status ' + (peer.badge_type === 'gold' ? 'gold' : 'ok');
+          vBox.textContent = peer.badge_type === 'gold' ? 'Подтверждённый аккаунт (Gold)' : 'Подтверждённый аккаунт';
+        } else {
+          vBox.className = 'verify-status';
+          vBox.textContent = 'Пользователь MiniGram';
+        }
+        document.getElementById('peer-bio-wrap').classList.remove('hidden');
+        document.getElementById('group-members-wrap').classList.add('hidden');
+        document.getElementById('peer-bio').textContent = peer.bio && peer.bio.trim() ? peer.bio : 'Пользователь пока ничего не написал о себе.';
+        return;
       }
-      document.getElementById('peer-bio').textContent = peer.bio && peer.bio.trim() ? peer.bio : 'Пользователь пока ничего не написал о себе.';
+
+      if (currentChatMeta.isGroup) {
+        await loadProfiles();
+        document.getElementById('peer-header-title').textContent = 'О группе';
+        document.getElementById('peer-avatar').className = 'avatar lg group-av';
+        document.getElementById('peer-avatar').textContent = (currentChatMeta.title || 'Г')[0].toUpperCase();
+        document.getElementById('peer-display-name').textContent = currentChatMeta.title;
+        document.getElementById('peer-verify-box').className = 'verify-status ok';
+        document.getElementById('peer-verify-box').textContent = 'Групповой чат MiniGram';
+        document.getElementById('peer-bio-wrap').classList.add('hidden');
+        document.getElementById('group-members-wrap').classList.remove('hidden');
+
+        const { data } = await db.from('chat_members').select('user_id').eq('chat_id', currentChatId);
+        const listEl = document.getElementById('group-members-list');
+        listEl.innerHTML = '';
+        (data || []).forEach(row => {
+          const p = profilesCache[row.user_id];
+          const name = p?.username || 'Участник';
+          const item = document.createElement('div');
+          item.style.cssText = 'display:flex; align-items:center; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:12px;';
+          item.innerHTML = `
+            <div class="avatar" style="width:36px; height:36px; border-radius:12px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
+            <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}</div>
+          `;
+          listEl.appendChild(item);
+        });
+      }
     }
 
     function closePeerView() {
       document.getElementById('peer-view').classList.add('hidden');
       document.getElementById('room-view').classList.remove('hidden');
+    }
+
+    function openLightbox(url) {
+      if (!url) return;
+      document.getElementById('lightbox-img').src = url;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.getElementById('lightbox-img').src = '';
     }
 
     async function uploadAvatar(e) {
@@ -1150,7 +1262,7 @@
       } else if (currentChatMeta.isGroup) {
         const { data } = await db.from('chat_members').select('user_id').eq('chat_id', currentChatId);
         const membersCount = (data || []).length;
-        document.getElementById('typing-indicator').textContent = `участников: ${membersCount} · сообщений: ${count}`;
+        document.getElementById('typing-indicator').textContent = `участников: ${membersCount} · тап по шапке — список`;
       } else {
         document.getElementById('typing-indicator').textContent = `сообщений: ${count} · тап по имени — профиль`;
       }
@@ -1505,7 +1617,7 @@
       if (/\.(webm|ogg|mp3|m4a|wav)(\?|$)/i.test(url)) {
         return `<audio class="msg-audio" controls src="${escapeHtml(url)}"></audio>`;
       }
-      return `<img class="msg-img" src="${escapeHtml(url)}" alt="media" />`;
+      return `<img class="msg-img" src="${escapeHtml(url)}" alt="media" onclick="openLightbox('${escapeHtml(url)}')" />`;
     }
 
     function renderMessage(msg) {
