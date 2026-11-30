@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MiniGram</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#090a0d" />
+  <meta name="theme-color" content="#07080a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,7 +13,7 @@
     :root {
       --bg-canvas: #07080a;
       --bg-surface: #0b0d11;
-      --bg-elevated: rgba(24, 27, 34, 0.86);
+      --bg-elevated: rgba(24, 27, 34, 0.88);
       --bg-card: #14171f;
       --bg-input: #1b202b;
       --border-subtle: rgba(255, 255, 255, 0.08);
@@ -26,7 +26,6 @@
       --text-secondary: #8e96a6;
       --danger: #ef4444;
       --success: #22c55e;
-      --freeze: #60a5fa;
     }
 
     * {
@@ -149,21 +148,22 @@
       position: relative;
     }
 
+    /* Чистая верхняя шапка */
     .header {
-      background: rgba(15, 17, 23, 0.88);
+      background: rgba(15, 17, 23, 0.9);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      padding: 11px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       z-index: 10;
     }
 
     .header h3 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.3px;
       white-space: nowrap;
@@ -171,7 +171,7 @@
       text-overflow: ellipsis;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .header-sub { font-size: 11px; color: #60a5fa; margin-top: 1px; min-height: 14px; }
@@ -186,21 +186,23 @@
     }
     .net-dot.offline { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.7); }
 
-    .pill-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #e2e8f0;
-      white-space: nowrap;
+    .compose-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      padding: 0;
+      background: var(--accent-grad);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+      flex-shrink: 0;
     }
-    .pill-btn.blue { background: var(--accent-grad); border: none; color: #fff; }
-    .pill-btn.admin-pill { background: rgba(234, 179, 8, 0.16); border-color: rgba(234, 179, 8, 0.4); color: #fde047; }
-    .pill-btn.red { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
-    .icon-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); padding: 7px 10px; border-radius: 14px; font-size: 12px; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
-    .icon-btn.ghost { background: none; border: none; padding: 6px 8px; font-size: 14px; color: #60a5fa; }
+
+    .icon-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); padding: 7px 11px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #e2e8f0; white-space: nowrap; }
+    .icon-btn.ghost { background: none; border: none; padding: 6px 8px; font-size: 15px; color: #60a5fa; }
     .icon-btn.red { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.28); color: #fca5a5; }
 
     /* Галочки и статусы */
@@ -234,7 +236,7 @@
       text-align: center;
     }
 
-    /* Поиск и фильтры как на референсе */
+    /* Поиск и вкладки */
     .search-wrap { padding: 10px 14px 6px; background: var(--bg-surface); }
     .search-input {
       border-radius: 999px;
@@ -271,8 +273,8 @@
       border-color: rgba(255, 255, 255, 0.14);
     }
 
-    /* Список чатов (круглые аватары + счётчики) */
-    #chat-list { flex: 1; overflow-y: auto; padding-bottom: 84px; }
+    /* Список чатов и контактов */
+    #chat-list, #contacts-list { flex: 1; overflow-y: auto; padding-bottom: 88px; }
     .chat-item {
       padding: 10px 14px;
       cursor: pointer;
@@ -301,7 +303,6 @@
 
     .avatar.group-av { background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%); }
     .avatar.saved-av { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-    .avatar.archive-av { background: #1e2330; color: #cbd5e1; font-size: 18px; }
     .avatar.lg { width: 92px; height: 92px; border-radius: 50%; font-size: 32px; margin: 0 auto; }
     .avatar img, .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -326,7 +327,7 @@
     .chat-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
     .chat-time { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
     .unread-pill {
-      background: #4b5563;
+      background: #3b82f6;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -339,31 +340,31 @@
       justify-content: center;
     }
 
-    /* Нижняя плавающая навигация как на скриншоте */
+    /* Нижний док-бар как в Telegram */
     #bottom-dock {
       position: absolute;
       left: 50%;
-      bottom: 14px;
+      bottom: 12px;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 440px;
-      background: rgba(24, 27, 35, 0.88);
+      width: calc(100% - 24px);
+      max-width: 460px;
+      background: rgba(24, 27, 35, 0.92);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 999px;
-      padding: 6px 10px;
+      padding: 6px 8px;
       display: flex;
       justify-content: space-around;
       align-items: center;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7);
       z-index: 20;
     }
 
     .dock-item {
       background: none;
       border: none;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       display: flex;
       flex-direction: column;
@@ -373,16 +374,17 @@
       font-weight: 600;
       color: #9ca3af;
       position: relative;
+      flex: 1;
     }
     .dock-item.active {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(59, 130, 246, 0.16);
       color: #60a5fa;
     }
     .dock-icon { font-size: 18px; line-height: 1; }
     .dock-count {
       position: absolute;
       top: 1px;
-      right: 6px;
+      right: 12%;
       background: #ef4444;
       color: #fff;
       font-size: 9px;
@@ -503,13 +505,13 @@
     }
 
     /* Профиль, Админ-панель и карточка собеседника */
-    #profile-view, #peer-view, #admin-view {
+    #profile-view, #peer-view, #admin-view, #contacts-view {
       display: flex;
       flex-direction: column;
       height: 100%;
       overflow-y: auto;
       background: var(--bg-surface);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     .profile-card {
@@ -542,7 +544,7 @@
     .gift-from { font-size: 10px; color: var(--text-secondary); }
 
     /* Модальные окна */
-    #forward-modal, #lightbox-modal, #gift-modal {
+    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
@@ -590,19 +592,15 @@
       ❄️ Аккаунт заморожен: отправка сообщений и смена данных временно ограничены.
     </div>
 
-    <!-- Список чатов -->
+    <!-- Список чатов (чистая шапка без кучи кнопок) -->
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
-        <h3><span id="net-dot" class="net-dot" title="Статус сети"></span>Чаты ⭐</h3>
-        <div style="display:flex; gap:6px; align-items:center;">
-          <button id="header-admin-btn" class="pill-btn admin-pill hidden" onclick="openAdminPanel()">🛡️ Админ</button>
-          <button class="pill-btn" onclick="createDirectChat()">Личка</button>
-          <button class="pill-btn blue" onclick="createChat()">+ Чат</button>
-        </div>
+        <h3><span id="net-dot" class="net-dot" title="Статус сети"></span>Чаты</h3>
+        <button class="compose-circle-btn" onclick="openNewChatSheet()" title="Новый чат">✎</button>
       </div>
 
       <div class="search-wrap">
-        <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск чатов и никнеймов..." oninput="renderChatList()" />
+        <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск" oninput="renderChatList()" />
       </div>
       <div class="tabs-row">
         <div class="tab-pill active" data-filter="all" onclick="setChatFilter('all', this)">Все</div>
@@ -613,16 +611,27 @@
       <div id="chat-list"></div>
     </div>
 
+    <!-- Вкладка Контакты -->
+    <div id="contacts-view" class="hidden">
+      <div class="header">
+        <h3>Контакты</h3>
+        <button class="compose-circle-btn" onclick="createDirectChat()" title="Найти по нику">+</button>
+      </div>
+      <div class="search-wrap">
+        <input id="contacts-search" class="search-input" type="text" placeholder="🔍 Найти пользователя по @нику" oninput="renderContactsList()" />
+      </div>
+      <div id="contacts-list"></div>
+    </div>
+
     <!-- Комната чата -->
     <div id="room-view" class="hidden">
       <div class="header">
-        <button class="icon-btn ghost" onclick="closeChat()">← Назад</button>
+        <button class="icon-btn ghost" onclick="closeChat()">←</button>
         <div style="min-width:0; flex:1; cursor:pointer;" onclick="openRoomInfo()">
           <h3 id="room-title">Чат</h3>
           <div id="typing-indicator" class="header-sub"></div>
         </div>
-        <button id="add-member-btn" class="icon-btn hidden" onclick="addMemberToGroup()">+ Участник</button>
-        <button id="delete-chat-btn" class="icon-btn red" onclick="deleteCurrentChat()">Удалить</button>
+        <button class="icon-btn ghost" onclick="openRoomMenu()" title="Действия">⋯</button>
       </div>
 
       <div id="pin-banner" class="hidden" onclick="scrollToPinned()">
@@ -661,9 +670,7 @@
     <!-- Отдельный экран Админ-панели -->
     <div id="admin-view" class="hidden">
       <div class="header">
-        <button class="icon-btn ghost" onclick="closeAdminPanel()">← Назад</button>
         <h3>🛡️ Админ-панель</h3>
-        <div style="width:52px;"></div>
       </div>
 
       <div class="profile-card">
@@ -695,7 +702,7 @@
       </div>
 
       <div class="profile-card">
-        <strong>Список пользователей</strong>
+        <strong>Все пользователи</strong>
         <div id="admin-users-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
@@ -703,7 +710,6 @@
     <!-- Свой профиль / Настройки -->
     <div id="profile-view" class="hidden">
       <div class="header">
-        <button class="icon-btn ghost" onclick="switchDockTab('chats')">← Чаты</button>
         <h3>Настройки</h3>
         <button class="icon-btn red" onclick="signOut()">Выйти</button>
       </div>
@@ -745,35 +751,6 @@
           <code>**жирный**</code>, <code>*курсив*</code>, <code>`код`</code>, <code>||спойлер||</code>
         </div>
       </div>
-
-      <!-- Панель модерации и верификации для Admin внутри настроек -->
-      <div id="admin-verify-card" class="profile-card hidden">
-        <strong>Панель управления (Admin)</strong>
-        <div>
-          <label class="field-label" for="admin-target-nick">Никнейм пользователя (без @)</label>
-          <input id="admin-target-nick" type="text" placeholder="Например: SecondAcc" />
-        </div>
-        <div>
-          <label class="field-label" for="admin-badge-type">Тип галочки</label>
-          <select id="admin-badge-type">
-            <option value="blue">Синяя галочка</option>
-            <option value="gold">Золотая галочка</option>
-          </select>
-        </div>
-        <div class="admin-row">
-          <button style="flex:1;" onclick="setVerificationForUser(true)">Выдать галочку</button>
-          <button class="secondary" style="flex:1;" onclick="setVerificationForUser(false)">Снять галочку</button>
-        </div>
-        <div class="admin-row">
-          <button class="freeze" style="flex:1;" onclick="setModerationStatus('freeze', true)">❄️ Заморозить</button>
-          <button class="secondary" style="flex:1;" onclick="setModerationStatus('freeze', false)">Разморозить</button>
-        </div>
-        <div class="admin-row">
-          <button class="danger" style="flex:1;" onclick="setModerationStatus('ban', true)">⛔ Забанить</button>
-          <button class="secondary" style="flex:1;" onclick="setModerationStatus('ban', false)">Разбанить</button>
-        </div>
-        <div id="admin-verify-msg" class="status-msg"></div>
-      </div>
     </div>
 
     <!-- Просмотр профиля собеседника или участников группы -->
@@ -805,10 +782,10 @@
       </div>
     </div>
 
-    <!-- Нижняя панель навигации -->
+    <!-- Нижняя панель навигации как в Telegram -->
     <div id="bottom-dock">
       <button class="dock-item" data-tab="contacts" onclick="switchDockTab('contacts')">
-        <span class="dock-icon">👥</span>
+        <span class="dock-icon">👤</span>
         <span>Контакты</span>
       </button>
       <button class="dock-item" data-tab="saved" onclick="switchDockTab('saved')">
@@ -820,10 +797,29 @@
         <span class="dock-icon">💬</span>
         <span>Чаты</span>
       </button>
+      <button id="dock-admin-btn" class="dock-item hidden" data-tab="admin" onclick="switchDockTab('admin')">
+        <span class="dock-icon">🛡️</span>
+        <span>Админ</span>
+      </button>
       <button class="dock-item" data-tab="settings" onclick="switchDockTab('settings')">
         <span class="dock-icon">⚙️</span>
         <span>Настройки</span>
       </button>
+    </div>
+
+    <!-- Модалка создания чата (по кнопке ✎) -->
+    <div id="new-chat-modal" class="hidden" onclick="closeNewChatSheet()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+          <span>Создать</span>
+          <button class="icon-btn ghost" onclick="closeNewChatSheet()">✕</button>
+        </div>
+        <div style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+          <button onclick="closeNewChatSheet(); createDirectChat();">💬 Новый личный чат по @нику</button>
+          <button class="secondary" onclick="closeNewChatSheet(); createChat();">👥 Новая группа</button>
+          <button class="secondary" onclick="closeNewChatSheet(); openSavedMessages();">🔖 Избранное</button>
+        </div>
+      </div>
     </div>
 
     <!-- Модальное окно отправки подарка -->
@@ -939,6 +935,12 @@
       return profilesCache[currentUser?.id] || null;
     }
 
+    function hideAllMainScreens() {
+      ['list-view', 'contacts-view', 'room-view', 'profile-view', 'peer-view', 'admin-view'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
     function setActiveDockButton(tabName) {
       document.querySelectorAll('.dock-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
@@ -946,26 +948,47 @@
     }
 
     async function switchDockTab(tabName) {
+      if (currentChatId && realtimeChannel) {
+        db.removeChannel(realtimeChannel);
+        currentChatId = null;
+        currentChatMeta = null;
+      }
       setActiveDockButton(tabName);
+      hideAllMainScreens();
+      document.getElementById('bottom-dock').classList.remove('hidden');
+
       if (tabName === 'chats') {
-        if (currentChatId && realtimeChannel) { db.removeChannel(realtimeChannel); currentChatId = null; }
-        document.getElementById('room-view').classList.add('hidden');
-        document.getElementById('profile-view').classList.add('hidden');
-        document.getElementById('peer-view').classList.add('hidden');
-        document.getElementById('admin-view').classList.add('hidden');
         document.getElementById('list-view').classList.remove('hidden');
-        document.getElementById('bottom-dock').classList.remove('hidden');
         await loadChats();
-      } else if (tabName === 'settings') {
-        document.getElementById('bottom-dock').classList.remove('hidden');
-        await openProfile();
-      } else if (tabName === 'saved') {
-        document.getElementById('bottom-dock').classList.add('hidden');
-        await openSavedMessages();
       } else if (tabName === 'contacts') {
-        if (!ensureCanAct('создание личных чатов')) return;
-        await createDirectChat();
-        setActiveDockButton('chats');
+        document.getElementById('contacts-view').classList.remove('hidden');
+        await loadProfiles();
+        renderContactsList();
+      } else if (tabName === 'saved') {
+        await openSavedMessages();
+      } else if (tabName === 'admin') {
+        await openAdminPanel();
+      } else if (tabName === 'settings') {
+        await openProfile();
+      }
+    }
+
+    function openNewChatSheet() {
+      document.getElementById('new-chat-modal').classList.remove('hidden');
+    }
+
+    function closeNewChatSheet() {
+      document.getElementById('new-chat-modal').classList.add('hidden');
+    }
+
+    function openRoomMenu() {
+      if (!currentChatMeta) return;
+      if (currentChatMeta.isGroup) {
+        const choice = prompt('1 — Добавить участника в группу\n2 — Удалить чат\nВведи 1 или 2:');
+        if (choice === '1') addMemberToGroup();
+        else if (choice === '2') deleteCurrentChat();
+      } else {
+        deleteCurrentChat();
       }
     }
 
@@ -1080,6 +1103,7 @@
           const state = presenceChannel.presenceState();
           onlineUserIds = new Set(Object.keys(state || {}));
           renderChatList();
+          renderContactsList();
           if (currentChatId && currentChatMeta && !currentChatMeta.isGroup && !currentChatMeta.isSaved) {
             updateRoomSubheader();
           }
@@ -1102,7 +1126,7 @@
         await signOut();
         return;
       }
-      document.getElementById('header-admin-btn').classList.toggle('hidden', !isAdminUser());
+      document.getElementById('dock-admin-btn').classList.toggle('hidden', !isAdminUser());
       applyAccountRestrictionsUI();
       startPresence();
       await loadChats();
@@ -1114,23 +1138,74 @@
       (data || []).forEach(p => { profilesCache[p.id] = p; });
     }
 
+    function renderContactsList() {
+      const box = document.getElementById('contacts-list');
+      if (!box) return;
+      const q = (document.getElementById('contacts-search')?.value || '').trim().toLowerCase().replace(/^@/, '');
+      const users = Object.values(profilesCache).filter(u => {
+        if (!u || u.id === currentUser?.id) return false;
+        if (q && !(u.username || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (users.length === 0) {
+        box.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Пользователи не найдены</div>';
+        return;
+      }
+
+      box.innerHTML = '';
+      for (const u of users) {
+        const nick = u.username || 'user';
+        const isOnline = onlineUserIds.has(u.id);
+        const div = document.createElement('div');
+        div.className = 'chat-item';
+        div.innerHTML = `
+          <div class="avatar-wrap">
+            <div class="avatar">${avatarInnerHtml(u.avatar_url, nick)}</div>
+            ${isOnline ? '<span class="online-badge-dot"></span>' : ''}
+          </div>
+          <div class="chat-body">
+            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${statusPillsHtml(u)}</div>
+            <div class="chat-sub">${isOnline ? 'в сети' : escapeHtml(u.bio || 'Нажми, чтобы написать')}</div>
+          </div>
+        `;
+        div.onclick = () => startDirectWithProfile(u);
+        box.appendChild(div);
+      }
+    }
+
+    async function startDirectWithProfile(targetUser) {
+      if (!ensureCanAct('создание личных чатов')) return;
+      const { data: myRows } = await db.from('chat_members').select('chat_id').eq('user_id', currentUser.id);
+      const { data: theirRows } = await db.from('chat_members').select('chat_id').eq('user_id', targetUser.id);
+      const commonIds = (myRows || []).map(r => r.chat_id).filter(id => (theirRows || []).some(t => t.chat_id === id));
+
+      if (commonIds.length > 0) {
+        const { data: existingDirect } = await db.from('chats').select('*').in('id', commonIds).eq('is_group', false).limit(1);
+        if (existingDirect && existingDirect.length > 0) {
+          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false);
+          return;
+        }
+      }
+
+      const { data: newChat, error: chatErr } = await db.from('chats').insert({ title: targetUser.username, is_group: false }).select().single();
+      if (chatErr) { alert('Ошибка создания личного чата:\n' + chatErr.message); return; }
+
+      await db.from('chat_members').insert([
+        { chat_id: newChat.id, user_id: currentUser.id },
+        { chat_id: newChat.id, user_id: targetUser.id }
+      ]);
+      await loadChats();
+      openChat(newChat.id, targetUser.username, targetUser, false, false);
+    }
+
     async function openAdminPanel() {
       if (!isAdminUser()) return;
       await loadProfiles();
-      document.getElementById('list-view').classList.add('hidden');
-      document.getElementById('room-view').classList.add('hidden');
-      document.getElementById('profile-view').classList.add('hidden');
-      document.getElementById('peer-view').classList.add('hidden');
+      hideAllMainScreens();
       document.getElementById('admin-view').classList.remove('hidden');
-      document.getElementById('bottom-dock').classList.remove('hidden');
       document.getElementById('admin-screen-msg').textContent = '';
       renderAdminUsersList();
-    }
-
-    function closeAdminPanel() {
-      document.getElementById('admin-view').classList.add('hidden');
-      document.getElementById('list-view').classList.remove('hidden');
-      setActiveDockButton('chats');
     }
 
     function renderAdminUsersList() {
@@ -1148,15 +1223,10 @@
               <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${statusPillsHtml(u)}</div>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(u.bio || 'Без описания')}</div>
             </div>
-            <button class="pill-btn" onclick="fillAdminTarget('${escapeHtml(nick)}')">Выбрать</button>
+            <button class="icon-btn" onclick="document.getElementById('admin-screen-nick').value='${escapeHtml(nick)}'">Выбрать</button>
           </div>
         `;
       }).join('');
-    }
-
-    function fillAdminTarget(nick) {
-      document.getElementById('admin-screen-nick').value = nick;
-      document.getElementById('admin-target-nick').value = nick;
     }
 
     async function adminActionFromScreen(action) {
@@ -1229,10 +1299,7 @@
         id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false
       };
 
-      document.getElementById('list-view').classList.add('hidden');
-      document.getElementById('room-view').classList.add('hidden');
-      document.getElementById('peer-view').classList.add('hidden');
-      document.getElementById('admin-view').classList.add('hidden');
+      hideAllMainScreens();
       document.getElementById('profile-view').classList.remove('hidden');
 
       renderProfileHeader(me);
@@ -1254,9 +1321,6 @@
         vBox.className = 'verify-status';
         vBox.textContent = 'Верификация не выдана';
       }
-
-      document.getElementById('admin-verify-card').classList.toggle('hidden', !isAdminUser());
-      document.getElementById('admin-verify-msg').textContent = '';
     }
 
     async function openRoomInfo() {
@@ -1459,42 +1523,6 @@
       msgEl.textContent = 'Профиль сохранён';
     }
 
-    async function setVerificationForUser(grant) {
-      if (!isAdminUser()) return;
-      const nick = document.getElementById('admin-target-nick').value.trim().replace(/^@/, '');
-      const badgeType = document.getElementById('admin-badge-type').value;
-      const msgEl = document.getElementById('admin-verify-msg');
-      if (!nick) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Введи никнейм пользователя'; return; }
-      await loadProfiles();
-      const target = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === nick.toLowerCase());
-      if (!target) { msgEl.style.color = '#f87171'; msgEl.textContent = `Пользователь @${nick} не найден`; return; }
-      const { error } = await db.from('profiles').update({ is_verified: grant, badge_type: badgeType }).eq('id', target.id);
-      if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
-      await loadProfiles();
-      msgEl.style.color = '#4ade80';
-      msgEl.textContent = grant
-        ? `Выдана ${badgeType === 'gold' ? 'золотая' : 'синяя'} галочка для @${target.username}`
-        : `Галочка снята с @${target.username}`;
-    }
-
-    async function setModerationStatus(mode, enable) {
-      if (!isAdminUser()) return;
-      const nick = document.getElementById('admin-target-nick').value.trim().replace(/^@/, '');
-      const msgEl = document.getElementById('admin-verify-msg');
-      if (!nick) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Введи никнейм пользователя'; return; }
-      await loadProfiles();
-      const target = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === nick.toLowerCase());
-      if (!target) { msgEl.style.color = '#f87171'; msgEl.textContent = `Пользователь @${nick} не найден`; return; }
-      const patch = mode === 'ban' ? { is_banned: enable } : { is_frozen: enable };
-      const { error } = await db.from('profiles').update(patch).eq('id', target.id);
-      if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
-      await loadProfiles();
-      msgEl.style.color = '#4ade80';
-      msgEl.textContent = mode === 'ban'
-        ? (enable ? `Пользователь @${target.username} забанен` : `Бан с @${target.username} снят`)
-        : (enable ? `Пользователь @${target.username} заморожен` : `Заморозка с @${target.username} снята`);
-    }
-
     function setChatFilter(filter, el) {
       chatFilter = filter;
       document.querySelectorAll('.tab-pill').forEach(t => t.classList.remove('active'));
@@ -1577,7 +1605,7 @@
       });
 
       if (filtered.length === 0) {
-        list.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Ничего не найдено. Нажми «Личка» или «+ Чат» сверху!</div>';
+        list.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Чатов пока нет. Нажми кнопку ✎ в правом верхнем углу!</div>';
         return;
       }
 
@@ -1662,12 +1690,11 @@
       } else if (currentChatMeta.isGroup) {
         const { data } = await db.from('chat_members').select('user_id').eq('chat_id', currentChatId);
         const membersCount = (data || []).length;
-        document.getElementById('typing-indicator').textContent = `участников: ${membersCount} · тап по шапке — список`;
+        document.getElementById('typing-indicator').textContent = `участников: ${membersCount}`;
       } else {
         const peerId = currentChatMeta.dmProfile?.id;
         const isOnline = peerId && onlineUserIds.has(peerId);
-        const onlineLabel = isOnline ? '🟢 в сети' : '⚫ не в сети';
-        document.getElementById('typing-indicator').textContent = `${onlineLabel} · сообщений: ${count}`;
+        document.getElementById('typing-indicator').textContent = isOnline ? 'в сети' : 'был(а) недавно';
       }
     }
 
@@ -1685,28 +1712,7 @@
         openSavedMessages();
         return;
       }
-
-      const { data: myRows } = await db.from('chat_members').select('chat_id').eq('user_id', currentUser.id);
-      const { data: theirRows } = await db.from('chat_members').select('chat_id').eq('user_id', targetUser.id);
-      const commonIds = (myRows || []).map(r => r.chat_id).filter(id => (theirRows || []).some(t => t.chat_id === id));
-
-      if (commonIds.length > 0) {
-        const { data: existingDirect } = await db.from('chats').select('*').in('id', commonIds).eq('is_group', false).limit(1);
-        if (existingDirect && existingDirect.length > 0) {
-          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false);
-          return;
-        }
-      }
-
-      const { data: newChat, error: chatErr } = await db.from('chats').insert({ title: targetUser.username, is_group: false }).select().single();
-      if (chatErr) { alert('Ошибка создания личного чата:\n' + chatErr.message); return; }
-
-      await db.from('chat_members').insert([
-        { chat_id: newChat.id, user_id: currentUser.id },
-        { chat_id: newChat.id, user_id: targetUser.id }
-      ]);
-      await loadChats();
-      openChat(newChat.id, targetUser.username, targetUser, false, false);
+      await startDirectWithProfile(targetUser);
     }
 
     async function deleteCurrentChat() {
@@ -1788,14 +1794,10 @@
       cancelComposerMode();
       applyAccountRestrictionsUI();
       document.getElementById('quick-bar').classList.add('hidden');
-      document.getElementById('add-member-btn').classList.toggle('hidden', !isGroup);
       document.getElementById('bottom-dock').classList.add('hidden');
 
       document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${dmProfile && !isSaved ? badgeHtml(dmProfile) : ''}`;
-      document.getElementById('list-view').classList.add('hidden');
-      document.getElementById('profile-view').classList.add('hidden');
-      document.getElementById('peer-view').classList.add('hidden');
-      document.getElementById('admin-view').classList.add('hidden');
+      hideAllMainScreens();
       document.getElementById('room-view').classList.remove('hidden');
 
       const box = document.getElementById('messages');
@@ -2120,16 +2122,7 @@
     }
 
     function closeChat() {
-      currentChatId = null;
-      currentChatMeta = null;
-      cancelComposerMode();
-      document.getElementById('quick-bar').classList.add('hidden');
-      if (realtimeChannel) db.removeChannel(realtimeChannel);
-      document.getElementById('room-view').classList.add('hidden');
-      document.getElementById('list-view').classList.remove('hidden');
-      document.getElementById('bottom-dock').classList.remove('hidden');
-      setActiveDockButton('chats');
-      loadChats();
+      switchDockTab('chats');
     }
 
     function escapeHtml(str) {
