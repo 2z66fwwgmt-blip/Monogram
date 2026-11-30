@@ -13,7 +13,7 @@
     :root {
       --bg-canvas: #07080a;
       --bg-surface: #0b0d11;
-      --bg-elevated: rgba(24, 27, 34, 0.88);
+      --bg-elevated: rgba(24, 27, 34, 0.9);
       --bg-card: #14171f;
       --bg-input: #1b202b;
       --border-subtle: rgba(255, 255, 255, 0.08);
@@ -26,6 +26,16 @@
       --text-secondary: #8e96a6;
       --danger: #ef4444;
       --success: #22c55e;
+      --star-gold: #fbbf24;
+    }
+
+    body.theme-amoled {
+      --bg-canvas: #000000;
+      --bg-surface: #000000;
+      --bg-elevated: rgba(10, 10, 12, 0.94);
+      --bg-card: #0a0b0e;
+      --bg-input: #12141a;
+      --other-bg: #111318;
     }
 
     * {
@@ -132,6 +142,7 @@
     button.danger { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); }
     button.freeze { background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); }
     button.gift-btn { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
+    button.star-btn { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: #0f172a; }
     #auth-error { color: #f87171; font-size: 13px; text-align: center; }
 
     /* Контейнер приложения */
@@ -149,7 +160,7 @@
     }
 
     .header {
-      background: rgba(15, 17, 23, 0.9);
+      background: var(--bg-elevated);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       padding: 12px 16px;
@@ -184,6 +195,21 @@
       flex-shrink: 0;
     }
     .net-dot.offline { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.7); }
+
+    .stars-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde047;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
 
     .compose-circle-btn {
       width: 36px;
@@ -297,6 +323,7 @@
     }
     .chat-item:hover { background: rgba(255, 255, 255, 0.03); }
     .chat-item:active { background: rgba(255, 255, 255, 0.06); }
+    .chat-item.pinned-chat { background: rgba(59, 130, 246, 0.05); }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
     .avatar {
@@ -352,6 +379,16 @@
       justify-content: center;
     }
 
+    .chat-pin-btn {
+      background: none;
+      border: none;
+      padding: 2px 4px;
+      font-size: 12px;
+      color: #64748b;
+      opacity: 0.7;
+    }
+    .chat-pin-btn.active { color: #60a5fa; opacity: 1; }
+
     /* Галочки доставки / прочтения */
     .read-check { font-size: 11px; letter-spacing: -1px; color: #cbd5e1; }
     .read-check.seen { color: #38bdf8; font-weight: 700; }
@@ -364,7 +401,7 @@
       transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 460px;
-      background: rgba(24, 27, 35, 0.92);
+      background: var(--bg-elevated);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -434,7 +471,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background-color: #090b0f;
+      background-color: var(--bg-canvas);
       background-image: radial-gradient(rgba(59, 130, 246, 0.07) 1px, transparent 1px);
       background-size: 22px 22px;
     }
@@ -565,6 +602,17 @@
     .admin-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .hint-box { font-size: 12px; color: var(--text-secondary); background: rgba(255, 255, 255, 0.03); padding: 10px 12px; border-radius: 12px; line-height: 1.45; }
 
+    .stars-card {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(217, 119, 6, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .mood-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .mood-preset-chip {
       background: var(--bg-input);
@@ -576,7 +624,7 @@
       cursor: pointer;
     }
 
-    .gifts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 6px; }
+    .gifts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 8px; margin-top: 6px; }
     .gift-item {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
@@ -596,9 +644,9 @@
       padding: 4px 8px;
       font-size: 10px;
       border-radius: 999px;
-      background: rgba(236, 72, 153, 0.22);
-      color: #fbcfe8;
-      border: 1px solid rgba(236, 72, 153, 0.4);
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.38);
     }
 
     /* Модальные окна */
@@ -613,12 +661,13 @@
       z-index: 60;
       padding: 16px;
     }
-    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 22px; width: 100%; max-width: 380px; max-height: 80dvh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 22px; width: 100%; max-width: 380px; max-height: 82dvh; display: flex; flex-direction: column; overflow: hidden; }
     .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .modal-list { overflow-y: auto; }
     .gift-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; }
     .gift-choice { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 10px 6px; text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
-    .gift-choice.selected { border-color: var(--accent); background: rgba(59, 130, 246, 0.18); }
+    .gift-choice.selected { border-color: var(--star-gold); background: rgba(251, 191, 36, 0.14); }
+    .gift-price-tag { font-size: 11px; color: #fde047; font-weight: 700; margin-top: 2px; }
     #lightbox-img { max-width: 96vw; max-height: 88dvh; border-radius: 16px; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
   </style>
 </head>
@@ -652,7 +701,10 @@
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
         <h3><span id="net-dot" class="net-dot" title="Статус сети"></span>Чаты</h3>
-        <button class="compose-circle-btn" onclick="openNewChatSheet()" title="Новый чат">✎</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="header-stars-pill" class="stars-pill" onclick="switchDockTab('settings')" title="Баланс MiniStars">⭐ 0</span>
+          <button class="compose-circle-btn" onclick="openNewChatSheet()" title="Новый чат">✎</button>
+        </div>
       </div>
 
       <div class="search-wrap">
@@ -729,8 +781,27 @@
         <h3>🛡️ Админ-панель</h3>
       </div>
 
+      <!-- Выдача MiniStars -->
       <div class="profile-card">
-        <strong>Управление пользователями</strong>
+        <strong>⭐ Выдача MiniStars</strong>
+        <div>
+          <label class="field-label" for="admin-stars-nick">Никнейм получателя (без @ — можно указать свой)</label>
+          <input id="admin-stars-nick" type="text" placeholder="Например: yaroslavkashin40 или Test" />
+        </div>
+        <div>
+          <label class="field-label" for="admin-stars-amount">Количество звёзд ⭐</label>
+          <input id="admin-stars-amount" type="number" value="100" min="1" />
+        </div>
+        <div class="admin-row">
+          <button class="star-btn" style="flex:1;" onclick="adminGrantStars(1)">+ Выдать звёзды</button>
+          <button class="secondary" style="flex:1;" onclick="adminGrantStars(-1)">− Списать</button>
+        </div>
+        <div id="admin-stars-msg" class="status-msg"></div>
+      </div>
+
+      <!-- Модерация и верификация -->
+      <div class="profile-card">
+        <strong>Модерация и галочки</strong>
         <div>
           <label class="field-label" for="admin-screen-nick">Никнейм пользователя (без @)</label>
           <input id="admin-screen-nick" type="text" placeholder="Например: SecondAcc" />
@@ -786,7 +857,23 @@
           <div id="profile-email" class="chat-sub"></div>
         </div>
 
+        <div class="stars-card">
+          <div>
+            <div style="font-size:12px; color:#fde68a;">Баланс MiniStars</div>
+            <div id="profile-stars-balance" style="font-size:20px; font-weight:800; color:#fde047;">⭐ 0</div>
+          </div>
+          <span style="font-size:12px; color:#cbd5e1;">Для подарков в чатах</span>
+        </div>
+
         <div id="profile-verify-box" class="verify-status">Верификация не выдана</div>
+
+        <div>
+          <span class="field-label">Тема оформления</span>
+          <div class="admin-row">
+            <button type="button" class="secondary" style="flex:1;" onclick="setAppTheme('dark')">🌙 Тёмная</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="setAppTheme('amoled')">🖤 AMOLED</button>
+          </div>
+        </div>
 
         <div>
           <span class="field-label">Эмодзи-статус рядом с ником</span>
@@ -822,7 +909,8 @@
         <div id="profile-msg" class="status-msg"></div>
 
         <div class="hint-box">
-          <strong>Форматирование в чатах:</strong><br/>
+          <strong>Фишки в чатах:</strong><br/>
+          Двойной тап по сообщению — быстрый <code>❤️</code><br/>
           <code>**жирный**</code>, <code>*курсив*</code>, <code>`код`</code>, <code>||спойлер||</code>
         </div>
       </div>
@@ -842,7 +930,7 @@
         </div>
         <div id="peer-verify-box" class="verify-status">Обычный аккаунт</div>
         <div id="peer-mod-reason" class="hint-box hidden"></div>
-        <button id="send-gift-btn" class="gift-btn hidden" onclick="openGiftModal()">🎁 Подарить подарок</button>
+        <button id="send-gift-btn" class="gift-btn hidden" onclick="openGiftModal()">🎁 Подарить подарок за ⭐</button>
         <div id="peer-bio-wrap">
           <span class="field-label">О себе</span>
           <div id="peer-bio" class="bio-box">Пользователь пока ничего не написал о себе.</div>
@@ -898,12 +986,12 @@
       </div>
     </div>
 
-    <!-- Модальное окно отправки подарка -->
+    <!-- Модальное окно отправки подарка за MiniStars -->
     <div id="gift-modal" class="hidden" onclick="closeGiftModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
         <div class="modal-head">
           <span id="gift-modal-title">Подарить подарок</span>
-          <button class="icon-btn ghost" onclick="closeGiftModal()">✕</button>
+          <span id="gift-modal-balance" class="stars-pill">⭐ 0</span>
         </div>
         <div id="gift-picker-grid" class="gift-picker-grid"></div>
         <div style="padding:10px 16px 16px; display:flex; flex-direction:column; gap:10px;">
@@ -912,7 +1000,7 @@
             <input id="gift-post-chat" type="checkbox" checked style="width:auto;" />
             <span>Отправить уведомление о подарке в чат</span>
           </label>
-          <button class="gift-btn" onclick="sendGiftToPeer()">Отправить подарок</button>
+          <button id="gift-send-confirm-btn" class="gift-btn" onclick="sendGiftToPeer()">Отправить за 15 ⭐</button>
           <div id="gift-modal-msg" class="status-msg"></div>
         </div>
       </div>
@@ -941,12 +1029,12 @@
     const ADMIN_EMAIL = 'yaroslavkashin40@gmail.com';
     const EMOJIS = ['👍', '❤️', '🔥'];
     const GIFTS_CATALOG = [
-      { emoji: '🌹', name: 'Роза' },
-      { emoji: '🎂', name: 'Торт' },
-      { emoji: '💎', name: 'Алмаз' },
-      { emoji: '🏆', name: 'Кубок' },
-      { emoji: '🚀', name: 'Ракета' },
-      { emoji: '👑', name: 'Корона' }
+      { emoji: '🌹', name: 'Роза', price: 15 },
+      { emoji: '🎂', name: 'Торт', price: 25 },
+      { emoji: '💎', name: 'Алмаз', price: 50 },
+      { emoji: '🏆', name: 'Кубок', price: 100 },
+      { emoji: '🚀', name: 'Ракета', price: 150 },
+      { emoji: '👑', name: 'Корона', price: 250 }
     ];
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -961,7 +1049,7 @@
     let profilesCache = {};
     let messagesCache = {};
     let loadedChatsCache = [];
-    let readTimestampsCache = {}; // { [chatId]: { [userId]: isoString } }
+    let readTimestampsCache = {};
     let chatFilter = 'all';
     let replyTarget = null;
     let editingMessageId = null;
@@ -970,6 +1058,34 @@
     let typingTimeout = null;
     let mediaRecorder = null;
     let audioChunks = [];
+
+    function applySavedTheme() {
+      const saved = localStorage.getItem('mg_theme') || 'dark';
+      document.body.classList.toggle('theme-amoled', saved === 'amoled');
+    }
+
+    function setAppTheme(theme) {
+      localStorage.setItem('mg_theme', theme);
+      applySavedTheme();
+    }
+
+    function getPinnedChatIds() {
+      try {
+        return JSON.parse(localStorage.getItem('mg_pinned_chats') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function togglePinChat(chatId, e) {
+      if (e) e.stopPropagation();
+      const list = getPinnedChatIds();
+      const idx = list.indexOf(chatId);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.unshift(chatId);
+      localStorage.setItem('mg_pinned_chats', JSON.stringify(list));
+      renderChatList();
+    }
 
     function badgeHtml(profile, large = false) {
       if (!profile || !profile.is_verified) return '';
@@ -1020,6 +1136,20 @@
       return profilesCache[currentUser?.id] || null;
     }
 
+    function getMyStars() {
+      return Number(getMyProfile()?.stars ?? 0);
+    }
+
+    function refreshStarsUI() {
+      const stars = getMyStars();
+      const pill = document.getElementById('header-stars-pill');
+      if (pill) pill.textContent = `⭐ ${stars}`;
+      const profBal = document.getElementById('profile-stars-balance');
+      if (profBal) profBal.textContent = `⭐ ${stars}`;
+      const modBal = document.getElementById('gift-modal-balance');
+      if (modBal) modBal.textContent = `⭐ ${stars}`;
+    }
+
     function canManageCurrentGroup() {
       if (!currentChatMeta?.isGroup) return false;
       return isAdminUser() || currentChatMeta.ownerId === currentUser?.id;
@@ -1049,6 +1179,8 @@
 
       if (tabName === 'chats') {
         document.getElementById('list-view').classList.remove('hidden');
+        await loadProfiles();
+        refreshStarsUI();
         await loadChats();
       } else if (tabName === 'contacts') {
         document.getElementById('contacts-view').classList.remove('hidden');
@@ -1149,6 +1281,7 @@
     }
 
     async function init() {
+      applySavedTheme();
       updateNetStatus();
       try {
         const { data: { session } } = await db.auth.getSession();
@@ -1176,7 +1309,7 @@
       if (error) { errBox.textContent = error.message; return; }
       if (data.user) {
         currentUser = data.user;
-        await db.from('profiles').upsert({ id: data.user.id, username });
+        await db.from('profiles').upsert({ id: data.user.id, username, stars: 50 });
         showApp();
       }
     }
@@ -1244,15 +1377,17 @@
         return;
       }
       document.getElementById('dock-admin-btn').classList.toggle('hidden', !isAdminUser());
+      refreshStarsUI();
       applyAccountRestrictionsUI();
       startPresence();
       await loadChats();
     }
 
     async function loadProfiles() {
-      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, last_seen');
+      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, stars, last_seen');
       profilesCache = {};
       (data || []).forEach(p => { profilesCache[p.id] = p; });
+      refreshStarsUI();
     }
 
     async function markChatRead(chatId) {
@@ -1356,6 +1491,7 @@
       hideAllMainScreens();
       document.getElementById('admin-view').classList.remove('hidden');
       document.getElementById('admin-screen-msg').textContent = '';
+      document.getElementById('admin-stars-msg').textContent = '';
       renderAdminUsersList();
     }
 
@@ -1368,17 +1504,60 @@
       }
       box.innerHTML = users.map(u => {
         const nick = u.username || 'user';
+        const stars = Number(u.stars ?? 0);
         const reasonNote = u.ban_reason || u.freeze_reason || '';
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
             <div style="min-width:0;">
-              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${moodChipHtml(u)}${statusPillsHtml(u)}</div>
+              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}<span style="font-size:11px; color:#fde047;">⭐ ${stars}</span>${statusPillsHtml(u)}</div>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(reasonNote ? 'Причина: ' + reasonNote : (u.bio || 'Без описания'))}</div>
             </div>
-            <button class="icon-btn" onclick="document.getElementById('admin-screen-nick').value='${escapeHtml(nick)}'">Выбрать</button>
+            <button class="icon-btn" onclick="selectAdminUserNick('${escapeHtml(nick)}')">Выбрать</button>
           </div>
         `;
       }).join('');
+    }
+
+    function selectAdminUserNick(nick) {
+      document.getElementById('admin-screen-nick').value = nick;
+      document.getElementById('admin-stars-nick').value = nick;
+    }
+
+    async function adminGrantStars(sign) {
+      if (!isAdminUser()) return;
+      const nick = document.getElementById('admin-stars-nick').value.trim().replace(/^@/, '');
+      const amount = Math.abs(parseInt(document.getElementById('admin-stars-amount').value, 10) || 0);
+      const msgEl = document.getElementById('admin-stars-msg');
+
+      if (!nick || amount <= 0) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Укажи никнейм и количество звёзд больше 0';
+        return;
+      }
+
+      await loadProfiles();
+      const target = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === nick.toLowerCase());
+      if (!target) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = `Пользователь @${nick} не найден`;
+        return;
+      }
+
+      const currentBalance = Number(target.stars ?? 0);
+      const nextBalance = Math.max(0, currentBalance + sign * amount);
+      const { error } = await db.from('profiles').update({ stars: nextBalance }).eq('id', target.id);
+      if (error) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Ошибка начисления: ' + error.message;
+        return;
+      }
+
+      await loadProfiles();
+      renderAdminUsersList();
+      msgEl.style.color = '#fde047';
+      msgEl.textContent = sign > 0
+        ? `Начислено +${amount} ⭐ для @${target.username} (теперь ⭐ ${nextBalance})`
+        : `Списано ${amount} ⭐ у @${target.username} (теперь ⭐ ${nextBalance})`;
     }
 
     async function adminActionFromScreen(action) {
@@ -1414,7 +1593,7 @@
     async function loadGiftsForUser(userId) {
       const { data } = await db
         .from('user_gifts')
-        .select('id, gift_emoji, gift_name, note, sender_id, created_at')
+        .select('id, gift_emoji, gift_name, price, note, sender_id, created_at')
         .eq('recipient_id', userId)
         .order('created_at', { ascending: false })
         .limit(24);
@@ -1430,26 +1609,49 @@
       }
       el.innerHTML = gifts.map(g => {
         const sender = profilesCache[g.sender_id]?.username || 'участник';
+        const catalogItem = GIFTS_CATALOG.find(c => c.emoji === g.gift_emoji) || { price: g.price || 15 };
+        const price = Number(g.price || catalogItem.price || 15);
         const canRepeat = targetUserId && targetUserId !== currentUser?.id;
         return `
           <div class="gift-item" title="${escapeHtml(g.note || g.gift_name)}">
             <div class="gift-emoji">${escapeHtml(g.gift_emoji)}</div>
             <div class="gift-name">${escapeHtml(g.gift_name)}</div>
             <div class="gift-from">от @${escapeHtml(sender)}</div>
-            ${canRepeat ? `<button class="gift-repeat-btn" onclick="repeatGift('${escapeHtml(g.gift_emoji)}', '${escapeHtml(g.gift_name)}')">Повторить</button>` : ''}
+            ${canRepeat ? `<button class="gift-repeat-btn" onclick="repeatGift('${escapeHtml(g.gift_emoji)}', '${escapeHtml(g.gift_name)}', ${price})">Повторить · ${price} ⭐</button>` : ''}
           </div>
         `;
       }).join('');
     }
 
-    async function repeatGift(emoji, name) {
+    async function spendMyStars(cost) {
+      await loadProfiles();
+      const current = getMyStars();
+      if (current < cost) {
+        alert(`Недостаточно MiniStars! Нужно ${cost} ⭐, у вас ${current} ⭐.`);
+        return false;
+      }
+      const { error } = await db.from('profiles').update({ stars: current - cost }).eq('id', currentUser.id);
+      if (error) {
+        alert('Ошибка списания звёзд: ' + error.message);
+        return false;
+      }
+      await loadProfiles();
+      return true;
+    }
+
+    async function repeatGift(emoji, name, price) {
       if (!currentPeerId) return;
       if (!ensureCanAct('отправка подарков')) return;
+      const cost = Number(price || 15);
+      const ok = await spendMyStars(cost);
+      if (!ok) return;
+
       const { error } = await db.from('user_gifts').insert({
         recipient_id: currentPeerId,
         sender_id: currentUser.id,
         gift_emoji: emoji,
         gift_name: name,
+        price: cost,
         note: 'Повтор подарка'
       });
       if (error) { alert('Ошибка отправки подарка: ' + error.message); return; }
@@ -1457,12 +1659,12 @@
       if (currentChatId) {
         const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
         const peerNick = profilesCache[currentPeerId]?.username || 'пользователю';
-        await sendSystemMessage(currentChatId, `${emoji} @${myNick} повторил(а) подарок «${name}» для @${peerNick}`);
+        await sendSystemMessage(currentChatId, `${emoji} @${myNick} повторил(а) подарок «${name}» (${cost} ⭐) для @${peerNick}`);
       }
 
       const gifts = await loadGiftsForUser(currentPeerId);
       renderGiftsGrid('peer-gifts-list', gifts, currentPeerId);
-      alert(`Подарок ${emoji} «${name}» отправлен повторно!`);
+      alert(`Подарок ${emoji} «${name}» отправлен за ${cost} ⭐!`);
     }
 
     function setMoodPreset(emoji, text) {
@@ -1474,12 +1676,13 @@
       const nick = me.username || currentUser.email.split('@')[0];
       document.getElementById('profile-avatar').innerHTML = avatarInnerHtml(me.avatar_url, nick);
       document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}${moodChipHtml(me)}${statusPillsHtml(me)}`;
+      refreshStarsUI();
     }
 
     async function openProfile() {
       await loadProfiles();
       const me = profilesCache[currentUser.id] || {
-        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false, status_emoji: '', status_text: ''
+        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false, status_emoji: '', status_text: '', stars: 0
       };
 
       hideAllMainScreens();
@@ -1591,20 +1794,23 @@
       document.getElementById('room-view').classList.remove('hidden');
     }
 
-    function openGiftModal() {
+    async function openGiftModal() {
       if (!currentPeerId) return;
       if (!ensureCanAct('отправка подарков')) return;
+      await loadProfiles();
       const peer = profilesCache[currentPeerId];
       selectedGift = GIFTS_CATALOG[0];
       document.getElementById('gift-modal-title').textContent = `Подарок для @${peer?.username || 'пользователя'}`;
       document.getElementById('gift-note-input').value = '';
       document.getElementById('gift-modal-msg').textContent = '';
+      document.getElementById('gift-send-confirm-btn').textContent = `Отправить за ${selectedGift.price} ⭐`;
 
       const grid = document.getElementById('gift-picker-grid');
       grid.innerHTML = GIFTS_CATALOG.map((g, idx) => `
         <div class="gift-choice ${idx === 0 ? 'selected' : ''}" onclick="selectGiftChoice(${idx}, this)">
           <div style="font-size:26px;">${g.emoji}</div>
           <div style="font-size:12px; font-weight:600; margin-top:4px;">${g.name}</div>
+          <div class="gift-price-tag">${g.price} ⭐</div>
         </div>
       `).join('');
 
@@ -1615,6 +1821,7 @@
       selectedGift = GIFTS_CATALOG[idx];
       document.querySelectorAll('.gift-choice').forEach(c => c.classList.remove('selected'));
       if (el) el.classList.add('selected');
+      document.getElementById('gift-send-confirm-btn').textContent = `Отправить за ${selectedGift.price} ⭐`;
     }
 
     function closeGiftModal() {
@@ -1627,11 +1834,22 @@
       const note = document.getElementById('gift-note-input').value.trim();
       const postToChat = document.getElementById('gift-post-chat').checked;
 
+      const currentStars = getMyStars();
+      if (currentStars < selectedGift.price) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = `Недостаточно звёзд! Нужно ${selectedGift.price} ⭐, у вас ${currentStars} ⭐`;
+        return;
+      }
+
+      const ok = await spendMyStars(selectedGift.price);
+      if (!ok) return;
+
       const { error } = await db.from('user_gifts').insert({
         recipient_id: currentPeerId,
         sender_id: currentUser.id,
         gift_emoji: selectedGift.emoji,
         gift_name: selectedGift.name,
+        price: selectedGift.price,
         note
       });
 
@@ -1644,14 +1862,14 @@
       if (postToChat && currentChatId) {
         const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
         const peerNick = profilesCache[currentPeerId]?.username || 'пользователю';
-        const chatText = `${selectedGift.emoji} @${myNick} подарил(а) «${selectedGift.name}» для @${peerNick}${note ? `: «${note}»` : ''}`;
+        const chatText = `${selectedGift.emoji} @${myNick} подарил(а) «${selectedGift.name}» (${selectedGift.price} ⭐) для @${peerNick}${note ? `: «${note}»` : ''}`;
         await sendSystemMessage(currentChatId, chatText);
       }
 
       const updatedGifts = await loadGiftsForUser(currentPeerId);
       renderGiftsGrid('peer-gifts-list', updatedGifts, currentPeerId);
       msgEl.style.color = '#4ade80';
-      msgEl.textContent = `Подарок ${selectedGift.emoji} отправлен!`;
+      msgEl.textContent = `Подарок ${selectedGift.emoji} отправлен за ${selectedGift.price} ⭐!`;
       setTimeout(() => closeGiftModal(), 650);
     }
 
@@ -1820,14 +2038,21 @@
     function renderChatList() {
       const list = document.getElementById('chat-list');
       const q = (document.getElementById('chat-search')?.value || '').trim().toLowerCase();
+      const pinnedIds = getPinnedChatIds();
       list.innerHTML = '';
 
-      const filtered = loadedChatsCache.filter(item => {
-        if (chatFilter === 'direct' && item.chat.is_group) return false;
-        if (chatFilter === 'group' && !item.chat.is_group) return false;
-        if (q && !item.title.toLowerCase().includes(q) && !item.subtitle.toLowerCase().includes(q)) return false;
-        return true;
-      });
+      const filtered = loadedChatsCache
+        .filter(item => {
+          if (chatFilter === 'direct' && item.chat.is_group) return false;
+          if (chatFilter === 'group' && !item.chat.is_group) return false;
+          if (q && !item.title.toLowerCase().includes(q) && !item.subtitle.toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          const aPin = pinnedIds.includes(a.chat.id) ? 1 : 0;
+          const bPin = pinnedIds.includes(b.chat.id) ? 1 : 0;
+          return bPin - aPin;
+        });
 
       if (filtered.length === 0) {
         list.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Чатов пока нет. Нажми кнопку ✎ в правом верхнем углу!</div>';
@@ -1835,8 +2060,9 @@
       }
 
       for (const item of filtered) {
+        const isPinned = pinnedIds.includes(item.chat.id);
         const div = document.createElement('div');
-        div.className = 'chat-item';
+        div.className = 'chat-item' + (isPinned ? ' pinned-chat' : '');
         const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : '');
         const avContent = item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title);
         const isOnline = !item.chat.is_group && !item.isSaved && item.otherProfile?.id && onlineUserIds.has(item.otherProfile.id);
@@ -1849,7 +2075,10 @@
           <div class="chat-body">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
               <div class="name-row" style="min-width:0;"><strong>${escapeHtml(item.title)}</strong>${!item.chat.is_group && !item.isSaved ? badgeHtml(item.otherProfile) + moodChipHtml(item.otherProfile) + statusPillsHtml(item.otherProfile) : ''}</div>
-              ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
+              <div style="display:flex; align-items:center; gap:4px;">
+                ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
+                <button class="chat-pin-btn ${isPinned ? 'active' : ''}" onclick="togglePinChat('${item.chat.id}', event)" title="Закрепить чат">📌</button>
+              </div>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
               <div class="chat-sub" style="margin-top:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.subtitle)}</div>
@@ -2326,7 +2555,7 @@
       }).join('');
 
       wrap.innerHTML = `
-        <div class="msg ${isMine ? 'mine' : 'other'}">
+        <div class="msg ${isMine ? 'mine' : 'other'}" ondblclick="toggleReaction('${msg.id}', '❤️')">
           ${!isMine ? `<div class="msg-author"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span>${escapeHtml(author)}</span>${badgeHtml(senderProfile)}</div>` : ''}
           ${msg.reply_preview ? `<div class="msg-reply-quote">${escapeHtml(msg.reply_preview)}</div>` : ''}
           ${renderAttachmentHtml(msg.image_url)}
