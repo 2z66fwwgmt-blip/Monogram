@@ -8,10 +8,10 @@
   <style>
     :root {
       --bg-main: #0b1017;
-      --bg-panel: rgba(22, 31, 43, 0.86);
+      --bg-panel: rgba(22, 31, 43, 0.88);
       --bg-card: #161f2c;
       --bg-input: #1e2938;
-      --border: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.08);
       --accent: #2ea6ff;
       --accent-grad: linear-gradient(135deg, #37bbfe 0%, #0077ff 100%);
       --mine-grad: linear-gradient(135deg, #2b5885 0%, #1e3f63 100%);
@@ -62,21 +62,22 @@
     #app-screen {
       display: flex; flex-direction: column; height: 100dvh; max-width: 740px; width: 100%;
       margin: 0 auto; background: var(--bg-main); border-left: 1px solid var(--border); border-right: 1px solid var(--border);
+      position: relative;
     }
 
     .header {
       background: var(--bg-panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-      padding: 11px 14px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; border-bottom: 1px solid var(--border); z-index: 10;
+      padding: 11px 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; border-bottom: 1px solid var(--border); z-index: 10;
     }
-    .header h3 { font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
+    .header h3 { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 6px; }
     .header-sub { font-size: 11px; color: #5ec2ff; margin-top: 1px; min-height: 14px; }
     .icon-btn {
-      background: rgba(46, 166, 255, 0.12); padding: 7px 10px; border-radius: 11px;
-      font-size: 13px; font-weight: 600; color: #5ec2ff; white-space: nowrap;
+      background: rgba(46, 166, 255, 0.13); padding: 7px 9px; border-radius: 11px;
+      font-size: 12px; font-weight: 600; color: #5ec2ff; white-space: nowrap;
     }
-    .icon-btn.ghost { background: none; padding: 6px 8px; }
-    .icon-btn.red { background: rgba(255, 92, 92, 0.12); color: #ff7b7b; }
+    .icon-btn.ghost { background: none; padding: 6px 7px; font-size: 13px; }
+    .icon-btn.red { background: rgba(255, 92, 92, 0.13); color: #ff7b7b; }
 
     /* Галочки */
     .verified-badge {
@@ -92,10 +93,10 @@
     /* Поиск и вкладки чатов */
     .search-wrap { padding: 10px 14px 6px; background: var(--bg-main); }
     .search-input { border-radius: 12px; padding: 9px 13px; font-size: 14px; background: #141c27; }
-    .tabs-row { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--border); }
+    .tabs-row { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--border); overflow-x: auto; }
     .tab-pill {
       padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
-      background: #141c27; color: var(--text-muted); cursor: pointer; border: 1px solid transparent;
+      background: #141c27; color: var(--text-muted); cursor: pointer; border: 1px solid transparent; white-space: nowrap;
     }
     .tab-pill.active { background: rgba(46, 166, 255, 0.16); color: #5ec2ff; border-color: rgba(46, 166, 255, 0.35); }
 
@@ -112,6 +113,7 @@
       font-size: 18px; flex-shrink: 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
     .avatar.group-av { background: linear-gradient(135deg, #7c5cff 0%, #4c35de 100%); }
+    .avatar.saved-av { background: linear-gradient(135deg, #34c759 0%, #00994d 100%); }
     .avatar.lg { width: 88px; height: 88px; font-size: 32px; margin: 0 auto; }
     .avatar img, .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .msg-avatar {
@@ -120,6 +122,7 @@
       font-size: 11px; font-weight: 700; overflow: hidden; flex-shrink: 0;
     }
     .chat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .chat-time { font-size: 11px; color: var(--text-muted); flex-shrink: 0; }
 
     /* Закреп в чате */
     #pin-banner {
@@ -132,7 +135,7 @@
     .pin-text { color: #dce7f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Окно переписки */
-    #room-view { display: flex; flex-direction: column; height: 100%; }
+    #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
     #messages {
       flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px;
       background-color: #0b1017;
@@ -145,7 +148,7 @@
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
 
     .msg {
-      padding: 9px 13px; border-radius: 18px; font-size: 15px; line-height: 1.38;
+      padding: 9px 13px; border-radius: 18px; font-size: 15px; line-height: 1.4;
       word-break: break-word; width: fit-content; max-width: 100%;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
@@ -157,9 +160,26 @@
     .msg-audio { width: 220px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
     .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 10px; color: #9db0c7; margin-top: 3px; }
 
+    /* Форматирование и спойлеры */
+    .msg-body a { color: #7cc6ff; text-decoration: underline; }
+    .msg-body code { background: rgba(0,0,0,0.35); padding: 1px 5px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .spoiler {
+      background: #3a4a5e; color: transparent; border-radius: 5px; padding: 0 4px;
+      cursor: pointer; user-select: none; transition: background 0.2s, color 0.2s;
+    }
+    .spoiler.revealed { background: rgba(255,255,255,0.1); color: inherit; user-select: text; }
+
     .msg-tools { display: flex; gap: 5px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
     .tool-chip { background: #151e2b; border: 1px solid var(--border); color: #b8c7d9; border-radius: 10px; padding: 2px 7px; font-size: 11px; cursor: pointer; }
     .tool-chip.active { background: rgba(46, 166, 255, 0.2); color: #fff; border-color: #5ec2ff; }
+
+    /* Плавающая кнопка вниз */
+    #scroll-bottom-btn {
+      position: absolute; right: 16px; bottom: 72px; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bg-panel); border: 1px solid var(--border); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35); z-index: 8; padding: 0;
+    }
 
     /* Плашка ответа / редактирования */
     #reply-banner {
@@ -192,6 +212,19 @@
     .field-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; display: block; }
     .status-msg { font-size: 13px; text-align: center; min-height: 18px; color: #64b5f6; }
     .admin-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hint-box { font-size: 12px; color: var(--text-muted); background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: 12px; line-height: 1.45; }
+
+    /* Модалка пересылки */
+    #forward-modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 380px; max-height: 75dvh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .modal-list { overflow-y: auto; }
   </style>
 </head>
 <body>
@@ -215,7 +248,8 @@
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
         <h3>MiniGram</h3>
-        <div style="display:flex; gap:5px; align-items:center;">
+        <div style="display:flex; gap:4px; align-items:center;">
+          <button class="icon-btn" onclick="openSavedMessages()">Избранное</button>
           <button class="icon-btn" onclick="openProfile()">Профиль</button>
           <button class="icon-btn" onclick="createDirectChat()">Личка</button>
           <button class="icon-btn" onclick="createChat()">+ Чат</button>
@@ -243,6 +277,7 @@
           <h3 id="room-title">Чат</h3>
           <div id="typing-indicator" class="header-sub"></div>
         </div>
+        <button id="add-member-btn" class="icon-btn hidden" onclick="addMemberToGroup()">+ Участник</button>
         <button id="delete-chat-btn" class="icon-btn red" onclick="deleteCurrentChat()">Удалить</button>
       </div>
 
@@ -254,7 +289,8 @@
         <button class="icon-btn ghost" style="color:#ff7b7b;" onclick="event.stopPropagation(); unpinMessage();">✕</button>
       </div>
 
-      <div id="messages"></div>
+      <div id="messages" onscroll="onMessagesScroll()"></div>
+      <button id="scroll-bottom-btn" class="hidden" onclick="scrollMessagesToBottom()" title="Вниз">↓</button>
 
       <div id="reply-banner" class="hidden">
         <div id="reply-text-preview">Ответ на сообщение</div>
@@ -304,6 +340,11 @@
 
         <button onclick="saveProfile()">Сохранить профиль</button>
         <div id="profile-msg" class="status-msg"></div>
+
+        <div class="hint-box">
+          <strong>Форматирование в чатах:</strong><br/>
+          <code>**жирный**</code>, <code>*курсив*</code>, <code>`код`</code>, <code>||спойлер||</code>
+        </div>
       </div>
 
       <!-- Панель выдачи галочек для Admin -->
@@ -347,6 +388,17 @@
         </div>
       </div>
     </div>
+
+    <!-- Модальное окно пересылки -->
+    <div id="forward-modal" class="hidden" onclick="closeForwardModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+          <span>Переслать в чат...</span>
+          <button class="icon-btn ghost" onclick="closeForwardModal()">✕</button>
+        </div>
+        <div id="forward-chat-list" class="modal-list"></div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -366,6 +418,7 @@
     let chatFilter = 'all';
     let replyTarget = null;
     let editingMessageId = null;
+    let forwardingMsgId = null;
     let pendingPhotoFile = null;
     let typingTimeout = null;
     let mediaRecorder = null;
@@ -384,6 +437,21 @@
         return `<img src="${escapeHtml(avatarUrl)}" alt="avatar" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(letter)}';" />`;
       }
       return escapeHtml(letter);
+    }
+
+    function formatMessageText(rawText) {
+      let safe = escapeHtml(rawText || '');
+      // Ссылки
+      safe = safe.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      // Код `...`
+      safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // Жирный **...**
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      // Курсив *...*
+      safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      // Спойлер ||...||
+      safe = safe.replace(/\|\|([^|]+)\|\|/g, '<span class="spoiler" onclick="this.classList.toggle(\'revealed\')">$1</span>');
+      return safe.replace(/\n/g, '<br/>');
     }
 
     function isAdminUser() {
@@ -485,7 +553,7 @@
     }
 
     function openPeerFromHeader() {
-      if (!currentChatMeta || currentChatMeta.isGroup || !currentChatMeta.dmProfile) return;
+      if (!currentChatMeta || currentChatMeta.isGroup || currentChatMeta.isSaved || !currentChatMeta.dmProfile) return;
       const peer = profilesCache[currentChatMeta.dmProfile.id] || currentChatMeta.dmProfile;
       document.getElementById('room-view').classList.add('hidden');
       document.getElementById('peer-view').classList.remove('hidden');
@@ -629,11 +697,23 @@
 
       const { data: chats } = await db.from('chats').select('*').in('id', myChatIds).order('created_at', { ascending: false });
       const { data: allMembers } = await db.from('chat_members').select('chat_id, user_id').in('chat_id', myChatIds);
+      const { data: recentMsgs } = await db
+        .from('messages')
+        .select('chat_id, content, image_url, created_at')
+        .in('chat_id', myChatIds)
+        .order('created_at', { ascending: false })
+        .limit(200);
+
+      const lastMsgByChat = {};
+      (recentMsgs || []).forEach(m => {
+        if (!lastMsgByChat[m.chat_id]) lastMsgByChat[m.chat_id] = m;
+      });
 
       loadedChatsCache = (chats || []).map(chat => {
         let title = chat.title || chat.name || 'Чат';
         let subtitle = chat.is_group ? 'Групповой чат' : 'Личный чат';
         let otherProfile = null;
+        let isSaved = false;
 
         if (!chat.is_group) {
           const membersOfChat = (allMembers || []).filter(m => m.chat_id === chat.id);
@@ -641,14 +721,23 @@
           if (other && profilesCache[other.user_id]) {
             otherProfile = profilesCache[other.user_id];
             title = otherProfile.username;
-            subtitle = otherProfile.bio ? otherProfile.bio : '@' + otherProfile.username;
+            subtitle = '@' + otherProfile.username;
           } else {
-            otherProfile = profilesCache[currentUser.id] || null;
-            title = otherProfile?.username || 'Избранное';
-            subtitle = 'Личный диалог';
+            isSaved = true;
+            title = 'Избранное';
+            subtitle = 'Личные заметки и сохранённое';
           }
         }
-        return { chat, title, subtitle, otherProfile };
+
+        const last = lastMsgByChat[chat.id];
+        let lastTime = '';
+        if (last) {
+          if (last.content) subtitle = last.content.replace(/\|\|([^|]+)\|\|/g, '••••');
+          else if (last.image_url) subtitle = /\.(webm|ogg|mp3|m4a|wav)/i.test(last.image_url) ? '🎙️ Голосовое сообщение' : '📷 Фотография';
+          lastTime = new Date(last.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        return { chat, title, subtitle, otherProfile, isSaved, lastTime };
       });
 
       renderChatList();
@@ -674,16 +763,36 @@
       for (const item of filtered) {
         const div = document.createElement('div');
         div.className = 'chat-item';
+        const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : '');
+        const avContent = item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title);
+
         div.innerHTML = `
-          <div class="avatar ${item.chat.is_group ? 'group-av' : ''}">${avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title)}</div>
+          <div class="avatar ${avClass}">${avContent}</div>
           <div style="min-width:0; flex:1;">
-            <div class="name-row"><strong>${escapeHtml(item.title)}</strong>${!item.chat.is_group ? badgeHtml(item.otherProfile) : ''}</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+              <div class="name-row" style="min-width:0;"><strong>${escapeHtml(item.title)}</strong>${!item.chat.is_group && !item.isSaved ? badgeHtml(item.otherProfile) : ''}</div>
+              ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
+            </div>
             <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(item.subtitle)}</div>
           </div>
         `;
-        div.onclick = () => openChat(item.chat.id, item.title, !item.chat.is_group ? item.otherProfile : null, item.chat.is_group);
+        div.onclick = () => openChat(item.chat.id, item.title, !item.chat.is_group ? item.otherProfile : null, item.chat.is_group, item.isSaved);
         list.appendChild(div);
       }
+    }
+
+    async function openSavedMessages() {
+      await loadChats();
+      const existingSaved = loadedChatsCache.find(item => item.isSaved);
+      if (existingSaved) {
+        openChat(existingSaved.chat.id, 'Избранное', null, false, true);
+        return;
+      }
+      const { data: newChat, error } = await db.from('chats').insert({ title: 'Избранное', is_group: false }).select().single();
+      if (error) { alert('Ошибка создания Избранного: ' + error.message); return; }
+      await db.from('chat_members').insert({ chat_id: newChat.id, user_id: currentUser.id });
+      await loadChats();
+      openChat(newChat.id, 'Избранное', null, false, true);
     }
 
     async function createChat() {
@@ -693,7 +802,33 @@
       if (error) { alert('Ошибка создания чата:\n' + error.message); return; }
       await db.from('chat_members').insert({ chat_id: data.id, user_id: currentUser.id });
       await loadChats();
-      openChat(data.id, data.title || title.trim(), null, true);
+      openChat(data.id, data.title || title.trim(), null, true, false);
+    }
+
+    async function addMemberToGroup() {
+      if (!currentChatId || !currentChatMeta?.isGroup) return;
+      const rawNick = prompt('Введи никнейм пользователя для добавления в группу (без @):');
+      if (!rawNick || !rawNick.trim()) return;
+      const targetNick = rawNick.trim().replace(/^@/, '');
+      await loadProfiles();
+
+      const targetUser = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === targetNick.toLowerCase());
+      if (!targetUser) { alert(`Пользователь @${targetNick} не найден.`); return; }
+
+      const { error } = await db.from('chat_members').upsert(
+        { chat_id: currentChatId, user_id: targetUser.id },
+        { onConflict: 'chat_id,user_id', ignoreDuplicates: true }
+      );
+      if (error) { alert('Ошибка добавления участника: ' + error.message); return; }
+      alert(`Пользователь @${targetUser.username} добавлен в группу!`);
+      updateGroupSubtitle();
+    }
+
+    async function updateGroupSubtitle() {
+      if (!currentChatId || !currentChatMeta?.isGroup) return;
+      const { data } = await db.from('chat_members').select('user_id').eq('chat_id', currentChatId);
+      const count = (data || []).length;
+      document.getElementById('typing-indicator').textContent = `участников: ${count}`;
     }
 
     async function createDirectChat() {
@@ -705,6 +840,11 @@
       const targetUser = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === targetNick.toLowerCase());
       if (!targetUser) { alert(`Пользователь "${targetNick}" не найден.`); return; }
 
+      if (targetUser.id === currentUser.id) {
+        openSavedMessages();
+        return;
+      }
+
       const { data: myRows } = await db.from('chat_members').select('chat_id').eq('user_id', currentUser.id);
       const { data: theirRows } = await db.from('chat_members').select('chat_id').eq('user_id', targetUser.id);
       const commonIds = (myRows || []).map(r => r.chat_id).filter(id => (theirRows || []).some(t => t.chat_id === id));
@@ -712,7 +852,7 @@
       if (commonIds.length > 0) {
         const { data: existingDirect } = await db.from('chats').select('*').in('id', commonIds).eq('is_group', false).limit(1);
         if (existingDirect && existingDirect.length > 0) {
-          openChat(existingDirect[0].id, targetUser.username, targetUser, false);
+          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false);
           return;
         }
       }
@@ -720,13 +860,12 @@
       const { data: newChat, error: chatErr } = await db.from('chats').insert({ title: targetUser.username, is_group: false }).select().single();
       if (chatErr) { alert('Ошибка создания личного чата:\n' + chatErr.message); return; }
 
-      const membersToInsert = targetUser.id === currentUser.id
-        ? [{ chat_id: newChat.id, user_id: currentUser.id }]
-        : [{ chat_id: newChat.id, user_id: currentUser.id }, { chat_id: newChat.id, user_id: targetUser.id }];
-
-      await db.from('chat_members').insert(membersToInsert);
+      await db.from('chat_members').insert([
+        { chat_id: newChat.id, user_id: currentUser.id },
+        { chat_id: newChat.id, user_id: targetUser.id }
+      ]);
       await loadChats();
-      openChat(newChat.id, targetUser.username, targetUser, false);
+      openChat(newChat.id, targetUser.username, targetUser, false, false);
     }
 
     async function deleteCurrentChat() {
@@ -768,18 +907,37 @@
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    async function openChat(chatId, title, dmProfile = null, isGroup = true) {
+    function onMessagesScroll() {
+      const box = document.getElementById('messages');
+      const btn = document.getElementById('scroll-bottom-btn');
+      const distFromBottom = box.scrollHeight - box.scrollTop - box.clientHeight;
+      btn.classList.toggle('hidden', distFromBottom < 180);
+    }
+
+    function scrollMessagesToBottom() {
+      const box = document.getElementById('messages');
+      box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' });
+    }
+
+    async function openChat(chatId, title, dmProfile = null, isGroup = true, isSaved = false) {
       currentChatId = chatId;
-      currentChatMeta = { title, dmProfile, isGroup };
+      currentChatMeta = { title, dmProfile, isGroup, isSaved };
       cancelComposerMode();
 
+      document.getElementById('add-member-btn').classList.toggle('hidden', !isGroup);
+
       const ind = document.getElementById('typing-indicator');
-      ind.textContent = !isGroup && dmProfile ? 'нажми, чтобы открыть профиль' : 'групповой чат';
-      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${dmProfile ? badgeHtml(dmProfile) : ''}`;
+      if (isSaved) ind.textContent = 'облачное хранилище заметок';
+      else if (!isGroup && dmProfile) ind.textContent = 'нажми, чтобы открыть профиль';
+      else ind.textContent = 'групповой чат';
+
+      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${dmProfile && !isSaved ? badgeHtml(dmProfile) : ''}`;
       document.getElementById('list-view').classList.add('hidden');
       document.getElementById('profile-view').classList.add('hidden');
       document.getElementById('peer-view').classList.add('hidden');
       document.getElementById('room-view').classList.remove('hidden');
+
+      if (isGroup) updateGroupSubtitle();
 
       const box = document.getElementById('messages');
       box.innerHTML = '';
@@ -794,6 +952,7 @@
       });
       updatePinnedBanner();
       box.scrollTop = box.scrollHeight;
+      onMessagesScroll();
 
       if (realtimeChannel) db.removeChannel(realtimeChannel);
       realtimeChannel = db
@@ -819,7 +978,8 @@
             ind.textContent = `${payload.payload?.username || 'Собеседник'} печатает...`;
             clearTimeout(typingTimeout);
             typingTimeout = setTimeout(() => {
-              ind.textContent = !isGroup && dmProfile ? 'нажми, чтобы открыть профиль' : 'групповой чат';
+              if (isGroup) updateGroupSubtitle();
+              else ind.textContent = !isGroup && dmProfile ? 'нажми, чтобы открыть профиль' : '';
             }, 1800);
           }
         })
@@ -854,6 +1014,52 @@
       const inp = document.getElementById('msg-input');
       inp.value = msg.content || '';
       inp.focus();
+    }
+
+    function openForwardModal(msgId) {
+      if (!messagesCache[msgId]) return;
+      forwardingMsgId = msgId;
+      const modal = document.getElementById('forward-modal');
+      const list = document.getElementById('forward-chat-list');
+      list.innerHTML = '';
+
+      for (const item of loadedChatsCache) {
+        const row = document.createElement('div');
+        row.className = 'chat-item';
+        row.innerHTML = `
+          <div class="avatar ${item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : '')}" style="width:38px; height:38px; font-size:15px;">
+            ${item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title)}
+          </div>
+          <div><strong>${escapeHtml(item.title)}</strong></div>
+        `;
+        row.onclick = () => forwardToChat(item.chat.id, item.title);
+        list.appendChild(row);
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeForwardModal() {
+      forwardingMsgId = null;
+      document.getElementById('forward-modal').classList.add('hidden');
+    }
+
+    async function forwardToChat(targetChatId, targetTitle) {
+      const orig = messagesCache[forwardingMsgId];
+      closeForwardModal();
+      if (!orig) return;
+
+      const origAuthor = profilesCache[orig.sender_id]?.username || 'Пользователь';
+      const { error } = await db.from('messages').insert({
+        chat_id: targetChatId,
+        sender_id: currentUser.id,
+        content: orig.content || '',
+        image_url: orig.image_url || null,
+        reply_preview: `↪ Переслано от @${origAuthor}`
+      });
+
+      if (error) alert('Ошибка пересылки: ' + error.message);
+      else alert(`Переслано в «${targetTitle}»`);
     }
 
     function cancelComposerMode() {
@@ -986,15 +1192,16 @@
           ${!isMine ? `<div class="msg-author"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span>${escapeHtml(author)}</span>${badgeHtml(senderProfile)}</div>` : ''}
           ${msg.reply_preview ? `<div class="msg-reply-quote">${escapeHtml(msg.reply_preview)}</div>` : ''}
           ${renderAttachmentHtml(msg.image_url)}
-          ${msg.content ? `<div>${escapeHtml(msg.content)}</div>` : ''}
+          ${msg.content ? `<div class="msg-body">${formatMessageText(msg.content)}</div>` : ''}
           <div class="msg-meta">${isEdited ? '<span>изменено</span>' : ''}<span>${time}</span>${isMine ? '<span>✓✓</span>' : ''}</div>
         </div>
         <div class="msg-tools">
           ${reactionChips}
-          <span class="tool-chip" onclick="setReply('${msg.id}')">↩</span>
-          <span class="tool-chip" onclick="pinMessage('${msg.id}')">📌</span>
-          ${isMine && msg.content ? `<span class="tool-chip" onclick="startEditMessage('${msg.id}')">✏️</span>` : ''}
-          ${isMine ? `<span class="tool-chip" style="color:#ff8a8a;" onclick="deleteMessage('${msg.id}')">🗑</span>` : ''}
+          <span class="tool-chip" onclick="setReply('${msg.id}')" title="Ответить">↩</span>
+          <span class="tool-chip" onclick="openForwardModal('${msg.id}')" title="Переслать">↪</span>
+          <span class="tool-chip" onclick="pinMessage('${msg.id}')" title="Закрепить">📌</span>
+          ${isMine && msg.content ? `<span class="tool-chip" onclick="startEditMessage('${msg.id}')" title="Редактировать">✏️</span>` : ''}
+          ${isMine ? `<span class="tool-chip" style="color:#ff8a8a;" onclick="deleteMessage('${msg.id}')" title="Удалить">🗑</span>` : ''}
         </div>
       `;
     }
