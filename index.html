@@ -77,7 +77,6 @@
 
     .hidden { display: none !important; }
 
-    /* Экран PIN-блокировки */
     #pin-lock-screen {
       position: fixed;
       inset: 0;
@@ -322,6 +321,49 @@
     .verified-badge.lg { width: 20px; height: 20px; font-size: 12px; }
     .name-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
+    /* Специальные значки статусов и выделение админов */
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+    .role-tag.blogger { background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.45); color: #f9a8d4; }
+    .role-tag.dev { background: rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.48); color: #93c5fd; }
+    .role-tag.vip { background: rgba(168, 85, 247, 0.22); border-color: rgba(168, 85, 247, 0.48); color: #e9d5ff; }
+    .role-tag.sponsor { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #fde047; }
+    .role-tag.legend { background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+
+    .admin-crown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde047;
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.2);
+      white-space: nowrap;
+    }
+    .admin-crown-badge.super {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(59, 130, 246, 0.22));
+      border-color: rgba(192, 132, 252, 0.65);
+      color: #f3e8ff;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.28);
+    }
+    .avatar.admin-ring { box-shadow: 0 0 0 2.5px #fbbf24, 0 0 16px rgba(251, 191, 36, 0.55); }
+    .msg-author .admin-name-highlight { color: #fde047; font-weight: 700; }
+
     .mood-chip {
       display: inline-flex;
       align-items: center;
@@ -348,7 +390,6 @@
       text-align: center;
     }
 
-    /* Полоса историй */
     #stories-strip {
       display: flex;
       gap: 10px;
@@ -375,10 +416,7 @@
       align-items: center;
       justify-content: center;
     }
-    .story-ring.add-ring {
-      background: var(--bg-input);
-      border: 1.5px dashed rgba(59, 130, 246, 0.65);
-    }
+    .story-ring.add-ring { background: var(--bg-input); border: 1.5px dashed rgba(59, 130, 246, 0.65); }
     .story-ring-inner {
       width: 100%;
       height: 100%;
@@ -562,10 +600,7 @@
       position: relative;
       flex: 1;
     }
-    .dock-item.active {
-      background: rgba(59, 130, 246, 0.16);
-      color: #60a5fa;
-    }
+    .dock-item.active { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
     .dock-icon { font-size: 18px; line-height: 1; }
     .dock-count {
       position: absolute;
@@ -594,7 +629,6 @@
     .pin-title { color: #60a5fa; font-weight: 600; font-size: 11px; }
     .pin-text { color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Поиск внутри открытого чата */
     #room-search-bar {
       background: #12161f;
       border-bottom: 1px solid var(--border-subtle);
@@ -605,7 +639,6 @@
     }
     .msg-highlight .msg { outline: 2px solid #fbbf24; }
 
-    /* Окно переписки и обои */
     #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
     #messages {
       flex: 1;
@@ -678,7 +711,7 @@
 
     .msg.mine { background: var(--mine-grad); border-bottom-right-radius: 5px; }
     .msg.other { background: var(--other-bg); border: 1px solid var(--border-subtle); border-bottom-left-radius: 5px; }
-    .msg-author { font-size: 12px; color: #60a5fa; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .msg-author { font-size: 12px; color: #60a5fa; font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .msg-avatar { width: 24px; height: 24px; border-radius: 50%; background: #223247; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; overflow: hidden; flex-shrink: 0; }
     .msg-reply-quote { background: rgba(0, 0, 0, 0.28); border-left: 3px solid var(--accent); padding: 4px 8px; border-radius: 8px; font-size: 12px; color: #bfdbfe; margin-bottom: 5px; }
     .msg-img { max-width: 245px; max-height: 265px; border-radius: 13px; display: block; margin-bottom: 5px; object-fit: cover; cursor: zoom-in; }
@@ -897,7 +930,6 @@
 </head>
 <body>
 
-  <!-- Экран PIN-блокировки -->
   <div id="pin-lock-screen" class="hidden">
     <div class="pin-box">
       <div style="font-size:32px;">🔒</div>
@@ -1054,7 +1086,7 @@
       </div>
 
       <div class="profile-card">
-        <strong>Модерация и роли</strong>
+        <strong>Модерация, значки и роли</strong>
         <div>
           <label class="field-label" for="admin-screen-nick">Никнейм пользователя (без @)</label>
           <input id="admin-screen-nick" type="text" placeholder="Например: SecondAcc" />
@@ -1073,6 +1105,21 @@
         <div class="admin-row">
           <button style="flex:1;" onclick="adminActionFromScreen('verify_on')">Выдать галочку</button>
           <button class="secondary" style="flex:1;" onclick="adminActionFromScreen('verify_off')">Снять галочку</button>
+        </div>
+        <div>
+          <label class="field-label" for="admin-special-badge">Значок роли / статуса</label>
+          <select id="admin-special-badge">
+            <option value="none">Без спец-значка</option>
+            <option value="blogger">🎬 Блогер</option>
+            <option value="dev">💻 Разработчик</option>
+            <option value="vip">💎 VIP</option>
+            <option value="sponsor">🌟 Спонсор</option>
+            <option value="legend">👑 Легенда</option>
+          </select>
+        </div>
+        <div class="admin-row">
+          <button style="flex:1;" onclick="adminSetSpecialBadge(false)">Применить значок</button>
+          <button class="secondary" style="flex:1;" onclick="adminSetSpecialBadge(true)">Убрать значок</button>
         </div>
         <div class="admin-row">
           <button style="flex:1;" onclick="adminActionFromScreen('admin_on')">🛡️ Назначить админом</button>
@@ -1572,6 +1619,13 @@
       { emoji: '👑', name: 'Корона', price: 250 },
       { emoji: '🪐', name: 'Планета', price: 300 }
     ];
+    const SPECIAL_BADGES = {
+      blogger: { label: 'Блогер', icon: '🎬', cls: 'blogger' },
+      dev: { label: 'Разработчик', icon: '💻', cls: 'dev' },
+      vip: { label: 'VIP', icon: '💎', cls: 'vip' },
+      sponsor: { label: 'Спонсор', icon: '🌟', cls: 'sponsor' },
+      legend: { label: 'Легенда', icon: '👑', cls: 'legend' }
+    };
     const FRAME_COSTS = { none: 0, neon: 0, emerald: 30, violet: 40, gold: 50, cyberpink: 60 };
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1597,16 +1651,10 @@
     let mediaRecorder = null;
     let audioChunks = [];
 
-    /* PIN-блокировка */
-    function getSavedAppPin() {
-      return localStorage.getItem('mg_app_pin') || '';
-    }
+    function getSavedAppPin() { return localStorage.getItem('mg_app_pin') || ''; }
 
     function lockAppNow() {
-      if (!getSavedAppPin()) {
-        alert('Сначала задай PIN-код в Настройках и нажми «Сохранить профиль».');
-        return;
-      }
+      if (!getSavedAppPin()) { alert('Сначала задай PIN-код в Настройках и нажми «Сохранить профиль».'); return; }
       document.getElementById('pin-unlock-input').value = '';
       document.getElementById('pin-unlock-err').textContent = '';
       document.getElementById('pin-lock-screen').classList.remove('hidden');
@@ -1614,14 +1662,10 @@
 
     function unlockAppWithPin() {
       const entered = document.getElementById('pin-unlock-input').value.trim();
-      if (entered === getSavedAppPin()) {
-        document.getElementById('pin-lock-screen').classList.add('hidden');
-      } else {
-        document.getElementById('pin-unlock-err').textContent = 'Неверный PIN-код';
-      }
+      if (entered === getSavedAppPin()) document.getElementById('pin-lock-screen').classList.add('hidden');
+      else document.getElementById('pin-unlock-err').textContent = 'Неверный PIN-код';
     }
 
-    /* Черновики сообщений */
     function getDraftsMap() {
       try { return JSON.parse(localStorage.getItem('mg_drafts') || '{}'); }
       catch { return {}; }
@@ -1636,23 +1680,16 @@
     }
 
     function onMessageInputChange() {
-      if (currentChatId) {
-        saveDraftForChat(currentChatId, document.getElementById('msg-input').value);
-      }
+      if (currentChatId) saveDraftForChat(currentChatId, document.getElementById('msg-input').value);
       notifyTyping();
     }
 
-    /* Поиск внутри открытого чата */
     function toggleRoomSearchBar() {
       const bar = document.getElementById('room-search-bar');
       bar.classList.toggle('hidden');
       const inp = document.getElementById('room-search-input');
-      if (bar.classList.contains('hidden')) {
-        inp.value = '';
-        filterRoomMessages();
-      } else {
-        inp.focus();
-      }
+      if (bar.classList.contains('hidden')) { inp.value = ''; filterRoomMessages(); }
+      else inp.focus();
     }
 
     function filterRoomMessages() {
@@ -1661,19 +1698,12 @@
         const el = document.getElementById('wrap-' + msg.id);
         if (!el) return;
         const txt = (msg.content || '').toLowerCase();
-        if (!q) {
-          el.classList.remove('hidden', 'msg-highlight');
-        } else if (txt.includes(q)) {
-          el.classList.remove('hidden');
-          el.classList.add('msg-highlight');
-        } else {
-          el.classList.add('hidden');
-          el.classList.remove('msg-highlight');
-        }
+        if (!q) { el.classList.remove('hidden', 'msg-highlight'); }
+        else if (txt.includes(q)) { el.classList.remove('hidden'); el.classList.add('msg-highlight'); }
+        else { el.classList.add('hidden'); el.classList.remove('msg-highlight'); }
       });
     }
 
-    /* Быстрые стикеры */
     async function sendSticker(emoji) {
       if (!currentChatId || !ensureCanAct('отправка стикеров')) return;
       if (currentChatMeta?.isGroup && currentChatMeta?.readOnly && !canManageCurrentGroup()) {
@@ -1681,16 +1711,11 @@
         return;
       }
       document.getElementById('quick-bar').classList.add('hidden');
-      const { error } = await db.from('messages').insert({
-        chat_id: currentChatId,
-        sender_id: currentUser.id,
-        content: `[STICKER:${emoji}]`
-      });
+      const { error } = await db.from('messages').insert({ chat_id: currentChatId, sender_id: currentUser.id, content: `[STICKER:${emoji}]` });
       if (error) alert('Ошибка отправки стикера: ' + error.message);
       else await addRatingPoints(currentUser.id, 5);
     }
 
-    /* Режим «Только чтение» в группе */
     async function toggleGroupReadOnly() {
       if (!currentChatId || !currentChatMeta?.isGroup || !canManageCurrentGroup()) return;
       const next = !Boolean(currentChatMeta.readOnly);
@@ -1701,7 +1726,6 @@
       alert(next ? 'Режим «Только чтение» включён' : 'Режим «Только чтение» выключен');
     }
 
-    /* Кастомизация */
     function applyCustomizationFromProfile(prof) {
       const p = prof || {};
       const bStyle = p.bubble_style || 'tg';
@@ -1742,16 +1766,13 @@
       const myGiftsGrid = document.getElementById('my-gifts-list');
       if (myGiftsGrid) {
         myGiftsGrid.classList.toggle('compact-strip', gMode === 'compact');
-        if (gMode === 'hide_empty' && myGiftsGrid.textContent.includes('Подарков пока нет')) {
-          myGiftsGrid.parentElement.classList.add('hidden');
-        } else {
-          myGiftsGrid.parentElement.classList.remove('hidden');
-        }
+        if (gMode === 'hide_empty' && myGiftsGrid.textContent.includes('Подарков пока нет')) myGiftsGrid.parentElement.classList.add('hidden');
+        else myGiftsGrid.parentElement.classList.remove('hidden');
       }
     }
 
     function previewCustomization() {
-      const draft = {
+      applyCustomizationFromProfile({
         ...(getMyProfile() || {}),
         bubble_style: document.getElementById('edit-bubble-style')?.value || 'tg',
         msg_font_size: document.getElementById('edit-msg-font-size')?.value || 'md',
@@ -1760,8 +1781,7 @@
         dock_style: document.getElementById('edit-dock-style')?.value || 'glass',
         rating_badge_style: document.getElementById('edit-rating-badge-style')?.value || 'blue',
         gifts_view_mode: document.getElementById('edit-gifts-view-mode')?.value || 'grid'
-      };
-      applyCustomizationFromProfile(draft);
+      });
     }
 
     function getSavedAccounts() {
@@ -1781,10 +1801,7 @@
       const box = document.getElementById('saved-accounts-list');
       if (!box) return;
       const list = getSavedAccounts();
-      if (list.length === 0) {
-        box.innerHTML = '<div class="chat-sub">Сохранённых аккаунтов пока нет</div>';
-        return;
-      }
+      if (list.length === 0) { box.innerHTML = '<div class="chat-sub">Сохранённых аккаунтов пока нет</div>'; return; }
       box.innerHTML = list.map(acc => {
         const isCurrent = (currentUser?.email || '').toLowerCase() === acc.email.toLowerCase();
         return `
@@ -1793,9 +1810,7 @@
               <strong>@${escapeHtml(acc.username || acc.email.split('@')[0])}</strong>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(acc.email)}</div>
             </div>
-            ${isCurrent
-              ? '<span class="status-pill owner">Активен</span>'
-              : `<button class="icon-btn" onclick="switchToSavedAccount('${escapeHtml(acc.email)}')">Переключить</button>`}
+            ${isCurrent ? '<span class="status-pill owner">Активен</span>' : `<button class="icon-btn" onclick="switchToSavedAccount('${escapeHtml(acc.email)}')">Переключить</button>`}
           </div>
         `;
       }).join('');
@@ -1811,9 +1826,7 @@
       document.getElementById('auth-error').textContent = email ? `Введи пароль для ${email}` : '';
     }
 
-    async function addAnotherAccountPrompt() {
-      await switchToSavedAccount('');
-    }
+    async function addAnotherAccountPrompt() { await switchToSavedAccount(''); }
 
     function applyChatWallpaper() {
       const box = document.getElementById('messages');
@@ -1865,11 +1878,7 @@
     }
 
     async function loadStories() {
-      const { data } = await db
-        .from('user_stories')
-        .select('id, user_id, caption, media_url, bg_theme, created_at')
-        .order('created_at', { ascending: false })
-        .limit(20);
+      const { data } = await db.from('user_stories').select('id, user_id, caption, media_url, bg_theme, created_at').order('created_at', { ascending: false }).limit(20);
       storiesCache = data || [];
       renderStoriesStrip();
     }
@@ -1879,9 +1888,7 @@
       if (!strip) return;
       let html = `
         <div class="story-bubble-item" onclick="openStoryCreateModal()">
-          <div class="story-ring add-ring">
-            <div class="story-ring-inner">+</div>
-          </div>
+          <div class="story-ring add-ring"><div class="story-ring-inner">+</div></div>
           <span class="story-label">История</span>
         </div>
       `;
@@ -1890,9 +1897,7 @@
         const av = profilesCache[st.user_id]?.avatar_url || null;
         html += `
           <div class="story-bubble-item" onclick="openStoryViewModal(${idx})">
-            <div class="story-ring">
-              <div class="story-ring-inner">${avatarInnerHtml(av, author)}</div>
-            </div>
+            <div class="story-ring"><div class="story-ring-inner">${avatarInnerHtml(av, author)}</div></div>
             <span class="story-label">@${escapeHtml(author)}</span>
           </div>
         `;
@@ -1907,9 +1912,7 @@
       document.getElementById('story-create-modal').classList.remove('hidden');
     }
 
-    function closeStoryCreateModal() {
-      document.getElementById('story-create-modal').classList.add('hidden');
-    }
+    function closeStoryCreateModal() { document.getElementById('story-create-modal').classList.add('hidden'); }
 
     function updateStoryPreview() {
       const txt = document.getElementById('story-caption-input').value.trim() || 'Твоя история...';
@@ -1943,9 +1946,7 @@
       document.getElementById('story-view-modal').classList.remove('hidden');
     }
 
-    function closeStoryViewModal() {
-      document.getElementById('story-view-modal').classList.add('hidden');
-    }
+    function closeStoryViewModal() { document.getElementById('story-view-modal').classList.add('hidden'); }
 
     async function uploadGroupAvatar(e) {
       const file = e.target.files?.[0];
@@ -1955,12 +1956,10 @@
       const path = `groups/${currentChatId}_${Date.now()}.${ext}`;
       const { error: upErr } = await db.storage.from('chat-images').upload(path, file, { upsert: true });
       if (upErr) { alert('Ошибка загрузки аватара группы: ' + upErr.message); return; }
-
       const { data: pubData } = db.storage.from('chat-images').getPublicUrl(path);
       const url = pubData?.publicUrl || null;
       const { error: dbErr } = await db.from('chats').update({ avatar_url: url }).eq('id', currentChatId);
       if (dbErr) { alert('Ошибка сохранения аватара группы: ' + dbErr.message); return; }
-
       currentChatMeta.avatarUrl = url;
       document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(url, currentChatMeta.title);
       await loadChats();
@@ -2047,9 +2046,7 @@
       if (!box) return;
       box.classList.toggle('hidden');
       if (box.classList.contains('hidden')) return;
-      const sorted = Object.values(profilesCache)
-        .sort((a, b) => Number(b.rating_points ?? 100) - Number(a.rating_points ?? 100))
-        .slice(0, 10);
+      const sorted = Object.values(profilesCache).sort((a, b) => Number(b.rating_points ?? 100) - Number(a.rating_points ?? 100)).slice(0, 10);
       box.innerHTML = sorted.map((u, idx) => {
         const info = getRatingInfo(u.rating_points);
         return `
@@ -2066,10 +2063,7 @@
       document.body.classList.toggle('theme-amoled', saved === 'amoled');
     }
 
-    function setAppTheme(theme) {
-      localStorage.setItem('mg_theme', theme);
-      applySavedTheme();
-    }
+    function setAppTheme(theme) { localStorage.setItem('mg_theme', theme); applySavedTheme(); }
 
     function frameClassFor(profile) {
       const f = profile?.avatar_frame || 'none';
@@ -2105,9 +2099,30 @@
       return `<span class="${cls}">✓</span>`;
     }
 
-    function staffBadgeHtml(profile) {
-      if (!profile?.is_staff_admin) return '';
-      return `<span class="status-pill owner">🛡️ Админ</span>`;
+    function specialBadgeHtml(profile) {
+      const key = profile?.special_badge;
+      if (!key || !SPECIAL_BADGES[key]) return '';
+      const b = SPECIAL_BADGES[key];
+      return `<span class="role-tag ${b.cls}">${b.icon} ${b.label}</span>`;
+    }
+
+    function isProfileSuperAdmin(profile) {
+      return Boolean(profile && profile.email && profile.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
+    }
+
+    function isProfileAnyAdmin(profile) {
+      return Boolean(profile && (profile.is_staff_admin || isProfileSuperAdmin(profile)));
+    }
+
+    function adminHighlightBadgeHtml(profile) {
+      if (!profile) return '';
+      if (isProfileSuperAdmin(profile)) return `<span class="admin-crown-badge super">👑 Главный админ</span>`;
+      if (profile.is_staff_admin) return `<span class="admin-crown-badge">🛡️ Админ</span>`;
+      return '';
+    }
+
+    function adminAvatarClass(profile) {
+      return isProfileAnyAdmin(profile) ? 'admin-ring' : '';
     }
 
     function moodChipHtml(profile) {
@@ -2145,14 +2160,8 @@
       return safe.replace(/\n/g, '<br/>');
     }
 
-    function isSuperAdmin() {
-      return (currentUser?.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    }
-
-    function isAdminUser() {
-      return isSuperAdmin() || Boolean(profilesCache[currentUser?.id]?.is_staff_admin);
-    }
-
+    function isSuperAdmin() { return (currentUser?.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase(); }
+    function isAdminUser() { return isSuperAdmin() || Boolean(profilesCache[currentUser?.id]?.is_staff_admin); }
     function getMyProfile() { return profilesCache[currentUser?.id] || null; }
 
     function getBlockedSet() {
@@ -2213,17 +2222,11 @@
     }
 
     function setActiveDockButton(tabName) {
-      document.querySelectorAll('.dock-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
+      document.querySelectorAll('.dock-item').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
     }
 
     async function switchDockTab(tabName) {
-      if (currentChatId && realtimeChannel) {
-        db.removeChannel(realtimeChannel);
-        currentChatId = null;
-        currentChatMeta = null;
-      }
+      if (currentChatId && realtimeChannel) { db.removeChannel(realtimeChannel); currentChatId = null; currentChatMeta = null; }
       setActiveDockButton(tabName);
       hideAllMainScreens();
       document.getElementById('bottom-dock').classList.remove('hidden');
@@ -2265,8 +2268,7 @@
     }
 
     async function clearCurrentChatHistory() {
-      if (!currentChatId) return;
-      if (!confirm('Очистить все сообщения в этом чате?')) return;
+      if (!currentChatId || !confirm('Очистить все сообщения в этом чате?')) return;
       const { error } = await db.from('messages').delete().eq('chat_id', currentChatId);
       if (error) { alert('Ошибка очистки истории: ' + error.message); return; }
       messagesCache = {};
@@ -2313,14 +2315,8 @@
     function ensureCanAct(actionLabel = 'это действие') {
       const me = getMyProfile();
       if (isAdminUser()) return true;
-      if (me?.is_banned) {
-        alert(`Ваш аккаунт заблокирован.${me.ban_reason ? '\nПричина: ' + me.ban_reason : ''}`);
-        return false;
-      }
-      if (me?.is_frozen) {
-        alert(`Аккаунт заморожен — ${actionLabel} временно недоступно.${me.freeze_reason ? '\nПричина: ' + me.freeze_reason : ''}`);
-        return false;
-      }
+      if (me?.is_banned) { alert(`Ваш аккаунт заблокирован.${me.ban_reason ? '\nПричина: ' + me.ban_reason : ''}`); return false; }
+      if (me?.is_frozen) { alert(`Аккаунт заморожен — ${actionLabel} временно недоступно.${me.freeze_reason ? '\nПричина: ' + me.freeze_reason : ''}`); return false; }
       return true;
     }
 
@@ -2342,17 +2338,11 @@
       applySavedTheme();
       updateSoundButtonUI();
       updateNetStatus();
-      if (getSavedAppPin()) {
-        document.getElementById('pin-lock-screen').classList.remove('hidden');
-      }
+      if (getSavedAppPin()) document.getElementById('pin-lock-screen').classList.remove('hidden');
       try {
         const { data: { session } } = await db.auth.getSession();
-        if (session) {
-          currentUser = session.user;
-          await showApp();
-        } else {
-          document.getElementById('auth-screen').classList.remove('hidden');
-        }
+        if (session) { currentUser = session.user; await showApp(); }
+        else document.getElementById('auth-screen').classList.remove('hidden');
       } catch {
         document.getElementById('auth-screen').classList.remove('hidden');
       } finally {
@@ -2371,7 +2361,7 @@
       if (error) { errBox.textContent = error.message; return; }
       if (data.user) {
         currentUser = data.user;
-        await db.from('profiles').upsert({ id: data.user.id, username, stars: 50, rating_points: 100 });
+        await db.from('profiles').upsert({ id: data.user.id, email, username, stars: 50, rating_points: 100 });
         showApp();
       }
     }
@@ -2394,7 +2384,8 @@
 
       currentUser = data.user;
       const fallbackName = email.split('@')[0];
-      await db.from('profiles').upsert({ id: data.user.id, username: fallbackName }, { onConflict: 'id', ignoreDuplicates: true });
+      await db.from('profiles').upsert({ id: data.user.id, email, username: fallbackName }, { onConflict: 'id', ignoreDuplicates: true });
+      await db.from('profiles').update({ email }).eq('id', data.user.id);
       showApp();
     }
 
@@ -2414,15 +2405,11 @@
           onlineUserIds = new Set(Object.keys(state || {}));
           renderChatList();
           renderContactsList();
-          if (currentChatId && currentChatMeta && !currentChatMeta.isGroup && !currentChatMeta.isSaved) {
-            updateRoomSubheader();
-          }
+          if (currentChatId && currentChatMeta && !currentChatMeta.isGroup && !currentChatMeta.isSaved) updateRoomSubheader();
         })
         .subscribe(async status => {
           if (status === 'SUBSCRIBED') {
-            if (!getMyProfile()?.hide_online) {
-              await presenceChannel.track({ user_id: currentUser.id, online_at: new Date().toISOString() });
-            }
+            if (!getMyProfile()?.hide_online) await presenceChannel.track({ user_id: currentUser.id, online_at: new Date().toISOString() });
             await db.from('profiles').update({ last_seen: new Date().toISOString() }).eq('id', currentUser.id);
           }
         });
@@ -2449,7 +2436,7 @@
     }
 
     async function loadProfiles() {
-      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_staff_admin, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, daily_status, blocked_ids, hide_online, stars, rating_points, avatar_frame, accent_color, chat_wallpaper, custom_wallpaper_url, bubble_style, msg_font_size, ui_font_style, chat_density, dock_style, rating_badge_style, gifts_view_mode, last_seen');
+      const { data } = await db.from('profiles').select('id, email, username, bio, avatar_url, is_verified, badge_type, is_staff_admin, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, daily_status, special_badge, blocked_ids, hide_online, stars, rating_points, avatar_frame, accent_color, chat_wallpaper, custom_wallpaper_url, bubble_style, msg_font_size, ui_font_style, chat_density, dock_style, rating_badge_style, gifts_view_mode, last_seen');
       profilesCache = {};
       (data || []).forEach(p => { profilesCache[p.id] = p; });
       refreshStarsUI();
@@ -2495,10 +2482,7 @@
         return true;
       });
 
-      if (users.length === 0) {
-        box.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Пользователи не найдены</div>';
-        return;
-      }
+      if (users.length === 0) { box.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Пользователи не найдены</div>'; return; }
 
       box.innerHTML = '';
       for (const u of users) {
@@ -2509,11 +2493,11 @@
         div.className = 'chat-item';
         div.innerHTML = `
           <div class="avatar-wrap">
-            <div class="avatar ${frameClassFor(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
+            <div class="avatar ${frameClassFor(u)} ${adminAvatarClass(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
             ${online ? '<span class="online-badge-dot"></span>' : ''}
           </div>
           <div class="chat-body">
-            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${staffBadgeHtml(u)}<span style="font-size:11px; color:#93c5fd;">👑 Ур.${rInfo.level}</span>${moodChipHtml(u)}${statusPillsHtml(u)}</div>
+            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:#93c5fd;">👑 Ур.${rInfo.level}</span>${moodChipHtml(u)}${statusPillsHtml(u)}</div>
             <div class="chat-sub">${online ? 'в сети' : escapeHtml(u.daily_status || u.bio || 'Нажми, чтобы написать')}</div>
           </div>
         `;
@@ -2554,8 +2538,7 @@
     async function writeToCurrentPeer() {
       if (!currentPeerId) return;
       const peer = profilesCache[currentPeerId];
-      if (!peer) return;
-      await startDirectWithProfile(peer);
+      if (peer) await startDirectWithProfile(peer);
     }
 
     async function toggleBlockCurrentPeer() {
@@ -2599,7 +2582,7 @@
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
             <div style="min-width:0;">
-              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${staffBadgeHtml(u)}<span style="font-size:11px; color:#fde047;">⭐ ${stars}</span><span style="font-size:11px; color:#93c5fd;">👑 ${rInfo.pts}</span>${statusPillsHtml(u)}</div>
+              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:#fde047;">⭐ ${stars}</span><span style="font-size:11px; color:#93c5fd;">👑 ${rInfo.pts}</span>${statusPillsHtml(u)}</div>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(reasonNote ? 'Причина: ' + reasonNote : (u.bio || 'Без описания'))}</div>
             </div>
             <button class="icon-btn" onclick="selectAdminUserNick('${escapeHtml(nick)}')">Выбрать</button>
@@ -2618,6 +2601,30 @@
       const peer = profilesCache[currentPeerId];
       await switchDockTab('admin');
       if (peer?.username) selectAdminUserNick(peer.username);
+    }
+
+    async function adminSetSpecialBadge(forceNone = false) {
+      if (!isAdminUser()) return;
+      const nick = document.getElementById('admin-screen-nick').value.trim().replace(/^@/, '');
+      const badgeVal = forceNone ? 'none' : document.getElementById('admin-special-badge').value;
+      const msgEl = document.getElementById('admin-screen-msg');
+      if (!nick) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Введи никнейм пользователя'; return; }
+
+      await loadProfiles();
+      const target = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === nick.toLowerCase());
+      if (!target) { msgEl.style.color = '#f87171'; msgEl.textContent = `Пользователь @${nick} не найден`; return; }
+
+      const { error } = await db.from('profiles').update({ special_badge: badgeVal }).eq('id', target.id);
+      if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
+
+      await loadProfiles();
+      renderAdminUsersList();
+      const label = badgeVal === 'none'
+        ? `Снят спец-значок с @${target.username}`
+        : `Выдан значок «${SPECIAL_BADGES[badgeVal].label}» для @${target.username}`;
+      logAdminAction(label);
+      msgEl.style.color = '#4ade80';
+      msgEl.textContent = label;
     }
 
     async function adminSendBroadcast() {
@@ -2740,12 +2747,7 @@
     }
 
     async function loadGiftsForUser(userId) {
-      const { data } = await db
-        .from('user_gifts')
-        .select('id, gift_emoji, gift_name, price, note, sender_id, recipient_id, created_at')
-        .eq('recipient_id', userId)
-        .order('created_at', { ascending: false })
-        .limit(36);
+      const { data } = await db.from('user_gifts').select('id, gift_emoji, gift_name, price, note, sender_id, recipient_id, created_at').eq('recipient_id', userId).order('created_at', { ascending: false }).limit(36);
       return data || [];
     }
 
@@ -2762,16 +2764,14 @@
 
       const noteBox = document.getElementById('gift-detail-note');
       if (g.note && g.note.trim()) { noteBox.classList.remove('hidden'); noteBox.textContent = g.note; }
-      else { noteBox.classList.add('hidden'); }
+      else noteBox.classList.add('hidden');
 
       const repBtn = document.getElementById('gift-detail-repeat-btn');
       if (canRepeat) {
         repBtn.classList.remove('hidden');
         repBtn.textContent = `Повторить подарок · ${price} ⭐`;
         repBtn.onclick = async () => { closeGiftDetailModal(); await repeatGift(g.gift_emoji, g.gift_name, price); };
-      } else {
-        repBtn.classList.add('hidden');
-      }
+      } else repBtn.classList.add('hidden');
 
       document.getElementById('gift-detail-modal').classList.remove('hidden');
     }
@@ -2854,7 +2854,7 @@
     function renderProfileHeader(me) {
       const nick = me.username || currentUser.email.split('@')[0];
       const avEl = document.getElementById('profile-avatar');
-      avEl.className = `avatar lg ${frameClassFor(me)}`;
+      avEl.className = `avatar lg ${frameClassFor(me)} ${adminAvatarClass(me)}`;
       avEl.innerHTML = avatarInnerHtml(me.avatar_url, nick);
 
       const card = document.getElementById('my-profile-card');
@@ -2862,7 +2862,7 @@
 
       const rInfo = getRatingInfo(me.rating_points);
       document.getElementById('my-rating-badge').textContent = `👑 Уровень ${rInfo.level} · ${rInfo.pts}`;
-      document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}${staffBadgeHtml(me)}${moodChipHtml(me)}${statusPillsHtml(me)}`;
+      document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}${adminHighlightBadgeHtml(me)}${specialBadgeHtml(me)}${moodChipHtml(me)}${statusPillsHtml(me)}`;
       refreshStarsUI();
       applyCustomizationFromProfile(me);
     }
@@ -2870,7 +2870,7 @@
     async function openProfile() {
       await loadProfiles();
       const me = profilesCache[currentUser.id] || {
-        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_staff_admin: false, is_banned: false, is_frozen: false, status_emoji: '', status_text: '', daily_status: '', hide_online: false, stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue', chat_wallpaper: 'dots', bubble_style: 'tg', msg_font_size: 'md', ui_font_style: 'system', chat_density: 'normal', dock_style: 'glass', rating_badge_style: 'blue', gifts_view_mode: 'grid'
+        id: currentUser.id, email: currentUser.email || '', username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_staff_admin: false, is_banned: false, is_frozen: false, status_emoji: '', status_text: '', daily_status: '', special_badge: 'none', hide_online: false, stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue', chat_wallpaper: 'dots', bubble_style: 'tg', msg_font_size: 'md', ui_font_style: 'system', chat_density: 'normal', dock_style: 'glass', rating_badge_style: 'blue', gifts_view_mode: 'grid'
       };
 
       hideAllMainScreens();
@@ -2926,9 +2926,9 @@
         document.getElementById('peer-profile-card').className = `profile-card ${accentClassFor(peer)}`;
         document.getElementById('group-avatar-actions').classList.add('hidden');
         document.getElementById('peer-header-title').textContent = 'Профиль';
-        document.getElementById('peer-avatar').className = `avatar lg ${frameClassFor(peer)}`;
+        document.getElementById('peer-avatar').className = `avatar lg ${frameClassFor(peer)} ${adminAvatarClass(peer)}`;
         document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(peer.avatar_url, peer.username);
-        document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}${staffBadgeHtml(peer)}${moodChipHtml(peer)}${statusPillsHtml(peer)}`;
+        document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}${adminHighlightBadgeHtml(peer)}${specialBadgeHtml(peer)}${moodChipHtml(peer)}${statusPillsHtml(peer)}`;
 
         const rInfo = getRatingInfo(peer.rating_points);
         const rBadge = document.getElementById('peer-rating-badge');
@@ -2937,7 +2937,10 @@
         rBadge.onclick = () => openRatingModal(peer.id);
 
         const vBox = document.getElementById('peer-verify-box');
-        if (peer.is_verified) {
+        if (isProfileAnyAdmin(peer)) {
+          vBox.className = 'verify-status gold';
+          vBox.textContent = 'Администрация MiniGram · Расширенные права';
+        } else if (peer.is_verified) {
           vBox.className = 'verify-status ' + (peer.badge_type === 'gold' ? 'gold' : 'ok');
           vBox.textContent = peer.badge_type === 'gold' ? 'Подтверждённый аккаунт (Gold)' : 'Подтверждённый аккаунт';
         } else {
@@ -2947,20 +2950,12 @@
 
         const modBox = document.getElementById('peer-mod-reason');
         const reason = peer.ban_reason || peer.freeze_reason || '';
-        if ((peer.is_banned || peer.is_frozen) && reason) {
-          modBox.classList.remove('hidden');
-          modBox.innerHTML = `<strong>Причина статуса:</strong> ${escapeHtml(reason)}`;
-        } else {
-          modBox.classList.add('hidden');
-        }
+        if ((peer.is_banned || peer.is_frozen) && reason) { modBox.classList.remove('hidden'); modBox.innerHTML = `<strong>Причина статуса:</strong> ${escapeHtml(reason)}`; }
+        else modBox.classList.add('hidden');
 
         const dailyWrap = document.getElementById('peer-daily-status-wrap');
-        if (peer.daily_status && peer.daily_status.trim()) {
-          dailyWrap.classList.remove('hidden');
-          document.getElementById('peer-daily-status').textContent = peer.daily_status;
-        } else {
-          dailyWrap.classList.add('hidden');
-        }
+        if (peer.daily_status && peer.daily_status.trim()) { dailyWrap.classList.remove('hidden'); document.getElementById('peer-daily-status').textContent = peer.daily_status; }
+        else dailyWrap.classList.add('hidden');
 
         const isNotMe = peer.id !== currentUser.id;
         document.getElementById('send-gift-btn').classList.toggle('hidden', !isNotMe);
@@ -3017,8 +3012,8 @@
           const item = document.createElement('div');
           item.style.cssText = 'display:flex; align-items:center; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
           item.innerHTML = `
-            <div class="avatar ${frameClassFor(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
-            <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${staffBadgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
+            <div class="avatar ${frameClassFor(p)} ${adminAvatarClass(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
+            <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${adminHighlightBadgeHtml(p)}${specialBadgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
           `;
           item.onclick = () => {
             closePeerView();
@@ -3186,6 +3181,7 @@
       else localStorage.removeItem('mg_app_pin');
 
       const { error } = await db.from('profiles').update({
+        email: currentUser.email || '',
         username: cleanNick,
         bio,
         daily_status: dailyStatus,
@@ -3234,12 +3230,7 @@
       const { data: chats } = await db.from('chats').select('*').in('id', myChatIds).order('created_at', { ascending: false });
       const { data: allMembers } = await db.from('chat_members').select('chat_id, user_id').in('chat_id', myChatIds);
       const { data: readsRows } = await db.from('chat_reads').select('chat_id, user_id, last_read_at').in('chat_id', myChatIds);
-      const { data: recentMsgs } = await db
-        .from('messages')
-        .select('chat_id, sender_id, content, image_url, is_system, poll_data, created_at')
-        .in('chat_id', myChatIds)
-        .order('created_at', { ascending: false })
-        .limit(300);
+      const { data: recentMsgs } = await db.from('messages').select('chat_id, sender_id, content, image_url, is_system, poll_data, created_at').in('chat_id', myChatIds).order('created_at', { ascending: false }).limit(300);
 
       readTimestampsCache = {};
       (readsRows || []).forEach(r => {
@@ -3297,12 +3288,11 @@
           lastTime = new Date(last.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
 
-        const draftText = draftsMap[chat.id] || '';
         return {
           chat,
           title,
           subtitle,
-          draftText,
+          draftText: draftsMap[chat.id] || '',
           otherProfile,
           isSaved,
           lastTime,
@@ -3328,23 +3318,21 @@
         })
         .sort((a, b) => (pinnedIds.includes(b.chat.id) ? 1 : 0) - (pinnedIds.includes(a.chat.id) ? 1 : 0));
 
-      if (filtered.length === 0) {
-        list.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Чатов пока нет. Нажми кнопку ✎ в правом верхнем углу!</div>';
-        return;
-      }
+      if (filtered.length === 0) { list.innerHTML = '<div style="padding:28px; text-align:center; color:#8e96a6;">Чатов пока нет. Нажми кнопку ✎ в правом верхнем углу!</div>'; return; }
 
       for (const item of filtered) {
         const isPinned = pinnedIds.includes(item.chat.id);
         const div = document.createElement('div');
         div.className = 'chat-item' + (isPinned ? ' pinned-chat' : '');
-        const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : frameClassFor(item.otherProfile));
+        const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : `${frameClassFor(item.otherProfile)} ${adminAvatarClass(item.otherProfile)}`);
         const avUrl = item.chat.is_group ? item.chat.avatar_url : item.otherProfile?.avatar_url;
         const avContent = item.isSaved ? '🔖' : avatarInnerHtml(avUrl, item.title);
         const online = !item.chat.is_group && !item.isSaved && item.otherProfile?.id && isUserOnline(item.otherProfile.id);
 
-        const subHtml = item.draftText
-          ? `<span class="draft-label">Черновик:</span> ${escapeHtml(item.draftText)}`
-          : escapeHtml(item.subtitle);
+        const subHtml = item.draftText ? `<span class="draft-label">Черновик:</span> ${escapeHtml(item.draftText)}` : escapeHtml(item.subtitle);
+        const badges = !item.chat.is_group && !item.isSaved
+          ? badgeHtml(item.otherProfile) + adminHighlightBadgeHtml(item.otherProfile) + specialBadgeHtml(item.otherProfile) + moodChipHtml(item.otherProfile) + statusPillsHtml(item.otherProfile)
+          : '';
 
         div.innerHTML = `
           <div class="avatar-wrap">
@@ -3353,7 +3341,7 @@
           </div>
           <div class="chat-body">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-              <div class="name-row" style="min-width:0;"><strong>${escapeHtml(item.title)}</strong>${!item.chat.is_group && !item.isSaved ? badgeHtml(item.otherProfile) + staffBadgeHtml(item.otherProfile) + moodChipHtml(item.otherProfile) + statusPillsHtml(item.otherProfile) : ''}</div>
+              <div class="name-row" style="min-width:0;"><strong>${escapeHtml(item.title)}</strong>${badges}</div>
               <div style="display:flex; align-items:center; gap:4px;">
                 ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
                 <button class="chat-pin-btn ${isPinned ? 'active' : ''}" onclick="togglePinChat('${item.chat.id}', event)" title="Закрепить чат">📌</button>
@@ -3373,10 +3361,7 @@
     async function openSavedMessages() {
       await loadChats();
       const existingSaved = loadedChatsCache.find(item => item.isSaved);
-      if (existingSaved) {
-        openChat(existingSaved.chat.id, 'Избранное', null, false, true, existingSaved.chat.owner_id || null, null, false);
-        return;
-      }
+      if (existingSaved) { openChat(existingSaved.chat.id, 'Избранное', null, false, true, existingSaved.chat.owner_id || null, null, false); return; }
       const { data: newChat, error } = await db.from('chats').insert({ title: 'Избранное', is_group: false, owner_id: currentUser.id }).select().single();
       if (error) { alert('Ошибка создания Избранного: ' + error.message); return; }
       await db.from('chat_members').insert({ chat_id: newChat.id, user_id: currentUser.id });
@@ -3499,11 +3484,7 @@
       });
 
       const { data, error } = await db.from('messages').update({ poll_data: { ...msg.poll_data, options } }).eq('id', msgId).select().single();
-      if (!error && data) {
-        messagesCache[msgId] = data;
-        renderMessage(data);
-        await addRatingPoints(currentUser.id, 5);
-      }
+      if (!error && data) { messagesCache[msgId] = data; renderMessage(data); await addRatingPoints(currentUser.id, 5); }
     }
 
     function updatePinnedBanner() {
@@ -3580,11 +3561,10 @@
       document.getElementById('quick-bar').classList.add('hidden');
       document.getElementById('bottom-dock').classList.add('hidden');
 
-      const draft = getDraftsMap()[chatId] || '';
-      document.getElementById('msg-input').value = draft;
+      document.getElementById('msg-input').value = getDraftsMap()[chatId] || '';
 
       const headerMood = dmProfile && !isSaved ? moodChipHtml(dmProfile) : '';
-      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${dmProfile && !isSaved ? badgeHtml(dmProfile) : ''}${headerMood}`;
+      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${dmProfile && !isSaved ? badgeHtml(dmProfile) + adminHighlightBadgeHtml(dmProfile) : ''}${headerMood}`;
       hideAllMainScreens();
       document.getElementById('room-view').classList.remove('hidden');
 
@@ -3853,6 +3833,7 @@
       const seen = isMine && isMessageSeenByOthers(msg);
       const isPoll = Boolean(msg.poll_data);
       const stickerMatch = !isPoll && msg.content && msg.content.match(/^\[STICKER:(.+)\]$/);
+      const authorClass = isProfileAnyAdmin(senderProfile) ? 'admin-name-highlight' : '';
 
       let wrap = document.getElementById('wrap-' + msg.id);
       if (!wrap) { wrap = document.createElement('div'); wrap.id = 'wrap-' + msg.id; box.appendChild(wrap); }
@@ -3872,7 +3853,7 @@
 
       wrap.innerHTML = `
         <div class="msg ${isMine ? 'mine' : 'other'}" ondblclick="toggleReaction('${msg.id}', '❤️')">
-          ${!isMine ? `<div class="msg-author"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span>${escapeHtml(author)}</span>${badgeHtml(senderProfile)}</div>` : ''}
+          ${!isMine ? `<div class="msg-author"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span class="${authorClass}">${escapeHtml(author)}</span>${badgeHtml(senderProfile)}${adminHighlightBadgeHtml(senderProfile)}${specialBadgeHtml(senderProfile)}</div>` : ''}
           ${msg.reply_preview ? `<div class="msg-reply-quote">${escapeHtml(msg.reply_preview)}</div>` : ''}
           ${renderAttachmentHtml(msg.image_url)}
           ${bodyContent}
@@ -3940,3 +3921,4 @@
   </script>
 </body>
 </html>
+
