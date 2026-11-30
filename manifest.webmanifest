@@ -1,6 +1,7 @@
 {
   "name": "MiniGram",
   "short_name": "MiniGram",
+  "description": "Мобильный мессенджер в стиле Telegram на базе Supabase и GitHub Pages.",
   "start_url": "/Monogram/",
   "scope": "/Monogram/",
   "display": "standalone",
