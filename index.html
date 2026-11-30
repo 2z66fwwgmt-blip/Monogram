@@ -211,6 +211,21 @@
       white-space: nowrap;
     }
 
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.42);
+      color: #93c5fd;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .compose-circle-btn {
       width: 36px;
       height: 36px;
@@ -340,6 +355,11 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
+    /* Рамки аватара */
+    .avatar.frame-neon { box-shadow: 0 0 0 2.5px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.65); }
+    .avatar.frame-emerald { box-shadow: 0 0 0 2.5px #10b981, 0 0 14px rgba(16, 185, 129, 0.65); }
+    .avatar.frame-gold { box-shadow: 0 0 0 2.5px #fbbf24, 0 0 16px rgba(251, 191, 36, 0.72); }
+
     .avatar.group-av { background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%); }
     .avatar.saved-av { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
     .avatar.lg { width: 92px; height: 92px; border-radius: 50%; font-size: 32px; margin: 0 auto; }
@@ -389,7 +409,6 @@
     }
     .chat-pin-btn.active { color: #60a5fa; opacity: 1; }
 
-    /* Галочки доставки / прочтения */
     .read-check { font-size: 11px; letter-spacing: -1px; color: #cbd5e1; }
     .read-check.seen { color: #38bdf8; font-weight: 700; }
 
@@ -523,6 +542,23 @@
     .msg-audio { width: 220px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
     .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 10px; color: #cbd5e1; opacity: 0.85; margin-top: 3px; }
 
+    /* Опросы в чате */
+    .poll-box { min-width: 220px; display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+    .poll-question { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
+    .poll-option {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .poll-option.voted { border-color: #38bdf8; background: rgba(56, 189, 248, 0.22); font-weight: 600; }
+
     .msg-body a { color: #93c5fd; text-decoration: underline; }
     .msg-body code { background: rgba(0, 0, 0, 0.35); padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
     .spoiler { background: #334155; color: transparent; border-radius: 6px; padding: 0 5px; cursor: pointer; user-select: none; }
@@ -588,7 +624,13 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
+    .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.42); box-shadow: 0 10px 30px rgba(168, 85, 247, 0.12); }
+    .profile-card.accent-pink { border-color: rgba(236, 72, 153, 0.42); box-shadow: 0 10px 30px rgba(236, 72, 153, 0.12); }
+    .profile-card.accent-emerald { border-color: rgba(16, 185, 129, 0.42); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12); }
+    .profile-card.accent-gold { border-color: rgba(251, 191, 36, 0.45); box-shadow: 0 10px 30px rgba(251, 191, 36, 0.12); }
+
     .profile-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .profile-nick { font-size: 20px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .avatar-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
@@ -650,7 +692,7 @@
     }
 
     /* Модальные окна */
-    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal {
+    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal, #rating-modal, #poll-modal {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.78);
@@ -661,7 +703,7 @@
       z-index: 60;
       padding: 16px;
     }
-    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 22px; width: 100%; max-width: 380px; max-height: 82dvh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 24px; width: 100%; max-width: 390px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden; }
     .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .modal-list { overflow-y: auto; }
     .gift-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; }
@@ -669,6 +711,54 @@
     .gift-choice.selected { border-color: var(--star-gold); background: rgba(251, 191, 36, 0.14); }
     .gift-price-tag { font-size: 11px; color: #fde047; font-weight: 700; margin-top: 2px; }
     #lightbox-img { max-width: 96vw; max-height: 88dvh; border-radius: 16px; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+
+    /* Карточка Рейтинга как на референсе Telegram */
+    .rating-sheet {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .rating-bubble-wrap { display: flex; justify-content: center; }
+    .rating-bubble {
+      background: var(--accent-grad);
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+    }
+    .rating-bar-track {
+      height: 28px;
+      background: #232834;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rating-bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--accent-grad);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .rating-bar-label { position: relative; z-index: 2; }
+    .rating-rule-row { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: #cbd5e1; }
+    .rating-rule-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .tag-plus { background: rgba(59, 130, 246, 0.22); color: #60a5fa; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
+    .tag-minus { background: rgba(239, 68, 68, 0.22); color: #fca5a5; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -739,6 +829,7 @@
           <h3 id="room-title">Чат</h3>
           <div id="typing-indicator" class="header-sub"></div>
         </div>
+        <button class="icon-btn ghost" onclick="openPollModal()" title="Создать опрос">📊</button>
         <button class="icon-btn ghost" onclick="openRoomMenu()" title="Действия">⋯</button>
       </div>
 
@@ -781,20 +872,30 @@
         <h3>🛡️ Админ-панель</h3>
       </div>
 
-      <!-- Выдача MiniStars -->
+      <!-- Выдача MiniStars и Рейтинга -->
       <div class="profile-card">
-        <strong>⭐ Выдача MiniStars</strong>
+        <strong>⭐ Выдача MiniStars и 👑 Рейтинга</strong>
         <div>
           <label class="field-label" for="admin-stars-nick">Никнейм получателя (без @ — можно указать свой)</label>
           <input id="admin-stars-nick" type="text" placeholder="Например: yaroslavkashin40 или Test" />
         </div>
-        <div>
-          <label class="field-label" for="admin-stars-amount">Количество звёзд ⭐</label>
-          <input id="admin-stars-amount" type="number" value="100" min="1" />
+        <div class="admin-row">
+          <div style="flex:1;">
+            <label class="field-label" for="admin-stars-amount">Звёзды ⭐</label>
+            <input id="admin-stars-amount" type="number" value="100" min="1" />
+          </div>
+          <div style="flex:1;">
+            <label class="field-label" for="admin-rating-amount">Очки рейтинга 👑</label>
+            <input id="admin-rating-amount" type="number" value="500" min="1" />
+          </div>
         </div>
         <div class="admin-row">
-          <button class="star-btn" style="flex:1;" onclick="adminGrantStars(1)">+ Выдать звёзды</button>
-          <button class="secondary" style="flex:1;" onclick="adminGrantStars(-1)">− Списать</button>
+          <button class="star-btn" style="flex:1;" onclick="adminGrantStars(1)">+ Выдать ⭐</button>
+          <button class="secondary" style="flex:1;" onclick="adminGrantStars(-1)">− Списать ⭐</button>
+        </div>
+        <div class="admin-row">
+          <button style="flex:1;" onclick="adminGrantRating(1)">+ Выдать 👑</button>
+          <button class="secondary" style="flex:1;" onclick="adminGrantRating(-1)">− Списать 👑</button>
         </div>
         <div id="admin-stars-msg" class="status-msg"></div>
       </div>
@@ -836,6 +937,11 @@
         <strong>Все пользователи</strong>
         <div id="admin-users-list" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
+
+      <div class="profile-card">
+        <strong>Журнал действий админа</strong>
+        <div id="admin-log-list" style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:#94a3b8;">Пока действий нет</div>
+      </div>
     </div>
 
     <!-- Свой профиль / Настройки -->
@@ -845,7 +951,7 @@
         <button class="icon-btn red" onclick="signOut()">Выйти</button>
       </div>
 
-      <div class="profile-card">
+      <div id="my-profile-card" class="profile-card">
         <div class="profile-top">
           <div id="profile-avatar" class="avatar lg">U</div>
           <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)" />
@@ -854,24 +960,43 @@
             <button type="button" class="secondary" onclick="removeAvatar()">Убрать</button>
           </div>
           <div id="profile-display-name" class="profile-nick">@user</div>
-          <div id="profile-email" class="chat-sub"></div>
-        </div>
-
-        <div class="stars-card">
-          <div>
-            <div style="font-size:12px; color:#fde68a;">Баланс MiniStars</div>
-            <div id="profile-stars-balance" style="font-size:20px; font-weight:800; color:#fde047;">⭐ 0</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <span id="my-rating-badge" class="rating-pill" onclick="openRatingModal(currentUser.id)">👑 Уровень 1 · 100</span>
+            <span id="profile-stars-balance" class="stars-pill">⭐ 0</span>
           </div>
-          <span style="font-size:12px; color:#cbd5e1;">Для подарков в чатах</span>
+          <div id="profile-email" class="chat-sub"></div>
         </div>
 
         <div id="profile-verify-box" class="verify-status">Верификация не выдана</div>
 
+        <!-- Кастомизация профиля: рамка аватара, акцент и тема -->
         <div>
-          <span class="field-label">Тема оформления</span>
+          <span class="field-label">Рамка аватара</span>
+          <select id="edit-avatar-frame">
+            <option value="none">Без рамки (Бесплатно)</option>
+            <option value="neon">Неоновое сияние (Бесплатно)</option>
+            <option value="emerald">Изумрудное кольцо (30 ⭐)</option>
+            <option value="gold">Золотое кольцо (50 ⭐)</option>
+          </select>
+        </div>
+
+        <div>
+          <span class="field-label">Акцент карточки профиля</span>
+          <select id="edit-accent-color">
+            <option value="blue">Классический синий</option>
+            <option value="purple">Неоновый фиолетовый</option>
+            <option value="pink">Розовый закат</option>
+            <option value="emerald">Изумрудный</option>
+            <option value="gold">Золотой</option>
+          </select>
+        </div>
+
+        <div>
+          <span class="field-label">Тема интерфейса и звук</span>
           <div class="admin-row">
             <button type="button" class="secondary" style="flex:1;" onclick="setAppTheme('dark')">🌙 Тёмная</button>
             <button type="button" class="secondary" style="flex:1;" onclick="setAppTheme('amoled')">🖤 AMOLED</button>
+            <button type="button" id="sound-toggle-btn" class="secondary" style="flex:1;" onclick="toggleSoundNotify()">🔔 Звук: Вкл</button>
           </div>
         </div>
 
@@ -923,14 +1048,16 @@
         <h3 id="peer-header-title">Информация</h3>
         <div style="width:52px;"></div>
       </div>
-      <div class="profile-card">
+      <div id="peer-profile-card" class="profile-card">
         <div class="profile-top">
           <div id="peer-avatar" class="avatar lg">U</div>
           <div id="peer-display-name" class="profile-nick">@user</div>
+          <span id="peer-rating-badge" class="rating-pill hidden">👑 Уровень 1 · 100</span>
         </div>
         <div id="peer-verify-box" class="verify-status">Обычный аккаунт</div>
         <div id="peer-mod-reason" class="hint-box hidden"></div>
         <button id="send-gift-btn" class="gift-btn hidden" onclick="openGiftModal()">🎁 Подарить подарок за ⭐</button>
+        <button id="peer-admin-jump-btn" class="secondary hidden" onclick="jumpToPeerInAdmin()">🛡️ Управлять в Админке</button>
         <div id="peer-bio-wrap">
           <span class="field-label">О себе</span>
           <div id="peer-bio" class="bio-box">Пользователь пока ничего не написал о себе.</div>
@@ -971,6 +1098,74 @@
       </button>
     </div>
 
+    <!-- Модальное окно Рейтинга как на референсе Telegram -->
+    <div id="rating-modal" class="hidden" onclick="closeRatingModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+          <span id="rating-modal-title">Рейтинг</span>
+          <button class="icon-btn ghost" onclick="closeRatingModal()">✕</button>
+        </div>
+        <div class="rating-sheet">
+          <div class="rating-bubble-wrap">
+            <div id="rating-bubble-value" class="rating-bubble">👑 100 / 5000</div>
+          </div>
+
+          <div class="rating-bar-track">
+            <div id="rating-bar-fill" class="rating-bar-fill" style="width:10%;"></div>
+            <span id="rating-cur-lvl" class="rating-bar-label">Уровень 1</span>
+            <span id="rating-next-lvl" class="rating-bar-label" style="color:#cbd5e1;">Уровень 2</span>
+          </div>
+
+          <div style="text-align:center; font-size:13px; color:#cbd5e1; line-height:1.45;">
+            Рейтинг отражает Вашу активность в MiniGram. На него влияют:
+          </div>
+
+          <div class="rating-rule-row">
+            <span class="rating-rule-icon">🎁</span>
+            <div>
+              <strong>Подарки в MiniGram</strong><br/>
+              <span class="tag-plus">плюс</span> 100% звёзд ⭐, потраченных на отправку подарков друзьям.
+            </div>
+          </div>
+
+          <div class="rating-rule-row">
+            <span class="rating-rule-icon">💬</span>
+            <div>
+              <strong>Общение и активность</strong><br/>
+              <span class="tag-plus">плюс</span> 5 очков за каждое отправленное сообщение и участие в опросах.
+            </div>
+          </div>
+
+          <div class="rating-rule-row">
+            <span class="rating-rule-icon">🛡️</span>
+            <div>
+              <strong>Нарушения и списания</strong><br/>
+              <span class="tag-minus">минус</span> Списания очков при заморозке или блокировке аккаунта.
+            </div>
+          </div>
+
+          <button onclick="closeRatingModal()">👌 OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модальное окно создания опроса -->
+    <div id="poll-modal" class="hidden" onclick="closePollModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+          <span>📊 Новый опрос</span>
+          <button class="icon-btn ghost" onclick="closePollModal()">✕</button>
+        </div>
+        <div style="padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px;">
+          <input id="poll-question-input" type="text" placeholder="Вопрос опроса..." />
+          <input id="poll-opt-1" type="text" placeholder="Вариант 1" />
+          <input id="poll-opt-2" type="text" placeholder="Вариант 2" />
+          <input id="poll-opt-3" type="text" placeholder="Вариант 3 (необязательно)" />
+          <button onclick="createPollMessage()">Опубликовать опрос</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Модалка создания чата -->
     <div id="new-chat-modal" class="hidden" onclick="closeNewChatSheet()">
       <div class="modal-card" onclick="event.stopPropagation()">
@@ -1006,12 +1201,15 @@
       </div>
     </div>
 
-    <!-- Модальное окно пересылки -->
+    <!-- Модальное окно пересылки с комментарием -->
     <div id="forward-modal" class="hidden" onclick="closeForwardModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
         <div class="modal-head">
           <span>Переслать в чат...</span>
           <button class="icon-btn ghost" onclick="closeForwardModal()">✕</button>
+        </div>
+        <div style="padding:10px 14px 4px;">
+          <input id="forward-comment-input" type="text" placeholder="Добавить комментарий (необязательно)" />
         </div>
         <div id="forward-chat-list" class="modal-list"></div>
       </div>
@@ -1036,6 +1234,7 @@
       { emoji: '🚀', name: 'Ракета', price: 150 },
       { emoji: '👑', name: 'Корона', price: 250 }
     ];
+    const FRAME_COSTS = { none: 0, neon: 0, emerald: 30, gold: 50 };
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = null;
@@ -1059,6 +1258,62 @@
     let mediaRecorder = null;
     let audioChunks = [];
 
+    function isSoundEnabled() {
+      return localStorage.getItem('mg_sound') !== 'off';
+    }
+
+    function toggleSoundNotify() {
+      const next = isSoundEnabled() ? 'off' : 'on';
+      localStorage.setItem('mg_sound', next);
+      updateSoundButtonUI();
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('sound-toggle-btn');
+      if (btn) btn.textContent = isSoundEnabled() ? '🔔 Звук: Вкл' : '🔕 Звук: Выкл';
+    }
+
+    function playIncomingPing() {
+      if (!isSoundEnabled()) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 740;
+        gain.gain.value = 0.05;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch {}
+    }
+
+    function getRatingInfo(pointsRaw) {
+      const pts = Math.max(0, Number(pointsRaw ?? 100));
+      const step = 5000;
+      const level = Math.floor(pts / step) + 1;
+      const levelStart = (level - 1) * step;
+      const levelEnd = level * step;
+      const progressPct = Math.min(100, Math.max(6, Math.round(((pts - levelStart) / step) * 100)));
+      return { pts, level, levelStart, levelEnd, progressPct };
+    }
+
+    function openRatingModal(userId) {
+      const p = profilesCache[userId] || getMyProfile();
+      const info = getRatingInfo(p?.rating_points ?? 100);
+      document.getElementById('rating-modal-title').textContent = `Рейтинг · @${p?.username || 'user'}`;
+      document.getElementById('rating-bubble-value').textContent = `👑 ${info.pts} / ${info.levelEnd}`;
+      document.getElementById('rating-bar-fill').style.width = `${info.progressPct}%`;
+      document.getElementById('rating-cur-lvl').textContent = `Уровень ${info.level}`;
+      document.getElementById('rating-next-lvl').textContent = `Уровень ${info.level + 1}`;
+      document.getElementById('rating-modal').classList.remove('hidden');
+    }
+
+    function closeRatingModal() {
+      document.getElementById('rating-modal').classList.add('hidden');
+    }
+
     function applySavedTheme() {
       const saved = localStorage.getItem('mg_theme') || 'dark';
       document.body.classList.toggle('theme-amoled', saved === 'amoled');
@@ -1067,6 +1322,20 @@
     function setAppTheme(theme) {
       localStorage.setItem('mg_theme', theme);
       applySavedTheme();
+    }
+
+    function frameClassFor(profile) {
+      const f = profile?.avatar_frame || 'none';
+      if (f === 'neon') return 'frame-neon';
+      if (f === 'emerald') return 'frame-emerald';
+      if (f === 'gold') return 'frame-gold';
+      return '';
+    }
+
+    function accentClassFor(profile) {
+      const a = profile?.accent_color || 'blue';
+      if (['purple', 'pink', 'emerald', 'gold'].includes(a)) return 'accent-' + a;
+      return '';
     }
 
     function getPinnedChatIds() {
@@ -1148,6 +1417,38 @@
       if (profBal) profBal.textContent = `⭐ ${stars}`;
       const modBal = document.getElementById('gift-modal-balance');
       if (modBal) modBal.textContent = `⭐ ${stars}`;
+    }
+
+    async function addRatingPoints(userId, delta) {
+      if (!userId || !delta) return;
+      const prof = profilesCache[userId];
+      const cur = Number(prof?.rating_points ?? 100);
+      const next = Math.max(0, cur + delta);
+      await db.from('profiles').update({ rating_points: next }).eq('id', userId);
+      if (profilesCache[userId]) profilesCache[userId].rating_points = next;
+    }
+
+    function logAdminAction(text) {
+      try {
+        const logs = JSON.parse(localStorage.getItem('mg_admin_logs') || '[]');
+        const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        logs.unshift(`[${time}] ${text}`);
+        localStorage.setItem('mg_admin_logs', JSON.stringify(logs.slice(0, 20)));
+        renderAdminLogs();
+      } catch {}
+    }
+
+    function renderAdminLogs() {
+      const box = document.getElementById('admin-log-list');
+      if (!box) return;
+      try {
+        const logs = JSON.parse(localStorage.getItem('mg_admin_logs') || '[]');
+        if (logs.length === 0) {
+          box.innerHTML = '<div>Пока действий нет</div>';
+          return;
+        }
+        box.innerHTML = logs.map(l => `<div>• ${escapeHtml(l)}</div>`).join('');
+      } catch {}
     }
 
     function canManageCurrentGroup() {
@@ -1282,6 +1583,7 @@
 
     async function init() {
       applySavedTheme();
+      updateSoundButtonUI();
       updateNetStatus();
       try {
         const { data: { session } } = await db.auth.getSession();
@@ -1309,7 +1611,7 @@
       if (error) { errBox.textContent = error.message; return; }
       if (data.user) {
         currentUser = data.user;
-        await db.from('profiles').upsert({ id: data.user.id, username, stars: 50 });
+        await db.from('profiles').upsert({ id: data.user.id, username, stars: 50, rating_points: 100 });
         showApp();
       }
     }
@@ -1384,7 +1686,7 @@
     }
 
     async function loadProfiles() {
-      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, stars, last_seen');
+      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, stars, rating_points, avatar_frame, accent_color, last_seen');
       profilesCache = {};
       (data || []).forEach(p => { profilesCache[p.id] = p; });
       refreshStarsUI();
@@ -1443,15 +1745,16 @@
       for (const u of users) {
         const nick = u.username || 'user';
         const isOnline = onlineUserIds.has(u.id);
+        const rInfo = getRatingInfo(u.rating_points);
         const div = document.createElement('div');
         div.className = 'chat-item';
         div.innerHTML = `
           <div class="avatar-wrap">
-            <div class="avatar">${avatarInnerHtml(u.avatar_url, nick)}</div>
+            <div class="avatar ${frameClassFor(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
             ${isOnline ? '<span class="online-badge-dot"></span>' : ''}
           </div>
           <div class="chat-body">
-            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${moodChipHtml(u)}${statusPillsHtml(u)}</div>
+            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}<span style="font-size:11px; color:#93c5fd;">👑 Ур.${rInfo.level}</span>${moodChipHtml(u)}${statusPillsHtml(u)}</div>
             <div class="chat-sub">${isOnline ? 'в сети' : escapeHtml(u.bio || 'Нажми, чтобы написать')}</div>
           </div>
         `;
@@ -1493,6 +1796,7 @@
       document.getElementById('admin-screen-msg').textContent = '';
       document.getElementById('admin-stars-msg').textContent = '';
       renderAdminUsersList();
+      renderAdminLogs();
     }
 
     function renderAdminUsersList() {
@@ -1505,11 +1809,12 @@
       box.innerHTML = users.map(u => {
         const nick = u.username || 'user';
         const stars = Number(u.stars ?? 0);
+        const rInfo = getRatingInfo(u.rating_points);
         const reasonNote = u.ban_reason || u.freeze_reason || '';
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
             <div style="min-width:0;">
-              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}<span style="font-size:11px; color:#fde047;">⭐ ${stars}</span>${statusPillsHtml(u)}</div>
+              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}<span style="font-size:11px; color:#fde047;">⭐ ${stars}</span><span style="font-size:11px; color:#93c5fd;">👑 ${rInfo.pts}</span>${statusPillsHtml(u)}</div>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(reasonNote ? 'Причина: ' + reasonNote : (u.bio || 'Без описания'))}</div>
             </div>
             <button class="icon-btn" onclick="selectAdminUserNick('${escapeHtml(nick)}')">Выбрать</button>
@@ -1521,6 +1826,13 @@
     function selectAdminUserNick(nick) {
       document.getElementById('admin-screen-nick').value = nick;
       document.getElementById('admin-stars-nick').value = nick;
+    }
+
+    async function jumpToPeerInAdmin() {
+      if (!currentPeerId || !isAdminUser()) return;
+      const peer = profilesCache[currentPeerId];
+      await switchDockTab('admin');
+      if (peer?.username) selectAdminUserNick(peer.username);
     }
 
     async function adminGrantStars(sign) {
@@ -1554,10 +1866,47 @@
 
       await loadProfiles();
       renderAdminUsersList();
+      const note = sign > 0 ? `+${amount} ⭐ для @${target.username}` : `-${amount} ⭐ у @${target.username}`;
+      logAdminAction(note);
       msgEl.style.color = '#fde047';
-      msgEl.textContent = sign > 0
-        ? `Начислено +${amount} ⭐ для @${target.username} (теперь ⭐ ${nextBalance})`
-        : `Списано ${amount} ⭐ у @${target.username} (теперь ⭐ ${nextBalance})`;
+      msgEl.textContent = `${note} (баланс ⭐ ${nextBalance})`;
+    }
+
+    async function adminGrantRating(sign) {
+      if (!isAdminUser()) return;
+      const nick = document.getElementById('admin-stars-nick').value.trim().replace(/^@/, '');
+      const amount = Math.abs(parseInt(document.getElementById('admin-rating-amount').value, 10) || 0);
+      const msgEl = document.getElementById('admin-stars-msg');
+
+      if (!nick || amount <= 0) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Укажи никнейм и очки рейтинга больше 0';
+        return;
+      }
+
+      await loadProfiles();
+      const target = Object.values(profilesCache).find(u => (u.username || '').toLowerCase() === nick.toLowerCase());
+      if (!target) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = `Пользователь @${nick} не найден`;
+        return;
+      }
+
+      const curPts = Number(target.rating_points ?? 100);
+      const nextPts = Math.max(0, curPts + sign * amount);
+      const { error } = await db.from('profiles').update({ rating_points: nextPts }).eq('id', target.id);
+      if (error) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Ошибка обновления рейтинга: ' + error.message;
+        return;
+      }
+
+      await loadProfiles();
+      renderAdminUsersList();
+      const note = sign > 0 ? `+${amount} 👑 рейтинга для @${target.username}` : `-${amount} 👑 рейтинга у @${target.username}`;
+      logAdminAction(note);
+      msgEl.style.color = '#93c5fd';
+      msgEl.textContent = `${note} (теперь 👑 ${nextPts})`;
     }
 
     async function adminActionFromScreen(action) {
@@ -1584,8 +1933,12 @@
       const { error } = await db.from('profiles').update(patch).eq('id', target.id);
       if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
 
+      if (action === 'freeze_on') await addRatingPoints(target.id, -150);
+      if (action === 'ban_on') await addRatingPoints(target.id, -500);
+
       await loadProfiles();
       renderAdminUsersList();
+      logAdminAction(label);
       msgEl.style.color = '#4ade80';
       msgEl.textContent = label;
     }
@@ -1656,6 +2009,8 @@
       });
       if (error) { alert('Ошибка отправки подарка: ' + error.message); return; }
 
+      await addRatingPoints(currentUser.id, cost);
+
       if (currentChatId) {
         const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
         const peerNick = profilesCache[currentPeerId]?.username || 'пользователю';
@@ -1664,7 +2019,7 @@
 
       const gifts = await loadGiftsForUser(currentPeerId);
       renderGiftsGrid('peer-gifts-list', gifts, currentPeerId);
-      alert(`Подарок ${emoji} «${name}» отправлен за ${cost} ⭐!`);
+      alert(`Подарок ${emoji} «${name}» отправлен за ${cost} ⭐ (+${cost} к рейтингу)!`);
     }
 
     function setMoodPreset(emoji, text) {
@@ -1674,7 +2029,15 @@
 
     function renderProfileHeader(me) {
       const nick = me.username || currentUser.email.split('@')[0];
-      document.getElementById('profile-avatar').innerHTML = avatarInnerHtml(me.avatar_url, nick);
+      const avEl = document.getElementById('profile-avatar');
+      avEl.className = `avatar lg ${frameClassFor(me)}`;
+      avEl.innerHTML = avatarInnerHtml(me.avatar_url, nick);
+
+      const card = document.getElementById('my-profile-card');
+      card.className = `profile-card ${accentClassFor(me)}`;
+
+      const rInfo = getRatingInfo(me.rating_points);
+      document.getElementById('my-rating-badge').textContent = `👑 Уровень ${rInfo.level} · ${rInfo.pts}`;
       document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}${moodChipHtml(me)}${statusPillsHtml(me)}`;
       refreshStarsUI();
     }
@@ -1682,7 +2045,7 @@
     async function openProfile() {
       await loadProfiles();
       const me = profilesCache[currentUser.id] || {
-        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false, status_emoji: '', status_text: '', stars: 0
+        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false, status_emoji: '', status_text: '', stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue'
       };
 
       hideAllMainScreens();
@@ -1690,11 +2053,14 @@
 
       renderProfileHeader(me);
       document.getElementById('profile-email').textContent = currentUser.email || '';
+      document.getElementById('edit-avatar-frame').value = me.avatar_frame || 'none';
+      document.getElementById('edit-accent-color').value = me.accent_color || 'blue';
       document.getElementById('edit-status-emoji').value = me.status_emoji || '';
       document.getElementById('edit-status-text').value = me.status_text || '';
       document.getElementById('edit-username').value = me.username || currentUser.email.split('@')[0];
       document.getElementById('edit-bio').value = me.bio || '';
       document.getElementById('profile-msg').textContent = '';
+      updateSoundButtonUI();
 
       const gifts = await loadGiftsForUser(currentUser.id);
       renderGiftsGrid('my-gifts-list', gifts, null);
@@ -1722,10 +2088,20 @@
         const peer = profilesCache[currentChatMeta.dmProfile.id] || currentChatMeta.dmProfile;
         currentPeerId = peer.id;
 
+        const pCard = document.getElementById('peer-profile-card');
+        pCard.className = `profile-card ${accentClassFor(peer)}`;
+
         document.getElementById('peer-header-title').textContent = 'Профиль';
-        document.getElementById('peer-avatar').className = 'avatar lg';
+        document.getElementById('peer-avatar').className = `avatar lg ${frameClassFor(peer)}`;
         document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(peer.avatar_url, peer.username);
         document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}${moodChipHtml(peer)}${statusPillsHtml(peer)}`;
+
+        const rInfo = getRatingInfo(peer.rating_points);
+        const rBadge = document.getElementById('peer-rating-badge');
+        rBadge.classList.remove('hidden');
+        rBadge.textContent = `👑 Уровень ${rInfo.level} · ${rInfo.pts}`;
+        rBadge.onclick = () => openRatingModal(peer.id);
+
         const vBox = document.getElementById('peer-verify-box');
         if (peer.is_verified) {
           vBox.className = 'verify-status ' + (peer.badge_type === 'gold' ? 'gold' : 'ok');
@@ -1745,6 +2121,7 @@
         }
 
         document.getElementById('send-gift-btn').classList.toggle('hidden', peer.id === currentUser.id);
+        document.getElementById('peer-admin-jump-btn').classList.toggle('hidden', !isAdminUser() || peer.id === currentUser.id);
         document.getElementById('peer-bio-wrap').classList.remove('hidden');
         document.getElementById('peer-gifts-wrap').classList.remove('hidden');
         document.getElementById('group-members-wrap').classList.add('hidden');
@@ -1758,14 +2135,17 @@
       if (currentChatMeta.isGroup) {
         currentPeerId = null;
         await loadProfiles();
+        document.getElementById('peer-profile-card').className = 'profile-card';
         document.getElementById('peer-header-title').textContent = 'О группе';
         document.getElementById('peer-avatar').className = 'avatar lg group-av';
         document.getElementById('peer-avatar').textContent = (currentChatMeta.title || 'Г')[0].toUpperCase();
         document.getElementById('peer-display-name').textContent = currentChatMeta.title;
+        document.getElementById('peer-rating-badge').classList.add('hidden');
         document.getElementById('peer-verify-box').className = 'verify-status ok';
         document.getElementById('peer-verify-box').textContent = canManageCurrentGroup() ? 'Вы администратор/создатель группы' : 'Участник группы';
         document.getElementById('peer-mod-reason').classList.add('hidden');
         document.getElementById('send-gift-btn').classList.add('hidden');
+        document.getElementById('peer-admin-jump-btn').classList.add('hidden');
         document.getElementById('peer-bio-wrap').classList.add('hidden');
         document.getElementById('peer-gifts-wrap').classList.add('hidden');
         document.getElementById('group-members-wrap').classList.remove('hidden');
@@ -1780,7 +2160,7 @@
           const item = document.createElement('div');
           item.style.cssText = 'display:flex; align-items:center; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:12px;';
           item.innerHTML = `
-            <div class="avatar" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
+            <div class="avatar ${frameClassFor(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
             <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
           `;
           listEl.appendChild(item);
@@ -1859,6 +2239,8 @@
         return;
       }
 
+      await addRatingPoints(currentUser.id, selectedGift.price);
+
       if (postToChat && currentChatId) {
         const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
         const peerNick = profilesCache[currentPeerId]?.username || 'пользователю';
@@ -1869,7 +2251,7 @@
       const updatedGifts = await loadGiftsForUser(currentPeerId);
       renderGiftsGrid('peer-gifts-list', updatedGifts, currentPeerId);
       msgEl.style.color = '#4ade80';
-      msgEl.textContent = `Подарок ${selectedGift.emoji} отправлен за ${selectedGift.price} ⭐!`;
+      msgEl.textContent = `Подарок ${selectedGift.emoji} отправлен (+${selectedGift.price} 👑)!`;
       setTimeout(() => closeGiftModal(), 650);
     }
 
@@ -1926,19 +2308,32 @@
       const bio = document.getElementById('edit-bio').value.trim();
       const statusEmoji = document.getElementById('edit-status-emoji').value.trim();
       const statusText = document.getElementById('edit-status-text').value.trim();
+      const chosenFrame = document.getElementById('edit-avatar-frame').value;
+      const chosenAccent = document.getElementById('edit-accent-color').value;
       const msgEl = document.getElementById('profile-msg');
+
       if (!cleanNick) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Никнейм не может быть пустым'; return; }
+
+      const currentFrame = getMyProfile()?.avatar_frame || 'none';
+      const frameCost = FRAME_COSTS[chosenFrame] || 0;
+      if (chosenFrame !== currentFrame && frameCost > 0) {
+        const ok = await spendMyStars(frameCost);
+        if (!ok) return;
+      }
+
       const { error } = await db.from('profiles').update({
         username: cleanNick,
         bio,
         status_emoji: statusEmoji,
-        status_text: statusText
+        status_text: statusText,
+        avatar_frame: chosenFrame,
+        accent_color: chosenAccent
       }).eq('id', currentUser.id);
       if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
       await loadProfiles();
       renderProfileHeader(profilesCache[currentUser.id]);
       msgEl.style.color = '#4ade80';
-      msgEl.textContent = 'Профиль и статус сохранены';
+      msgEl.textContent = 'Профиль и кастомизация сохранены';
     }
 
     function setChatFilter(filter, el) {
@@ -1964,7 +2359,7 @@
       const { data: readsRows } = await db.from('chat_reads').select('chat_id, user_id, last_read_at').in('chat_id', myChatIds);
       const { data: recentMsgs } = await db
         .from('messages')
-        .select('chat_id, sender_id, content, image_url, is_system, created_at')
+        .select('chat_id, sender_id, content, image_url, is_system, poll_data, created_at')
         .in('chat_id', myChatIds)
         .order('created_at', { ascending: false })
         .limit(300);
@@ -2016,7 +2411,8 @@
         const last = lastMsgByChat[chat.id];
         let lastTime = '';
         if (last) {
-          if (last.content) subtitle = last.content.replace(/\|\|([^|]+)\|\|/g, '••••');
+          if (last.poll_data?.question) subtitle = `📊 Опрос: ${last.poll_data.question}`;
+          else if (last.content) subtitle = last.content.replace(/\|\|([^|]+)\|\|/g, '••••');
           else if (last.image_url) subtitle = /\.(webm|ogg|mp3|m4a|wav)/i.test(last.image_url) ? '🎙️ Голосовое сообщение' : '📷 Фотография';
           lastTime = new Date(last.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
@@ -2063,7 +2459,7 @@
         const isPinned = pinnedIds.includes(item.chat.id);
         const div = document.createElement('div');
         div.className = 'chat-item' + (isPinned ? ' pinned-chat' : '');
-        const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : '');
+        const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : frameClassFor(item.otherProfile));
         const avContent = item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title);
         const isOnline = !item.chat.is_group && !item.isSaved && item.otherProfile?.id && onlineUserIds.has(item.otherProfile.id);
 
@@ -2186,6 +2582,69 @@
       closeChat();
     }
 
+    function openPollModal() {
+      if (!currentChatId) return;
+      if (!ensureCanAct('создание опросов')) return;
+      document.getElementById('poll-question-input').value = '';
+      document.getElementById('poll-opt-1').value = '';
+      document.getElementById('poll-opt-2').value = '';
+      document.getElementById('poll-opt-3').value = '';
+      document.getElementById('poll-modal').classList.remove('hidden');
+    }
+
+    function closePollModal() {
+      document.getElementById('poll-modal').classList.add('hidden');
+    }
+
+    async function createPollMessage() {
+      const q = document.getElementById('poll-question-input').value.trim();
+      const opts = [
+        document.getElementById('poll-opt-1').value.trim(),
+        document.getElementById('poll-opt-2').value.trim(),
+        document.getElementById('poll-opt-3').value.trim()
+      ].filter(Boolean);
+
+      if (!q || opts.length < 2) {
+        alert('Укажи вопрос и минимум 2 варианта ответа');
+        return;
+      }
+
+      const pollData = {
+        question: q,
+        options: opts.map(text => ({ text, voters: [] }))
+      };
+
+      closePollModal();
+      const { error } = await db.from('messages').insert({
+        chat_id: currentChatId,
+        sender_id: currentUser.id,
+        content: `📊 Опрос: ${q}`,
+        poll_data: pollData
+      });
+      if (error) alert('Ошибка создания опроса: ' + error.message);
+      else await addRatingPoints(currentUser.id, 10);
+    }
+
+    async function voteInPoll(msgId, optIdx) {
+      if (!ensureCanAct('голосование в опросах')) return;
+      const msg = messagesCache[msgId];
+      if (!msg?.poll_data) return;
+
+      const options = (msg.poll_data.options || []).map((opt, idx) => {
+        const voters = Array.isArray(opt.voters) ? opt.voters.filter(id => id !== currentUser.id) : [];
+        if (idx === optIdx) voters.push(currentUser.id);
+        return { text: opt.text, voters };
+      });
+
+      const nextPoll = { ...msg.poll_data, options };
+      const { data, error } = await db.from('messages').update({ poll_data: nextPoll }).eq('id', msgId).select().single();
+      if (!error && data) {
+        messagesCache[msgId] = data;
+        renderMessage(data);
+        await addRatingPoints(currentUser.id, 5);
+      }
+    }
+
     function updatePinnedBanner() {
       const banner = document.getElementById('pin-banner');
       const pinId = localStorage.getItem('pin_' + currentChatId);
@@ -2295,6 +2754,7 @@
           messagesCache[payload.new.id] = payload.new;
           renderMessage(payload.new);
           if (payload.new.sender_id !== currentUser.id) {
+            playIncomingPing();
             await markChatRead(chatId);
           }
           updateRoomSubheader();
@@ -2367,6 +2827,7 @@
       if (!ensureCanAct('пересылка сообщений')) return;
       if (!messagesCache[msgId]) return;
       forwardingMsgId = msgId;
+      document.getElementById('forward-comment-input').value = '';
       const modal = document.getElementById('forward-modal');
       const list = document.getElementById('forward-chat-list');
       list.innerHTML = '';
@@ -2394,14 +2855,19 @@
 
     async function forwardToChat(targetChatId, targetTitle) {
       const orig = messagesCache[forwardingMsgId];
+      const comment = document.getElementById('forward-comment-input').value.trim();
       closeForwardModal();
       if (!orig) return;
 
       const origAuthor = profilesCache[orig.sender_id]?.username || 'Пользователь';
+      const combinedText = comment
+        ? `${comment}\n\n${orig.content || ''}`.trim()
+        : (orig.content || '');
+
       const { error } = await db.from('messages').insert({
         chat_id: targetChatId,
         sender_id: currentUser.id,
-        content: orig.content || '',
+        content: combinedText,
         image_url: orig.image_url || null,
         reply_preview: `↪ Переслано от @${origAuthor}`
       });
@@ -2456,6 +2922,7 @@
               content: '',
               image_url: data.publicUrl
             });
+            await addRatingPoints(currentUser.id, 5);
           }
         };
         mediaRecorder.start();
@@ -2517,6 +2984,30 @@
       return `<img class="msg-img" src="${escapeHtml(url)}" alt="media" onclick="openLightbox('${escapeHtml(url)}')" />`;
     }
 
+    function renderPollHtml(msg) {
+      const p = msg.poll_data;
+      if (!p || !Array.isArray(p.options)) return '';
+      const totalVotes = p.options.reduce((acc, o) => acc + (Array.isArray(o.voters) ? o.voters.length : 0), 0);
+      const optsHtml = p.options.map((opt, idx) => {
+        const voters = Array.isArray(opt.voters) ? opt.voters : [];
+        const voted = voters.includes(currentUser.id);
+        const pct = totalVotes > 0 ? Math.round((voters.length / totalVotes) * 100) : 0;
+        return `
+          <div class="poll-option ${voted ? 'voted' : ''}" onclick="voteInPoll('${msg.id}', ${idx})">
+            <span>${voted ? '✓ ' : ''}${escapeHtml(opt.text)}</span>
+            <span style="font-size:11px; color:#93c5fd;">${voters.length} (${pct}%)</span>
+          </div>
+        `;
+      }).join('');
+      return `
+        <div class="poll-box">
+          <div class="poll-question">📊 ${escapeHtml(p.question)}</div>
+          ${optsHtml}
+          <div style="font-size:11px; color:#94a3b8;">Голосов: ${totalVotes}</div>
+        </div>
+      `;
+    }
+
     function renderMessage(msg) {
       const box = document.getElementById('messages');
 
@@ -2539,6 +3030,7 @@
       const reactions = msg.reactions || {};
       const isEdited = msg.updated_at && msg.updated_at !== msg.created_at;
       const seen = isMine && isMessageSeenByOthers(msg);
+      const isPoll = Boolean(msg.poll_data);
 
       let wrap = document.getElementById('wrap-' + msg.id);
       if (!wrap) {
@@ -2559,16 +3051,16 @@
           ${!isMine ? `<div class="msg-author"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span>${escapeHtml(author)}</span>${badgeHtml(senderProfile)}</div>` : ''}
           ${msg.reply_preview ? `<div class="msg-reply-quote">${escapeHtml(msg.reply_preview)}</div>` : ''}
           ${renderAttachmentHtml(msg.image_url)}
-          ${msg.content ? `<div class="msg-body">${formatMessageText(msg.content)}</div>` : ''}
-          <div class="msg-meta">${isEdited ? '<span>изменено</span>' : ''}<span>${time}</span>${isMine ? `<span id="seen-${msg.id}" class="read-check ${seen ? 'seen' : ''}" title="${seen ? 'Прочитано' : 'Доставлено'}">✓✓</span>` : ''}</div>
+          ${isPoll ? renderPollHtml(msg) : (msg.content ? `<div class="msg-body">${formatMessageText(msg.content)}</div>` : '')}
+          <div class="msg-meta">${isEdited && !isPoll ? '<span>изменено</span>' : ''}<span>${time}</span>${isMine ? `<span id="seen-${msg.id}" class="read-check ${seen ? 'seen' : ''}" title="${seen ? 'Прочитано' : 'Доставлено'}">✓✓</span>` : ''}</div>
         </div>
         <div class="msg-tools">
           ${reactionChips}
-          ${msg.content ? `<span class="tool-chip" onclick="copyMessageText('${msg.id}', this)" title="Копировать">📋</span>` : ''}
+          ${msg.content && !isPoll ? `<span class="tool-chip" onclick="copyMessageText('${msg.id}', this)" title="Копировать">📋</span>` : ''}
           <span class="tool-chip" onclick="setReply('${msg.id}')" title="Ответить">↩</span>
           <span class="tool-chip" onclick="openForwardModal('${msg.id}')" title="Переслать">↪</span>
           <span class="tool-chip" onclick="pinMessage('${msg.id}')" title="Закрепить">📌</span>
-          ${isMine && msg.content ? `<span class="tool-chip" onclick="startEditMessage('${msg.id}')" title="Редактировать">✏️</span>` : ''}
+          ${isMine && msg.content && !isPoll ? `<span class="tool-chip" onclick="startEditMessage('${msg.id}')" title="Редактировать">✏️</span>` : ''}
           ${isMine ? `<span class="tool-chip" style="color:#fca5a5;" onclick="deleteMessage('${msg.id}')" title="Удалить">🗑</span>` : ''}
         </div>
       `;
@@ -2615,6 +3107,7 @@
 
       const { error } = await db.from('messages').insert(payload);
       if (error) alert('Ошибка отправки сообщения: ' + error.message);
+      else await addRatingPoints(currentUser.id, 5);
     }
 
     function closeChat() {
