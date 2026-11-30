@@ -299,7 +299,61 @@
       text-align: center;
     }
 
-    .search-wrap { padding: 10px 14px 6px; background: var(--bg-surface); }
+    /* Полоса историй (Stories) */
+    #stories-strip {
+      display: flex;
+      gap: 10px;
+      padding: 8px 14px 4px;
+      overflow-x: auto;
+      background: var(--bg-surface);
+    }
+    .story-bubble-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 62px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .story-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-ring.add-ring {
+      background: var(--bg-input);
+      border: 1.5px dashed rgba(59, 130, 246, 0.65);
+    }
+    .story-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
+    .story-label {
+      font-size: 11px;
+      color: #cbd5e1;
+      max-width: 64px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .search-wrap { padding: 8px 14px 6px; background: var(--bg-surface); }
     .search-input {
       border-radius: 999px;
       padding: 9px 15px;
@@ -486,6 +540,7 @@
     .pin-title { color: #60a5fa; font-weight: 600; font-size: 11px; }
     .pin-text { color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+    /* Окно переписки и варианты обоев */
     #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
     #messages {
       flex: 1;
@@ -495,8 +550,21 @@
       flex-direction: column;
       gap: 10px;
       background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px);
       background-size: 22px 22px;
+      background-position: center;
+      background-repeat: repeat;
+    }
+    #messages.wp-ocean {
+      background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 45%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.2), transparent 50%);
+      background-size: cover;
+    }
+    #messages.wp-aurora {
+      background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.22), transparent 45%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.18), transparent 50%);
+      background-size: cover;
+    }
+    #messages.wp-plain {
+      background-image: none;
     }
 
     .system-msg {
@@ -680,18 +748,17 @@
       align-items: center;
       gap: 3px;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s;
     }
-    .gift-item:active { transform: scale(0.96); }
     .gift-emoji { font-size: 24px; line-height: 1.1; }
     .gift-name { font-size: 11px; font-weight: 600; color: #e2e8f0; }
     .gift-from { font-size: 10px; color: var(--text-secondary); }
 
-    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal, #rating-modal, #poll-modal, #gift-detail-modal {
+    /* Модальные окна */
+    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal, #rating-modal, #poll-modal, #gift-detail-modal, #story-create-modal, #story-view-modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -706,6 +773,21 @@
     .gift-choice.selected { border-color: var(--star-gold); background: rgba(251, 191, 36, 0.14); }
     .gift-price-tag { font-size: 11px; color: #fde047; font-weight: 700; margin-top: 2px; }
     #lightbox-img { max-width: 96vw; max-height: 88dvh; border-radius: 16px; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+
+    .story-canvas-box {
+      min-height: 220px;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+    .story-canvas-box.bg-sunset { background: linear-gradient(135deg, #ec4899, #f59e0b); }
+    .story-canvas-box.bg-emerald { background: linear-gradient(135deg, #059669, #0284c7); }
 
     .rating-sheet { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
     .rating-bubble-wrap { display: flex; justify-content: center; }
@@ -782,6 +864,9 @@
           <button class="compose-circle-btn" onclick="openNewChatSheet()" title="Новый чат">✎</button>
         </div>
       </div>
+
+      <!-- Лента историй -->
+      <div id="stories-strip"></div>
 
       <div class="search-wrap">
         <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск" oninput="renderChatList()" />
@@ -935,6 +1020,13 @@
         <button class="icon-btn red" onclick="signOut()">Выйти</button>
       </div>
 
+      <!-- Мультиаккаунт -->
+      <div class="profile-card">
+        <strong>🔄 Аккаунты на устройстве</strong>
+        <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить / войти в другой аккаунт</button>
+      </div>
+
       <div id="my-profile-card" class="profile-card">
         <div class="profile-top">
           <div id="profile-avatar" class="avatar lg">U</div>
@@ -953,6 +1045,21 @@
         </div>
 
         <div id="profile-verify-box" class="verify-status">Верификация не выдана</div>
+
+        <!-- Обои для чата -->
+        <div>
+          <span class="field-label">Обои для чата</span>
+          <select id="edit-chat-wallpaper" onchange="previewWallpaperChoice()">
+            <option value="dots">Точки (классика)</option>
+            <option value="ocean">Океан (градиент)</option>
+            <option value="aurora">Аврора (фиолет + изумруд)</option>
+            <option value="plain">Сплошной фон</option>
+          </select>
+          <input id="wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadCustomWallpaper(event)" />
+          <div style="margin-top:8px;">
+            <button type="button" class="secondary" style="width:100%;" onclick="document.getElementById('wallpaper-file-input').click()">🖼️ Загрузить свои обои из галереи</button>
+          </div>
+        </div>
 
         <div>
           <label class="field-label" for="edit-daily-status">Статус дня</label>
@@ -1044,6 +1151,10 @@
       <div id="peer-profile-card" class="profile-card">
         <div class="profile-top">
           <div id="peer-avatar" class="avatar lg">U</div>
+          <input id="group-avatar-input" type="file" accept="image/*" class="hidden" onchange="uploadGroupAvatar(event)" />
+          <div id="group-avatar-actions" class="avatar-actions hidden">
+            <button type="button" class="secondary" onclick="document.getElementById('group-avatar-input').click()">Сменить аватар группы</button>
+          </div>
           <div id="peer-display-name" class="profile-nick">@user</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
             <span id="peer-rating-badge" class="rating-pill hidden">👑 Уровень 1 · 100</span>
@@ -1100,6 +1211,45 @@
         <span class="dock-icon">⚙️</span>
         <span>Настройки</span>
       </button>
+    </div>
+
+    <!-- Модалка создания истории -->
+    <div id="story-create-modal" class="hidden" onclick="closeStoryCreateModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+          <span>📸 Новая история</span>
+          <button class="icon-btn ghost" onclick="closeStoryCreateModal()">✕</button>
+        </div>
+        <div style="padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px;">
+          <div id="story-preview-box" class="story-canvas-box">
+            <strong id="story-preview-text" style="font-size:18px; color:#fff;">Твоя история...</strong>
+          </div>
+          <input id="story-caption-input" type="text" placeholder="Текст истории..." oninput="updateStoryPreview()" />
+          <select id="story-bg-select" onchange="updateStoryPreview()">
+            <option value="ocean">Градиент Синий / Фиолет</option>
+            <option value="bg-sunset">Закат Розовый / Золото</option>
+            <option value="bg-emerald">Изумруд / Океан</option>
+          </select>
+          <button onclick="publishStory()">Опубликовать историю</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модалка просмотра истории -->
+    <div id="story-view-modal" class="hidden" onclick="closeStoryViewModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-head">
+          <span id="story-view-author">История</span>
+          <button class="icon-btn ghost" onclick="closeStoryViewModal()">✕</button>
+        </div>
+        <div id="story-view-canvas" class="story-canvas-box" style="margin:14px;">
+          <div id="story-view-caption" style="font-size:19px; font-weight:700; color:#fff;"></div>
+          <div id="story-view-time" style="font-size:12px; color:rgba(255,255,255,0.8);"></div>
+        </div>
+        <div style="padding:0 16px 16px;">
+          <button class="secondary" style="width:100%;" onclick="closeStoryViewModal()">Закрыть</button>
+        </div>
+      </div>
     </div>
 
     <!-- Модалка Рейтинга и Топа -->
@@ -1284,6 +1434,7 @@
     let profilesCache = {};
     let messagesCache = {};
     let loadedChatsCache = [];
+    let storiesCache = [];
     let readTimestampsCache = {};
     let chatFilter = 'all';
     let replyTarget = null;
@@ -1293,6 +1444,228 @@
     let typingTimeout = null;
     let mediaRecorder = null;
     let audioChunks = [];
+
+    /* Мультиаккаунт */
+    function getSavedAccounts() {
+      try {
+        return JSON.parse(localStorage.getItem('mg_saved_accounts') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCurrentAccountToDevice() {
+      if (!currentUser?.email) return;
+      const nick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
+      const list = getSavedAccounts().filter(a => a.email.toLowerCase() !== currentUser.email.toLowerCase());
+      list.unshift({ email: currentUser.email, username: nick });
+      localStorage.setItem('mg_saved_accounts', JSON.stringify(list.slice(0, 6)));
+    }
+
+    function renderSavedAccountsList() {
+      const box = document.getElementById('saved-accounts-list');
+      if (!box) return;
+      const list = getSavedAccounts();
+      if (list.length === 0) {
+        box.innerHTML = '<div class="chat-sub">Сохранённых аккаунтов пока нет</div>';
+        return;
+      }
+      box.innerHTML = list.map(acc => {
+        const isCurrent = (currentUser?.email || '').toLowerCase() === acc.email.toLowerCase();
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
+            <div style="min-width:0;">
+              <strong>@${escapeHtml(acc.username || acc.email.split('@')[0])}</strong>
+              <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(acc.email)}</div>
+            </div>
+            ${isCurrent
+              ? '<span class="status-pill owner">Активен</span>'
+              : `<button class="icon-btn" onclick="switchToSavedAccount('${escapeHtml(acc.email)}')">Переключить</button>`}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function switchToSavedAccount(email) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = '';
+      if (presenceChannel) db.removeChannel(presenceChannel);
+      await db.auth.signOut();
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('auth-error').textContent = `Введи пароль для ${email}`;
+    }
+
+    async function addAnotherAccountPrompt() {
+      await switchToSavedAccount('');
+      document.getElementById('auth-error').textContent = '';
+    }
+
+    /* Обои чата */
+    function applyChatWallpaper() {
+      const box = document.getElementById('messages');
+      if (!box) return;
+      const me = getMyProfile();
+      const wp = me?.chat_wallpaper || localStorage.getItem('mg_wp') || 'dots';
+      const customUrl = me?.custom_wallpaper_url || localStorage.getItem('mg_wp_url') || '';
+
+      box.classList.remove('wp-ocean', 'wp-aurora', 'wp-plain');
+      if (wp === 'custom' && customUrl) {
+        box.style.backgroundImage = `linear-gradient(rgba(7,8,10,0.62), rgba(7,8,10,0.62)), url("${customUrl}")`;
+        box.style.backgroundSize = 'cover';
+      } else {
+        box.style.backgroundImage = '';
+        box.style.backgroundSize = '';
+        if (wp === 'ocean') box.classList.add('wp-ocean');
+        else if (wp === 'aurora') box.classList.add('wp-aurora');
+        else if (wp === 'plain') box.classList.add('wp-plain');
+      }
+    }
+
+    function previewWallpaperChoice() {
+      const sel = document.getElementById('edit-chat-wallpaper')?.value || 'dots';
+      localStorage.setItem('mg_wp', sel);
+      if (profilesCache[currentUser?.id]) profilesCache[currentUser.id].chat_wallpaper = sel;
+      applyChatWallpaper();
+    }
+
+    async function uploadCustomWallpaper(e) {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      const msgEl = document.getElementById('profile-msg');
+      msgEl.style.color = '#93c5fd';
+      msgEl.textContent = 'Загружаем обои...';
+
+      const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '');
+      const path = `wallpapers/${currentUser.id}_${Date.now()}.${ext}`;
+      const { error: upErr } = await db.storage.from('chat-images').upload(path, file, { upsert: true });
+      if (upErr) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + upErr.message; return; }
+
+      const { data: pubData } = db.storage.from('chat-images').getPublicUrl(path);
+      const url = pubData?.publicUrl || '';
+      localStorage.setItem('mg_wp', 'custom');
+      localStorage.setItem('mg_wp_url', url);
+      await db.from('profiles').update({ chat_wallpaper: 'custom', custom_wallpaper_url: url }).eq('id', currentUser.id);
+      await loadProfiles();
+      applyChatWallpaper();
+      msgEl.style.color = '#4ade80';
+      msgEl.textContent = 'Свои обои установлены';
+    }
+
+    /* Истории (Stories) */
+    async function loadStories() {
+      const { data } = await db
+        .from('user_stories')
+        .select('id, user_id, caption, media_url, bg_theme, created_at')
+        .order('created_at', { ascending: false })
+        .limit(20);
+      storiesCache = data || [];
+      renderStoriesStrip();
+    }
+
+    function renderStoriesStrip() {
+      const strip = document.getElementById('stories-strip');
+      if (!strip) return;
+      const me = getMyProfile();
+      const myNick = me?.username || 'Ты';
+
+      let html = `
+        <div class="story-bubble-item" onclick="openStoryCreateModal()">
+          <div class="story-ring add-ring">
+            <div class="story-ring-inner">+</div>
+          </div>
+          <span class="story-label">История</span>
+        </div>
+      `;
+
+      storiesCache.forEach((st, idx) => {
+        const author = profilesCache[st.user_id]?.username || 'user';
+        const av = profilesCache[st.user_id]?.avatar_url || null;
+        html += `
+          <div class="story-bubble-item" onclick="openStoryViewModal(${idx})">
+            <div class="story-ring">
+              <div class="story-ring-inner">${avatarInnerHtml(av, author)}</div>
+            </div>
+            <span class="story-label">@${escapeHtml(author)}</span>
+          </div>
+        `;
+      });
+
+      strip.innerHTML = html;
+    }
+
+    function openStoryCreateModal() {
+      document.getElementById('story-caption-input').value = '';
+      document.getElementById('story-bg-select').value = 'ocean';
+      updateStoryPreview();
+      document.getElementById('story-create-modal').classList.remove('hidden');
+    }
+
+    function closeStoryCreateModal() {
+      document.getElementById('story-create-modal').classList.add('hidden');
+    }
+
+    function updateStoryPreview() {
+      const txt = document.getElementById('story-caption-input').value.trim() || 'Твоя история...';
+      const bg = document.getElementById('story-bg-select').value;
+      const box = document.getElementById('story-preview-box');
+      box.className = 'story-canvas-box ' + (bg === 'ocean' ? '' : bg);
+      document.getElementById('story-preview-text').textContent = txt;
+    }
+
+    async function publishStory() {
+      const caption = document.getElementById('story-caption-input').value.trim();
+      const bg = document.getElementById('story-bg-select').value;
+      if (!caption) { alert('Напиши текст истории'); return; }
+      const { error } = await db.from('user_stories').insert({
+        user_id: currentUser.id,
+        caption,
+        bg_theme: bg
+      });
+      if (error) { alert('Ошибка публикации истории: ' + error.message); return; }
+      closeStoryCreateModal();
+      await loadStories();
+      await addRatingPoints(currentUser.id, 10);
+    }
+
+    function openStoryViewModal(idx) {
+      const st = storiesCache[idx];
+      if (!st) return;
+      const author = profilesCache[st.user_id]?.username || 'user';
+      const t = new Date(st.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('story-view-author').textContent = `История @${author}`;
+      const canvas = document.getElementById('story-view-canvas');
+      canvas.className = 'story-canvas-box ' + (st.bg_theme === 'ocean' ? '' : (st.bg_theme || ''));
+      document.getElementById('story-view-caption').textContent = st.caption || '';
+      document.getElementById('story-view-time').textContent = `Опубликовано в ${t}`;
+      document.getElementById('story-view-modal').classList.remove('hidden');
+    }
+
+    function closeStoryViewModal() {
+      document.getElementById('story-view-modal').classList.add('hidden');
+    }
+
+    /* Аватарка группы */
+    async function uploadGroupAvatar(e) {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file || !currentChatId || !canManageCurrentGroup()) return;
+      const ext = (file.name.split('.').pop() || 'jpg').replace(/[^a-zA-Z0-9]/g, '');
+      const path = `groups/${currentChatId}_${Date.now()}.${ext}`;
+      const { error: upErr } = await db.storage.from('chat-images').upload(path, file, { upsert: true });
+      if (upErr) { alert('Ошибка загрузки аватара группы: ' + upErr.message); return; }
+
+      const { data: pubData } = db.storage.from('chat-images').getPublicUrl(path);
+      const url = pubData?.publicUrl || null;
+      const { error: dbErr } = await db.from('chats').update({ avatar_url: url }).eq('id', currentChatId);
+      if (dbErr) { alert('Ошибка сохранения аватара группы: ' + dbErr.message); return; }
+
+      currentChatMeta.avatarUrl = url;
+      document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(url, currentChatMeta.title);
+      await loadChats();
+      alert('Аватар группы обновлён!');
+    }
 
     function isSoundEnabled() {
       return localStorage.getItem('mg_sound') !== 'off';
@@ -1570,6 +1943,7 @@
         document.getElementById('list-view').classList.remove('hidden');
         await loadProfiles();
         refreshStarsUI();
+        await loadStories();
         await loadChats();
       } else if (tabName === 'contacts') {
         document.getElementById('contacts-view').classList.remove('hidden');
@@ -1780,15 +2154,17 @@
         await signOut();
         return;
       }
+      saveCurrentAccountToDevice();
       document.getElementById('dock-admin-btn').classList.toggle('hidden', !isAdminUser());
       refreshStarsUI();
       applyAccountRestrictionsUI();
       startPresence();
+      await loadStories();
       await loadChats();
     }
 
     async function loadProfiles() {
-      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, daily_status, blocked_ids, hide_online, stars, rating_points, avatar_frame, accent_color, last_seen');
+      const { data } = await db.from('profiles').select('id, username, bio, avatar_url, is_verified, badge_type, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, daily_status, blocked_ids, hide_online, stars, rating_points, avatar_frame, accent_color, chat_wallpaper, custom_wallpaper_url, last_seen');
       profilesCache = {};
       (data || []).forEach(p => { profilesCache[p.id] = p; });
       refreshStarsUI();
@@ -1880,7 +2256,7 @@
       if (commonIds.length > 0) {
         const { data: existingDirect } = await db.from('chats').select('*').in('id', commonIds).eq('is_group', false).limit(1);
         if (existingDirect && existingDirect.length > 0) {
-          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false, existingDirect[0].owner_id || null);
+          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false, existingDirect[0].owner_id || null, existingDirect[0].avatar_url || null);
           return;
         }
       }
@@ -1893,7 +2269,7 @@
         { chat_id: newChat.id, user_id: targetUser.id }
       ]);
       await loadChats();
-      openChat(newChat.id, targetUser.username, targetUser, false, false, newChat.owner_id || currentUser.id);
+      openChat(newChat.id, targetUser.username, targetUser, false, false, newChat.owner_id || currentUser.id, newChat.avatar_url || null);
     }
 
     async function writeToCurrentPeer() {
@@ -2186,8 +2562,8 @@
       }
 
       const gifts = await loadGiftsForUser(currentPeerId);
-      renderGiftsGrid('peer-gifts-list', gifts, currentPeerId);
       document.getElementById('peer-gifts-count-badge').textContent = `🎁 ${gifts.length}`;
+      renderGiftsGrid('peer-gifts-list', gifts, currentPeerId);
       alert(`Подарок ${emoji} «${name}» отправлен за ${cost} ⭐ (+${cost} к рейтингу)!`);
     }
 
@@ -2225,14 +2601,16 @@
     async function openProfile() {
       await loadProfiles();
       const me = profilesCache[currentUser.id] || {
-        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false, status_emoji: '', status_text: '', daily_status: '', hide_online: false, stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue'
+        id: currentUser.id, username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_banned: false, is_frozen: false, status_emoji: '', status_text: '', daily_status: '', hide_online: false, stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue', chat_wallpaper: 'dots'
       };
 
       hideAllMainScreens();
       document.getElementById('profile-view').classList.remove('hidden');
 
+      renderSavedAccountsList();
       renderProfileHeader(me);
       document.getElementById('profile-email').textContent = currentUser.email || '';
+      document.getElementById('edit-chat-wallpaper').value = me.chat_wallpaper || localStorage.getItem('mg_wp') || 'dots';
       document.getElementById('edit-daily-status').value = me.daily_status || '';
       document.getElementById('edit-avatar-frame').value = me.avatar_frame || 'none';
       document.getElementById('edit-accent-color').value = me.accent_color || 'blue';
@@ -2274,6 +2652,7 @@
         const pCard = document.getElementById('peer-profile-card');
         pCard.className = `profile-card ${accentClassFor(peer)}`;
 
+        document.getElementById('group-avatar-actions').classList.add('hidden');
         document.getElementById('peer-header-title').textContent = 'Профиль';
         document.getElementById('peer-avatar').className = `avatar lg ${frameClassFor(peer)}`;
         document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(peer.avatar_url, peer.username);
@@ -2339,7 +2718,8 @@
         document.getElementById('peer-profile-card').className = 'profile-card';
         document.getElementById('peer-header-title').textContent = 'О группе';
         document.getElementById('peer-avatar').className = 'avatar lg group-av';
-        document.getElementById('peer-avatar').textContent = (currentChatMeta.title || 'Г')[0].toUpperCase();
+        document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(currentChatMeta.avatarUrl, currentChatMeta.title || 'Г');
+        document.getElementById('group-avatar-actions').classList.toggle('hidden', !canManageCurrentGroup());
         document.getElementById('peer-display-name').textContent = currentChatMeta.title;
         document.getElementById('peer-rating-badge').classList.add('hidden');
         document.getElementById('peer-gifts-count-badge').classList.add('hidden');
@@ -2523,6 +2903,7 @@
       const statusText = document.getElementById('edit-status-text').value.trim();
       const chosenFrame = document.getElementById('edit-avatar-frame').value;
       const chosenAccent = document.getElementById('edit-accent-color').value;
+      const chosenWallpaper = document.getElementById('edit-chat-wallpaper').value;
       const msgEl = document.getElementById('profile-msg');
 
       if (!cleanNick) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Никнейм не может быть пустым'; return; }
@@ -2541,11 +2922,15 @@
         status_emoji: statusEmoji,
         status_text: statusText,
         avatar_frame: chosenFrame,
-        accent_color: chosenAccent
+        accent_color: chosenAccent,
+        chat_wallpaper: chosenWallpaper
       }).eq('id', currentUser.id);
       if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
       await loadProfiles();
+      saveCurrentAccountToDevice();
+      renderSavedAccountsList();
       renderProfileHeader(profilesCache[currentUser.id]);
+      applyChatWallpaper();
       msgEl.style.color = '#4ade80';
       msgEl.textContent = 'Профиль сохранён';
     }
@@ -2674,7 +3059,8 @@
         const div = document.createElement('div');
         div.className = 'chat-item' + (isPinned ? ' pinned-chat' : '');
         const avClass = item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : frameClassFor(item.otherProfile));
-        const avContent = item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title);
+        const avUrl = item.chat.is_group ? item.chat.avatar_url : item.otherProfile?.avatar_url;
+        const avContent = item.isSaved ? '🔖' : avatarInnerHtml(avUrl, item.title);
         const online = !item.chat.is_group && !item.isSaved && item.otherProfile?.id && isUserOnline(item.otherProfile.id);
 
         div.innerHTML = `
@@ -2696,7 +3082,7 @@
             </div>
           </div>
         `;
-        div.onclick = () => openChat(item.chat.id, item.title, !item.chat.is_group ? item.otherProfile : null, item.chat.is_group, item.isSaved, item.chat.owner_id || null);
+        div.onclick = () => openChat(item.chat.id, item.title, !item.chat.is_group ? item.otherProfile : null, item.chat.is_group, item.isSaved, item.chat.owner_id || null, item.chat.avatar_url || null);
         list.appendChild(div);
       }
     }
@@ -2705,14 +3091,14 @@
       await loadChats();
       const existingSaved = loadedChatsCache.find(item => item.isSaved);
       if (existingSaved) {
-        openChat(existingSaved.chat.id, 'Избранное', null, false, true, existingSaved.chat.owner_id || null);
+        openChat(existingSaved.chat.id, 'Избранное', null, false, true, existingSaved.chat.owner_id || null, null);
         return;
       }
       const { data: newChat, error } = await db.from('chats').insert({ title: 'Избранное', is_group: false, owner_id: currentUser.id }).select().single();
       if (error) { alert('Ошибка создания Избранного: ' + error.message); return; }
       await db.from('chat_members').insert({ chat_id: newChat.id, user_id: currentUser.id });
       await loadChats();
-      openChat(newChat.id, 'Избранное', null, false, true, newChat.owner_id || currentUser.id);
+      openChat(newChat.id, 'Избранное', null, false, true, newChat.owner_id || null, null);
     }
 
     async function createChat() {
@@ -2725,7 +3111,7 @@
       const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
       await sendSystemMessage(data.id, `@${myNick} создал(а) группу «${title.trim()}»`);
       await loadChats();
-      openChat(data.id, data.title || title.trim(), null, true, false, data.owner_id || currentUser.id);
+      openChat(data.id, data.title || title.trim(), null, true, false, data.owner_id || currentUser.id, data.avatar_url || null);
     }
 
     async function addMemberToGroup() {
@@ -2926,11 +3312,12 @@
       }
     }
 
-    async function openChat(chatId, title, dmProfile = null, isGroup = true, isSaved = false, ownerId = null) {
+    async function openChat(chatId, title, dmProfile = null, isGroup = true, isSaved = false, ownerId = null, avatarUrl = null) {
       currentChatId = chatId;
-      currentChatMeta = { title, dmProfile, isGroup, isSaved, ownerId };
+      currentChatMeta = { title, dmProfile, isGroup, isSaved, ownerId, avatarUrl };
       cancelComposerMode();
       applyAccountRestrictionsUI();
+      applyChatWallpaper();
       document.getElementById('quick-bar').classList.add('hidden');
       document.getElementById('bottom-dock').classList.add('hidden');
 
@@ -3051,7 +3438,7 @@
         row.className = 'chat-item';
         row.innerHTML = `
           <div class="avatar ${item.isSaved ? 'saved-av' : (item.chat.is_group ? 'group-av' : '')}" style="width:40px; height:40px; font-size:15px;">
-            ${item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : null, item.title)}
+            ${item.isSaved ? '🔖' : avatarInnerHtml(!item.chat.is_group ? item.otherProfile?.avatar_url : item.chat.avatar_url, item.title)}
           </div>
           <div><strong>${escapeHtml(item.title)}</strong></div>
         `;
