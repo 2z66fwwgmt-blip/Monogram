@@ -10,9 +10,15 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://2z66fwwgmt-blip.github.io/Monogram/IMG_9175.jpeg",
+      "src": "https://2z66fwwgmt-blip.github.io/Monogram/IMG_9189.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://2z66fwwgmt-blip.github.io/Monogram/IMG_9189.png",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
