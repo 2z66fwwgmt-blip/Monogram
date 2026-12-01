@@ -812,6 +812,27 @@
         <div id="admin-screen-msg" class="status-msg"></div>
       </div>
 
+      <!-- Верификация каналов -->
+      <div class="profile-card">
+        <strong>📣 Верификация каналов</strong>
+        <div>
+          <label class="field-label" for="admin-channel-name">Название канала</label>
+          <input id="admin-channel-name" type="text" placeholder="Например: Сюжетный Поворот" />
+        </div>
+        <div>
+          <label class="field-label" for="admin-channel-badge">Тип значка канала</label>
+          <select id="admin-channel-badge">
+            <option value="blue">Синяя галочка канала</option>
+            <option value="gold">Золотая галочка канала</option>
+          </select>
+        </div>
+        <div class="admin-row">
+          <button style="flex:1;" onclick="adminVerifyChannel(true)">✓ Верифицировать канал</button>
+          <button class="secondary" style="flex:1;" onclick="adminVerifyChannel(false)">Снять верификацию</button>
+        </div>
+        <div id="admin-channel-msg" class="status-msg"></div>
+      </div>
+
       <div class="profile-card">
         <strong>📢 Объявление в чаты</strong>
         <textarea id="admin-broadcast-text" placeholder="Текст системного объявления во все ваши чаты..."></textarea>
@@ -844,6 +865,13 @@
         <strong>🔄 Аккаунты на устройстве</strong>
         <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
         <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить / войти в другой аккаунт</button>
+      </div>
+
+      <!-- Запасные юзы на аккаунте -->
+      <div class="profile-card">
+        <strong>🔖 Запасные юзы аккаунта (до 5)</strong>
+        <div id="extra-usernames-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button type="button" class="secondary" onclick="addExtraUsername()">+ Добавить запасной @юз</button>
       </div>
 
       <!-- Биржа юзов за MiniStars -->
@@ -1202,7 +1230,7 @@
       </div>
     </div>
 
-    <!-- Модалка деталей подарка (с передариванием и обменом на ⭐) -->
+    <!-- Модалка деталей подарка -->
     <div id="gift-detail-modal" class="hidden" onclick="closeGiftDetailModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
         <div class="modal-head">
@@ -1359,11 +1387,131 @@
     let mediaRecorder = null;
     let audioChunks = [];
 
+    /* Запасные юзы на одном аккаунте */
+    function getMyExtraUsernames() {
+      const arr = getMyProfile()?.extra_usernames;
+      return Array.isArray(arr) ? arr.map(normalizeUsername).filter(Boolean) : [];
+    }
+
+    function renderExtraUsernamesList() {
+      const box = document.getElementById('extra-usernames-list');
+      if (!box) return;
+      const list = getMyExtraUsernames();
+      if (list.length === 0) {
+        box.innerHTML = '<div class="chat-sub">Запасных юзов пока нет</div>';
+        return;
+      }
+      box.innerHTML = list.map(nick => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
+          <strong>@${escapeHtml(nick)}</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="icon-btn" onclick="activateExtraUsername('${escapeHtml(nick)}')">Активировать</button>
+            <button class="icon-btn red" onclick="removeExtraUsername('${escapeHtml(nick)}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function addExtraUsername() {
+      const nick = normalizeUsername(prompt('Введи запасной юз (3–20 символов: a-z, 0-9, _):'));
+      if (!isValidUsernameFormat(nick)) {
+        alert('Неверный формат юза: только латиница, цифры и _, от 3 до 20 символов.');
+        return;
+      }
+      await loadProfiles();
+      if (isUsernameTakenByOther(nick) || getMyExtraUsernames().includes(nick) || normalizeUsername(getMyProfile()?.username) === nick) {
+        alert(`Юз @${nick} уже занят или уже используется.`);
+        return;
+      }
+      const nextList = [...getMyExtraUsernames(), nick].slice(0, 5);
+      const { error } = await db.from('profiles').update({ extra_usernames: nextList }).eq('id', currentUser.id);
+      if (error) { alert('Ошибка сохранения: ' + error.message); return; }
+      await openProfile();
+    }
+
+    async function removeExtraUsername(nick) {
+      const nextList = getMyExtraUsernames().filter(u => u !== normalizeUsername(nick));
+      const { error } = await db.from('profiles').update({ extra_usernames: nextList }).eq('id', currentUser.id);
+      if (error) { alert('Ошибка удаления: ' + error.message); return; }
+      await openProfile();
+    }
+
+    async function activateExtraUsername(targetNick) {
+      const nick = normalizeUsername(targetNick);
+      if (!isValidUsernameFormat(nick)) return;
+      await loadProfiles();
+      if (isUsernameTakenByOther(nick)) {
+        alert(`К сожалению, юз @${nick} уже занят другим пользователем.`);
+        return;
+      }
+      const currentMain = normalizeUsername(getMyProfile()?.username);
+      const nextExtras = getMyExtraUsernames().filter(u => u !== nick);
+      if (currentMain && currentMain !== nick && !nextExtras.includes(currentMain)) {
+        nextExtras.unshift(currentMain);
+      }
+      const { error } = await db
+        .from('profiles')
+        .update({ username: nick, extra_usernames: nextExtras.slice(0, 5) })
+        .eq('id', currentUser.id);
+      if (error) { alert('Ошибка переключения юза: ' + error.message); return; }
+      await openProfile();
+    }
+
+    /* Верификация каналов */
+    function channelBadgeHtml(chatObj, large = false) {
+      if (!chatObj || !chatObj.is_channel || !chatObj.is_verified) return '';
+      const isGold = chatObj.badge_type === 'gold';
+      const cls = ['verified-badge', isGold ? 'gold' : '', large ? 'lg' : ''].filter(Boolean).join(' ');
+      return `<span class="${cls}" title="Верифицированный канал">✓</span>`;
+    }
+
+    async function adminVerifyChannel(enable) {
+      if (!isAdminUser()) return;
+      const rawTitle = (document.getElementById('admin-channel-name')?.value || '').trim();
+      const badgeType = document.getElementById('admin-channel-badge')?.value || 'blue';
+      const msgEl = document.getElementById('admin-channel-msg');
+
+      if (!rawTitle) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Введи название канала';
+        return;
+      }
+
+      const { data: found, error: findErr } = await db
+        .from('chats')
+        .select('id, title, is_channel')
+        .eq('is_channel', true)
+        .ilike('title', rawTitle)
+        .limit(1)
+        .maybeSingle();
+
+      if (findErr || !found) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = `Канал «${rawTitle}» не найден`;
+        return;
+      }
+
+      const patch = enable ? { is_verified: true, badge_type: badgeType } : { is_verified: false };
+      const { error: updErr } = await db.from('chats').update(patch).eq('id', found.id);
+      if (updErr) {
+        msgEl.style.color = '#f87171';
+        msgEl.textContent = 'Ошибка обновления канала: ' + updErr.message;
+        return;
+      }
+
+      const note = enable
+        ? `Канал «${found.title}» верифицирован (${badgeType})`
+        : `Верификация снята с канала «${found.title}»`;
+      logAdminAction(note);
+      msgEl.style.color = '#4ade80';
+      msgEl.textContent = note;
+      await loadChats();
+    }
+
     /* Таймер исчезающих сообщений */
     function cycleDisappearingTimer() {
       timerIdx = (timerIdx + 1) % TIMER_STEPS.length;
-      const step = TIMER_STEPS[timerIdx];
-      alert(`Таймер исчезновения сообщений: ${step.label}`);
+      alert(`Таймер исчезновения сообщений: ${TIMER_STEPS[timerIdx].label}`);
     }
 
     setInterval(async () => {
@@ -1530,7 +1678,6 @@
       alert(`Вы купили юз @${newUsername} за ${price} ⭐!`);
     }
 
-    /* Передаривание и обмен подарка на звёзды */
     async function regiftCurrentGift(gift) {
       const targetNick = normalizeUsername(prompt('Введи юз друга (без @), которому хочешь передарить подарок:'));
       if (!targetNick) return;
@@ -1565,7 +1712,6 @@
       alert(`Получено +${refund} ⭐!`);
     }
 
-    /* Юзы: нормализация и проверка */
     function normalizeUsername(raw) { return String(raw || '').trim().replace(/^@/, '').toLowerCase(); }
     function isValidUsernameFormat(nick) { return /^[a-z0-9_]{3,20}$/.test(nick); }
     function isUsernameTakenByOther(nick) {
@@ -1585,7 +1731,6 @@
       hint.textContent = `✅ Юз @${nick} свободен`;
     }
 
-    /* Базовые модули */
     function getSavedAppPin() { return localStorage.getItem('mg_app_pin') || ''; }
     function lockAppNow() {
       if (!getSavedAppPin()) { alert('Сначала задай PIN-код в Настройках и нажми «Сохранить профиль».'); return; }
@@ -2344,7 +2489,7 @@
     }
 
     async function loadProfiles() {
-      const { data } = await db.from('profiles').select('id, email, username, bio, avatar_url, is_verified, badge_type, is_staff_admin, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, daily_status, special_badge, blocked_ids, hide_online, stars, rating_points, avatar_frame, accent_color, chat_wallpaper, custom_wallpaper_url, bubble_style, msg_font_size, ui_font_style, chat_density, dock_style, rating_badge_style, gifts_view_mode, last_seen');
+      const { data } = await db.from('profiles').select('id, email, username, extra_usernames, bio, avatar_url, is_verified, badge_type, is_staff_admin, is_banned, is_frozen, ban_reason, freeze_reason, status_emoji, status_text, daily_status, special_badge, blocked_ids, hide_online, stars, rating_points, avatar_frame, accent_color, chat_wallpaper, custom_wallpaper_url, bubble_style, msg_font_size, ui_font_style, chat_density, dock_style, rating_badge_style, gifts_view_mode, last_seen');
       profilesCache = {};
       (data || []).forEach(p => { profilesCache[p.id] = p; });
       refreshStarsUI();
@@ -2427,7 +2572,7 @@
       if (commonIds.length > 0) {
         const { data: existingDirect } = await db.from('chats').select('*').in('id', commonIds).eq('is_group', false).eq('is_channel', false).limit(1);
         if (existingDirect && existingDirect.length > 0) {
-          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false, false, existingDirect[0].owner_id || null, existingDirect[0].avatar_url || null, false);
+          openChat(existingDirect[0].id, targetUser.username, targetUser, false, false, false, existingDirect[0].owner_id || null, existingDirect[0].avatar_url || null, false, Boolean(existingDirect[0].is_verified), existingDirect[0].badge_type || 'blue');
           return;
         }
       }
@@ -2440,7 +2585,7 @@
         { chat_id: newChat.id, user_id: targetUser.id }
       ]);
       await loadChats();
-      openChat(newChat.id, targetUser.username, targetUser, false, false, false, newChat.owner_id || currentUser.id, newChat.avatar_url || null, false);
+      openChat(newChat.id, targetUser.username, targetUser, false, false, false, newChat.owner_id || currentUser.id, newChat.avatar_url || null, false, false, 'blue');
     }
 
     async function writeToCurrentPeer() {
@@ -2473,6 +2618,7 @@
       document.getElementById('admin-view').classList.remove('hidden');
       document.getElementById('admin-screen-msg').textContent = '';
       document.getElementById('admin-stars-msg').textContent = '';
+      document.getElementById('admin-channel-msg').textContent = '';
       document.getElementById('admin-broadcast-msg').textContent = '';
       renderAdminUsersList();
       renderAdminLogs();
@@ -2778,13 +2924,14 @@
     async function openProfile() {
       await loadProfiles();
       const me = profilesCache[currentUser.id] || {
-        id: currentUser.id, email: currentUser.email || '', username: currentUser.email.split('@')[0], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_staff_admin: false, is_banned: false, is_frozen: false, status_emoji: '', status_text: '', daily_status: '', special_badge: 'none', hide_online: false, stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue', chat_wallpaper: 'dots', bubble_style: 'tg', msg_font_size: 'md', ui_font_style: 'system', chat_density: 'normal', dock_style: 'glass', rating_badge_style: 'blue', gifts_view_mode: 'grid'
+        id: currentUser.id, email: currentUser.email || '', username: currentUser.email.split('@')[0], extra_usernames: [], bio: '', avatar_url: null, is_verified: false, badge_type: 'blue', is_staff_admin: false, is_banned: false, is_frozen: false, status_emoji: '', status_text: '', daily_status: '', special_badge: 'none', hide_online: false, stars: 0, rating_points: 100, avatar_frame: 'none', accent_color: 'blue', chat_wallpaper: 'dots', bubble_style: 'tg', msg_font_size: 'md', ui_font_style: 'system', chat_density: 'normal', dock_style: 'glass', rating_badge_style: 'blue', gifts_view_mode: 'grid'
       };
 
       hideAllMainScreens();
       document.getElementById('profile-view').classList.remove('hidden');
 
       renderSavedAccountsList();
+      renderExtraUsernamesList();
       await renderUsernameMarket();
       renderProfileHeader(me);
       document.getElementById('profile-email').textContent = currentUser.email || '';
@@ -2891,11 +3038,18 @@
         document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(currentChatMeta.avatarUrl, currentChatMeta.title || 'К');
         document.getElementById('group-avatar-actions').classList.toggle('hidden', !canManageCurrentGroup());
         document.getElementById('toggle-readonly-btn').classList.toggle('hidden', !currentChatMeta.isGroup);
-        document.getElementById('peer-display-name').textContent = currentChatMeta.title;
+
+        const chBadge = currentChatMeta.isChannel
+          ? channelBadgeHtml({ is_channel: true, is_verified: currentChatMeta.isVerified, badge_type: currentChatMeta.badgeType }, true)
+          : '';
+        document.getElementById('peer-display-name').innerHTML = `<span>${escapeHtml(currentChatMeta.title)}</span>${chBadge}`;
+
         document.getElementById('peer-rating-badge').classList.add('hidden');
         document.getElementById('peer-gifts-count-badge').classList.add('hidden');
-        document.getElementById('peer-verify-box').className = 'verify-status ok';
-        document.getElementById('peer-verify-box').textContent = currentChatMeta.isChannel ? 'Публичный канал MiniGram' : (currentChatMeta.readOnly ? 'Режим «Только чтение» включён' : (canManageCurrentGroup() ? 'Вы администратор/создатель группы' : 'Участник группы'));
+        document.getElementById('peer-verify-box').className = 'verify-status ' + (currentChatMeta.isVerified ? (currentChatMeta.badgeType === 'gold' ? 'gold' : 'ok') : 'ok');
+        document.getElementById('peer-verify-box').textContent = currentChatMeta.isChannel
+          ? (currentChatMeta.isVerified ? `Верифицированный канал (${currentChatMeta.badgeType === 'gold' ? 'Gold' : 'Синяя галочка'})` : 'Публичный канал MiniGram')
+          : (currentChatMeta.readOnly ? 'Режим «Только чтение» включён' : (canManageCurrentGroup() ? 'Вы администратор/создатель группы' : 'Участник группы'));
         document.getElementById('peer-mod-reason').classList.add('hidden');
         document.getElementById('peer-daily-status-wrap').classList.add('hidden');
         document.getElementById('send-gift-btn').classList.add('hidden');
@@ -3234,7 +3388,7 @@
         const subHtml = item.draftText ? `<span class="draft-label">Черновик:</span> ${escapeHtml(item.draftText)}` : escapeHtml(item.subtitle);
         const badges = (!item.chat.is_group && !isChan && !item.isSaved)
           ? badgeHtml(item.otherProfile) + adminHighlightBadgeHtml(item.otherProfile) + specialBadgeHtml(item.otherProfile) + moodChipHtml(item.otherProfile) + statusPillsHtml(item.otherProfile)
-          : (isChan ? `<span class="status-pill owner">📣 Канал</span>` : '');
+          : (isChan ? `<span class="status-pill owner">📣 Канал</span>${channelBadgeHtml(item.chat)}` : '');
 
         div.innerHTML = `
           <div class="avatar-wrap">
@@ -3255,7 +3409,7 @@
             </div>
           </div>
         `;
-        div.onclick = () => openChat(item.chat.id, item.title, (!item.chat.is_group && !isChan) ? item.otherProfile : null, Boolean(item.chat.is_group), item.isSaved, isChan, item.chat.owner_id || null, item.chat.avatar_url || null, Boolean(item.chat.read_only));
+        div.onclick = () => openChat(item.chat.id, item.title, (!item.chat.is_group && !isChan) ? item.otherProfile : null, Boolean(item.chat.is_group), item.isSaved, isChan, item.chat.owner_id || null, item.chat.avatar_url || null, Boolean(item.chat.read_only), Boolean(item.chat.is_verified), item.chat.badge_type || 'blue');
         list.appendChild(div);
       }
     }
@@ -3263,12 +3417,12 @@
     async function openSavedMessages() {
       await loadChats();
       const existingSaved = loadedChatsCache.find(item => item.isSaved);
-      if (existingSaved) { openChat(existingSaved.chat.id, 'Избранное', null, false, true, false, existingSaved.chat.owner_id || null, null, false); return; }
+      if (existingSaved) { openChat(existingSaved.chat.id, 'Избранное', null, false, true, false, existingSaved.chat.owner_id || null, null, false, false, 'blue'); return; }
       const { data: newChat, error } = await db.from('chats').insert({ title: 'Избранное', is_group: false, is_channel: false, owner_id: currentUser.id }).select().single();
       if (error) { alert('Ошибка создания Избранного: ' + error.message); return; }
       await db.from('chat_members').insert({ chat_id: newChat.id, user_id: currentUser.id });
       await loadChats();
-      openChat(newChat.id, 'Избранное', null, false, true, false, newChat.owner_id || null, null, false);
+      openChat(newChat.id, 'Избранное', null, false, true, false, newChat.owner_id || null, null, false, false, 'blue');
     }
 
     async function createChat(isChannel = false) {
@@ -3281,7 +3435,7 @@
       const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
       await sendSystemMessage(data.id, isChannel ? `@${myNick} создал(а) канал «${title.trim()}»` : `@${myNick} создал(а) группу «${title.trim()}»`);
       await loadChats();
-      openChat(data.id, data.title || title.trim(), null, !isChannel, false, isChannel, data.owner_id || currentUser.id, data.avatar_url || null, false);
+      openChat(data.id, data.title || title.trim(), null, !isChannel, false, isChannel, data.owner_id || currentUser.id, data.avatar_url || null, false, false, 'blue');
     }
 
     async function addMemberToGroup() {
@@ -3452,9 +3606,9 @@
       } catch { alert('Не удалось скопировать текст'); }
     }
 
-    async function openChat(chatId, title, dmProfile = null, isGroup = true, isSaved = false, isChannel = false, ownerId = null, avatarUrl = null, readOnly = false) {
+    async function openChat(chatId, title, dmProfile = null, isGroup = true, isSaved = false, isChannel = false, ownerId = null, avatarUrl = null, readOnly = false, isVerified = false, badgeType = 'blue') {
       currentChatId = chatId;
-      currentChatMeta = { title, dmProfile, isGroup, isSaved, isChannel, ownerId, avatarUrl, readOnly };
+      currentChatMeta = { title, dmProfile, isGroup, isSaved, isChannel, ownerId, avatarUrl, readOnly, isVerified, badgeType };
       cancelComposerMode();
       applyAccountRestrictionsUI();
       applyChatWallpaper();
@@ -3466,7 +3620,10 @@
       document.getElementById('msg-input').value = getDraftsMap()[chatId] || '';
 
       const headerMood = dmProfile && !isSaved ? moodChipHtml(dmProfile) : '';
-      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${dmProfile && !isSaved ? badgeHtml(dmProfile) + adminHighlightBadgeHtml(dmProfile) : ''}${headerMood}`;
+      const extraTitleBadge = isChannel
+        ? channelBadgeHtml({ is_channel: true, is_verified: isVerified, badge_type: badgeType })
+        : (dmProfile && !isSaved ? badgeHtml(dmProfile) + adminHighlightBadgeHtml(dmProfile) : '');
+      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${extraTitleBadge}${headerMood}`;
       hideAllMainScreens();
       document.getElementById('room-view').classList.remove('hidden');
 
