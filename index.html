@@ -5,118 +5,97 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MiniGram</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#07090f" />
+  <meta name="theme-color" content="#17212b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-canvas: #07090f;
-      --bg-surface: #0c1018;
-      --bg-elevated: rgba(18, 24, 37, 0.84);
-      --bg-card: rgba(22, 29, 44, 0.9);
-      --bg-input: rgba(31, 40, 60, 0.88);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-focus: rgba(96, 165, 250, 0.85);
-      --shine-top: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      --accent: #3b82f6;
-      --accent-grad: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-      --mine-grad: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
-      --other-bg: rgba(26, 34, 52, 0.94);
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --danger: #ef4444;
-      --success: #22c55e;
-      --star-gold: #fbbf24;
-      --av-radius: 18px;
-      --card-radius: 24px;
-      --wp-dim: 0.62;
-      --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --tg-bg: #0e1621;
+      --tg-surface: #17212b;
+      --tg-elevated: rgba(23, 33, 43, 0.88);
+      --tg-card: #1d2a38;
+      --tg-row-hover: #233242;
+      --tg-input: #242f3d;
+      --tg-border: rgba(255, 255, 255, 0.07);
+      --tg-accent: #5288c1;
+      --tg-accent-bright: #64b5ef;
+      --tg-mine: linear-gradient(135deg, #2b5278 0%, #366491 100%);
+      --tg-other: #182533;
+      --tg-text: #f5f9fc;
+      --tg-muted: #7f91a4;
+      --tg-danger: #e55353;
+      --tg-success: #4dcd5b;
+      --tg-gold: #f5b642;
+      --av-radius: 50%;
+      --card-radius: 16px;
     }
 
     body.theme-light {
-      --bg-canvas: #edf2f7;
-      --bg-surface: #f5f7fb;
-      --bg-elevated: rgba(255, 255, 255, 0.86);
-      --bg-card: rgba(255, 255, 255, 0.95);
-      --bg-input: rgba(235, 240, 248, 0.96);
-      --border-subtle: rgba(15, 23, 42, 0.08);
-      --border-focus: rgba(37, 99, 235, 0.72);
-      --shine-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --mine-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-      --other-bg: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #64748b;
-    }
-
-    body.theme-emerald {
-      --bg-canvas: #05100e;
-      --bg-surface: #081714;
-      --bg-elevated: rgba(11, 29, 25, 0.86);
-      --bg-card: rgba(15, 38, 33, 0.9);
-      --bg-input: rgba(21, 52, 45, 0.9);
-      --accent: #10b981;
-      --accent-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-      --mine-grad: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+      --tg-bg: #e7edf3;
+      --tg-surface: #ffffff;
+      --tg-elevated: rgba(255, 255, 255, 0.9);
+      --tg-card: #ffffff;
+      --tg-row-hover: #f0f4f8;
+      --tg-input: #f1f5f9;
+      --tg-border: rgba(15, 23, 42, 0.08);
+      --tg-accent: #3390ec;
+      --tg-accent-bright: #2481dc;
+      --tg-mine: linear-gradient(135deg, #effdde 0%, #e2fad0 100%);
+      --tg-other: #ffffff;
+      --tg-text: #111827;
+      --tg-muted: #707579;
     }
 
     body.theme-amoled {
-      --bg-canvas: #000000;
-      --bg-surface: #030407;
-      --bg-elevated: rgba(10, 12, 18, 0.9);
-      --bg-card: rgba(13, 16, 24, 0.94);
-      --bg-input: #141824;
-      --other-bg: #10131d;
+      --tg-bg: #000000;
+      --tg-surface: #06080c;
+      --tg-elevated: rgba(10, 13, 18, 0.92);
+      --tg-card: #10151f;
+      --tg-row-hover: #171e2c;
+      --tg-input: #161c28;
+      --tg-other: #111622;
     }
 
-    body.theme-aurora {
-      --bg-canvas: #050b14;
-      --bg-surface: #091220;
-      --bg-elevated: rgba(12, 24, 42, 0.86);
-      --bg-card: rgba(16, 30, 52, 0.9);
-      --bg-input: rgba(23, 42, 71, 0.9);
-      --accent-grad: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
-      --mine-grad: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
+    body.theme-emerald {
+      --tg-bg: #071311;
+      --tg-surface: #0c1d1a;
+      --tg-elevated: rgba(12, 29, 26, 0.9);
+      --tg-card: #122925;
+      --tg-row-hover: #183631;
+      --tg-input: #17342f;
+      --tg-accent: #26a69a;
+      --tg-accent-bright: #4db6ac;
+      --tg-mine: linear-gradient(135deg, #1b5e54 0%, #227468 100%);
+      --tg-other: #102421;
     }
 
-    body.theme-velvet {
-      --bg-canvas: #100714;
-      --bg-surface: #170a1d;
-      --bg-elevated: rgba(29, 14, 36, 0.86);
-      --bg-card: rgba(37, 18, 46, 0.9);
-      --bg-input: rgba(49, 24, 61, 0.9);
-      --accent-grad: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-      --mine-grad: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-    }
-
-    body.rad-soft { --card-radius: 28px; }
-    body.rad-sharp { --card-radius: 15px; }
+    body.rad-soft { --card-radius: 22px; }
+    body.rad-sharp { --card-radius: 12px; }
 
     body.av-circle { --av-radius: 50%; }
-    body.av-squircle { --av-radius: 18px; }
-    body.av-oval { --av-radius: 26px; }
+    body.av-squircle { --av-radius: 16px; }
+    body.av-oval { --av-radius: 24px; }
 
-    body.font-system { --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif; }
+    body.font-system { --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif; }
     body.font-rounded { --font-main: "SF Pro Rounded", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; }
     body.font-mono { --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
 
     body, input, textarea, select, button {
-      font-family: var(--font-main, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif);
+      font-family: var(--font-main, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif);
       touch-action: manipulation;
     }
 
-    body.msg-sm .msg { font-size: 14px; }
-    body.msg-md .msg { font-size: 15.5px; }
-    body.msg-lg .msg { font-size: 17.5px; line-height: 1.5; }
+    body.msg-sm .msg { font-size: 13.5px; }
+    body.msg-md .msg { font-size: 15px; }
+    body.msg-lg .msg { font-size: 17px; line-height: 1.48; }
 
-    body.bubble-soft .msg { border-radius: 24px; }
-    body.bubble-square .msg { border-radius: 10px; }
-    body.bubble-square .msg.mine { border-bottom-right-radius: 3px; }
-    body.bubble-square .msg.other { border-bottom-left-radius: 3px; }
-    body.bubble-neon .msg.mine { box-shadow: 0 0 0 1.5px rgba(96, 165, 250, 0.8), 0 8px 20px rgba(59, 130, 246, 0.32); }
-    body.bubble-neon .msg.other { box-shadow: 0 0 0 1.5px rgba(168, 85, 247, 0.6), 0 6px 16px rgba(0, 0, 0, 0.34); }
+    body.bubble-soft .msg { border-radius: 22px; }
+    body.bubble-square .msg { border-radius: 8px; }
+    body.bubble-neon .msg.mine { box-shadow: 0 0 0 1px rgba(100, 181, 239, 0.7), 0 6px 18px rgba(51, 144, 236, 0.28); }
+    body.bubble-neon .msg.other { box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.45), 0 4px 14px rgba(0, 0, 0, 0.28); }
 
-    body.density-compact .chat-item { padding: 8px 12px; gap: 10px; }
+    body.density-compact .chat-item { padding: 7px 14px; gap: 11px; }
     body.density-compact .chat-item .avatar { width: 44px; height: 44px; font-size: 16px; }
 
     body.text-only-mode .msg-img,
@@ -125,11 +104,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background:
-        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.16), transparent 40%),
-        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.15), transparent 42%),
-        var(--bg-canvas);
-      color: var(--text-primary);
+      background: var(--tg-bg);
+      color: var(--tg-text);
       height: 100dvh;
       display: flex;
       flex-direction: column;
@@ -138,21 +114,21 @@
 
     .hidden { display: none !important; }
 
-    /* Темы фонов для любого экрана (чаты, список, контакты, профиль) */
+    /* Темы фонов для всех экранов */
     .bg-theme-ocean {
-      background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.26), transparent 46%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.24), transparent 52%);
+      background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.24), transparent 46%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.22), transparent 52%);
       background-size: cover;
     }
     .bg-theme-aurora {
-      background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.26), transparent 46%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.22), transparent 52%);
+      background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.24), transparent 46%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.2), transparent 52%);
       background-size: cover;
     }
     .bg-theme-cosmos {
-      background-image: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.3), transparent 46%), radial-gradient(circle at 78% 75%, rgba(236, 72, 153, 0.2), transparent 52%);
+      background-image: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.28), transparent 46%), radial-gradient(circle at 78% 75%, rgba(236, 72, 153, 0.18), transparent 52%);
       background-size: cover;
     }
     .bg-theme-sunset {
-      background-image: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.26), transparent 46%), radial-gradient(circle at 82% 78%, rgba(239, 68, 68, 0.22), transparent 52%);
+      background-image: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.24), transparent 46%), radial-gradient(circle at 82% 78%, rgba(239, 68, 68, 0.2), transparent 52%);
       background-size: cover;
     }
     .bg-theme-plain { background-image: none !important; }
@@ -160,14 +136,13 @@
     #toast-banner {
       position: fixed;
       left: 50%;
-      bottom: 88px;
+      bottom: 84px;
       transform: translateX(-50%);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top), 0 12px 28px rgba(0, 0, 0, 0.4);
-      color: var(--text-primary);
-      padding: 9px 18px;
+      background: var(--tg-card);
+      border: 1px solid var(--tg-border);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      color: var(--tg-text);
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -176,19 +151,13 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      animation: toastIn 0.18s var(--ease-fast);
-    }
-
-    @keyframes toastIn {
-      from { opacity: 0; transform: translate(-50%, 8px); }
-      to { opacity: 1; transform: translate(-50%, 0); }
     }
 
     #pin-lock-screen {
       position: fixed;
       inset: 0;
-      background: rgba(7, 9, 15, 0.96);
-      backdrop-filter: blur(22px);
+      background: rgba(10, 14, 20, 0.96);
+      backdrop-filter: blur(20px);
       z-index: 120;
       display: flex;
       flex-direction: column;
@@ -199,10 +168,9 @@
     }
     .pin-box {
       width: 100%;
-      max-width: 324px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.5);
+      max-width: 320px;
+      background: var(--tg-card);
+      border: 1px solid var(--tg-border);
       border-radius: var(--card-radius);
       padding: 24px;
       display: flex;
@@ -214,87 +182,78 @@
     #splash-screen {
       position: fixed;
       inset: 0;
-      background: var(--bg-canvas);
+      background: var(--tg-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       z-index: 100;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.2s ease;
     }
     #splash-screen.fade-out { opacity: 0; pointer-events: none; }
 
     #auth-screen {
       margin: auto;
       width: 92%;
-      max-width: 384px;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(24px);
-      padding: 30px 24px;
+      max-width: 376px;
+      background: var(--tg-surface);
+      padding: 28px 22px;
       border-radius: var(--card-radius);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top), 0 24px 64px rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--tg-border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     .brand-logo {
-      width: 66px;
-      height: 66px;
-      border-radius: 22px;
-      background: var(--accent-grad);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3390ec 0%, #5288c1 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 28px;
       margin: 0 auto 4px;
-      box-shadow: 0 12px 28px rgba(59, 130, 246, 0.32);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(51, 144, 236, 0.35);
     }
 
-    #auth-screen h2 { text-align: center; font-size: 25px; font-weight: 800; letter-spacing: -0.4px; }
-    .auth-sub { text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
+    #auth-screen h2 { text-align: center; font-size: 23px; font-weight: 700; }
+    .auth-sub { text-align: center; font-size: 13px; color: var(--tg-muted); margin-bottom: 4px; }
 
     input, textarea, select {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 12px 14px;
-      border-radius: 15px;
+      background: var(--tg-input);
+      border: 1px solid var(--tg-border);
+      color: var(--tg-text);
+      padding: 11px 14px;
+      border-radius: 12px;
       font-size: 14.5px;
       outline: none;
       width: 100%;
-      transition: border-color 0.14s var(--ease-fast), box-shadow 0.14s var(--ease-fast);
     }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
-    }
-
+    input:focus, textarea:focus, select:focus { border-color: var(--tg-accent-bright); }
     textarea { resize: none; min-height: 76px; }
 
     button {
-      background: var(--accent-grad);
+      background: var(--tg-accent-bright);
       color: #fff;
       border: none;
-      padding: 12px 16px;
-      border-radius: 15px;
+      padding: 11px 16px;
+      border-radius: 12px;
       font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s var(--ease-fast), opacity 0.14s;
-      box-shadow: var(--shine-top), 0 6px 16px rgba(37, 99, 235, 0.22);
-      will-change: transform;
+      transition: transform 0.1s ease, opacity 0.14s ease;
     }
-
-    button:active { transform: scale(0.97); opacity: 0.92; }
-    button.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); box-shadow: var(--shine-top); }
-    button.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); box-shadow: 0 6px 16px rgba(239, 68, 68, 0.24); }
-    button.freeze { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); }
-    button.gift-btn { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
-    button.star-btn { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #0f172a; }
+    button:active { transform: scale(0.98); opacity: 0.92; }
+    button.secondary { background: var(--tg-input); color: var(--tg-text); border: 1px solid var(--tg-border); }
+    button.danger { background: var(--tg-danger); color: #fff; }
+    button.freeze { background: #0284c7; color: #fff; }
+    button.gift-btn { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); color: #fff; }
+    button.star-btn { background: var(--tg-gold); color: #111827; }
     #auth-error { color: #f87171; font-size: 13px; text-align: center; }
 
     #app-screen {
@@ -304,247 +263,275 @@
       max-width: 780px;
       width: 100%;
       margin: 0 auto;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
+      background: var(--tg-surface);
+      border-left: 1px solid var(--tg-border);
+      border-right: 1px solid var(--tg-border);
       position: relative;
     }
 
     .header {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 13px 16px;
+      background: var(--tg-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top);
+      border-bottom: 1px solid var(--tg-border);
       z-index: 10;
     }
 
     .header h3 {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.35px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    .header-sub { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 1px; min-height: 14px; }
+    .header-sub { font-size: 12px; color: var(--tg-accent-bright); margin-top: 1px; min-height: 14px; }
 
-    .net-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 8px rgba(34, 197, 94, 0.7); flex-shrink: 0; }
-    .net-dot.offline { background: var(--danger); box-shadow: 0 0 8px rgba(239, 68, 68, 0.7); }
+    .net-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--tg-success); flex-shrink: 0; }
+    .net-dot.offline { background: var(--tg-danger); }
 
-    .stars-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.36); color: #eab308; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    body:not(.theme-light) .stars-pill { color: #fde047; }
+    .stars-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(245, 182, 66, 0.15); border: 1px solid rgba(245, 182, 66, 0.35); color: var(--tg-gold); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .rating-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(100, 181, 239, 0.15); border: 1px solid rgba(100, 181, 239, 0.35); color: var(--tg-accent-bright); padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .rating-pill.r-gold { background: rgba(245, 182, 66, 0.16); border-color: rgba(245, 182, 66, 0.45); color: var(--tg-gold); }
+    .rating-pill.r-violet { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.45); color: #c084fc; }
+    .gifts-count-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.35); color: #f472b6; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
-    .rating-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35); color: #2563eb; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-    body:not(.theme-light) .rating-pill { color: #93c5fd; }
-    .rating-pill.r-gold { background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.45); color: #d97706; }
-    body:not(.theme-light) .rating-pill.r-gold { color: #fde047; }
-    .rating-pill.r-violet { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.45); color: #7c3aed; }
-    body:not(.theme-light) .rating-pill.r-violet { color: #e9d5ff; }
+    .compose-circle-btn { width: 36px; height: 36px; border-radius: 50%; padding: 0; background: var(--tg-accent-bright); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .icon-btn { background: var(--tg-input); border: 1px solid var(--tg-border); padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--tg-text); white-space: nowrap; }
+    .icon-btn.ghost { background: none; border: none; padding: 6px 7px; font-size: 15px; color: var(--tg-accent-bright); }
+    .icon-btn.red { background: rgba(229, 83, 83, 0.16); border-color: rgba(229, 83, 83, 0.32); color: #fca5a5; }
+    body.theme-light .icon-btn.red { color: #dc2626; }
 
-    .gifts-count-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.35); color: #db2777; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    body:not(.theme-light) .gifts-count-pill { color: #f9a8d4; }
-
-    .compose-circle-btn { width: 38px; height: 38px; border-radius: 13px; padding: 0; background: var(--accent-grad); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 6px 16px rgba(59, 130, 246, 0.3); flex-shrink: 0; }
-    .icon-btn { background: var(--bg-input); border: 1px solid var(--border-subtle); padding: 7px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; box-shadow: none; }
-    .icon-btn.ghost { background: none; border: none; padding: 6px 7px; font-size: 15px; color: var(--text-secondary); box-shadow: none; }
-    .icon-btn.ghost:hover { color: var(--text-primary); }
-    .icon-btn.red { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.28); color: #ef4444; }
-    body:not(.theme-light) .icon-btn.red { color: #fca5a5; }
-
-    .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-grad); color: #fff; font-size: 10px; font-weight: 800; flex-shrink: 0; }
-    .verified-badge.gold { background: linear-gradient(135deg, #fde047 0%, #eab308 100%); color: #0f172a; }
+    .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--tg-accent-bright); color: #fff; font-size: 10px; font-weight: 800; flex-shrink: 0; }
+    .verified-badge.gold { background: var(--tg-gold); color: #111827; }
     .verified-badge.lg { width: 20px; height: 20px; font-size: 12px; }
-    .name-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .name-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-    .role-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); white-space: nowrap; }
-    .role-tag.blogger { background: rgba(236, 72, 153, 0.16); border-color: rgba(236, 72, 153, 0.42); color: #db2777; }
-    body:not(.theme-light) .role-tag.blogger { color: #f9a8d4; }
-    .role-tag.dev { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.45); color: #2563eb; }
-    body:not(.theme-light) .role-tag.dev { color: #93c5fd; }
-    .role-tag.vip { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.45); color: #7c3aed; }
-    body:not(.theme-light) .role-tag.vip { color: #e9d5ff; }
-    .role-tag.sponsor { background: rgba(251, 191, 36, 0.18); border-color: rgba(251, 191, 36, 0.45); color: #d97706; }
-    body:not(.theme-light) .role-tag.sponsor { color: #fde047; }
-    .role-tag.legend { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.45); color: #059669; }
-    body:not(.theme-light) .role-tag.legend { color: #6ee7b7; }
+    .role-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--tg-border); background: var(--tg-input); color: var(--tg-text); white-space: nowrap; }
+    .admin-crown-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(245, 182, 66, 0.16); border: 1px solid rgba(245, 182, 66, 0.45); color: var(--tg-gold); white-space: nowrap; }
+    .admin-crown-badge.super { background: rgba(168, 85, 247, 0.2); border-color: rgba(168, 85, 247, 0.5); color: #d8b4fe; }
+    body.theme-light .admin-crown-badge.super { color: #7c3aed; }
+    .avatar.admin-ring { box-shadow: 0 0 0 2px var(--tg-gold); }
+    .msg-author .admin-name-highlight { color: var(--tg-gold); font-weight: 700; }
 
-    .admin-crown-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14)); border: 1px solid rgba(251, 191, 36, 0.55); color: #d97706; white-space: nowrap; }
-    body:not(.theme-light) .admin-crown-badge { color: #fde047; }
-    .admin-crown-badge.super { background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(59, 130, 246, 0.2)); border-color: rgba(168, 85, 247, 0.6); color: #7c3aed; }
-    body:not(.theme-light) .admin-crown-badge.super { color: #f3e8ff; }
-    .avatar.admin-ring { box-shadow: 0 0 0 2.5px #fbbf24, 0 0 14px rgba(251, 191, 36, 0.45); }
-    .msg-author .admin-name-highlight { color: #f59e0b; font-weight: 700; }
+    .mood-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--tg-input); color: var(--tg-muted); font-weight: 500; }
+    .status-pill { font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 700; text-transform: uppercase; }
+    .status-pill.frozen { background: rgba(100, 181, 239, 0.18); color: var(--tg-accent-bright); }
+    .status-pill.banned { background: rgba(229, 83, 83, 0.18); color: #fca5a5; }
+    body.theme-light .status-pill.banned { color: #dc2626; }
+    .status-pill.owner { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+    body.theme-light .status-pill.owner { color: #7c3aed; }
 
-    .mood-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg-input); color: var(--text-secondary); font-weight: 600; }
-    .status-pill { font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: 700; text-transform: uppercase; }
-    .status-pill.frozen { background: rgba(59, 130, 246, 0.16); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.35); }
-    body:not(.theme-light) .status-pill.frozen { color: #93c5fd; }
-    .status-pill.banned { background: rgba(239, 68, 68, 0.16); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.35); }
-    body:not(.theme-light) .status-pill.banned { color: #fca5a5; }
-    .status-pill.owner { background: rgba(168, 85, 247, 0.18); color: #7c3aed; border: 1px solid rgba(168, 85, 247, 0.35); }
-    body:not(.theme-light) .status-pill.owner { color: #d8b4fe; }
+    #freeze-banner { background: rgba(2, 132, 199, 0.18); border-bottom: 1px solid rgba(100, 181, 239, 0.35); color: var(--tg-text); padding: 8px 14px; font-size: 12px; text-align: center; }
 
-    #freeze-banner { background: rgba(2, 132, 199, 0.15); border-bottom: 1px solid rgba(56, 189, 248, 0.35); color: var(--text-primary); padding: 8px 14px; font-size: 12px; text-align: center; }
-
-    #stories-strip { display: flex; gap: 12px; padding: 12px 14px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; }
-    .story-bubble-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 64px; flex-shrink: 0; cursor: pointer; transition: transform 0.12s var(--ease-fast); }
-    .story-bubble-item:active { transform: scale(0.95); }
-    .story-ring { width: 58px; height: 58px; border-radius: 21px; padding: 2.5px; background: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899); display: flex; align-items: center; justify-content: center; }
-    .story-ring.add-ring { background: var(--bg-input); border: 1.5px dashed rgba(59, 130, 246, 0.65); }
-    .story-ring-inner { width: 100%; height: 100%; border-radius: 18px; background: var(--bg-card); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 18px; font-weight: 700; }
+    #stories-strip { display: flex; gap: 12px; padding: 10px 14px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; }
+    .story-bubble-item { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px; flex-shrink: 0; cursor: pointer; }
+    .story-ring { width: 54px; height: 54px; border-radius: 50%; padding: 2.5px; background: linear-gradient(135deg, #38bdf8, #3b82f6, #a855f7); display: flex; align-items: center; justify-content: center; }
+    .story-ring.add-ring { background: var(--tg-input); border: 1.5px dashed var(--tg-accent-bright); }
+    .story-ring-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--tg-card); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 17px; font-weight: 700; }
     .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
-    .story-label { font-size: 11px; color: var(--text-secondary); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; font-weight: 500; }
+    .story-label { font-size: 11px; color: var(--tg-muted); max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 
     .search-wrap { padding: 8px 14px 6px; background: transparent; display: flex; gap: 8px; }
-    .search-input { border-radius: 16px; padding: 10px 15px; font-size: 14px; background: var(--bg-input); border: 1px solid var(--border-subtle); }
+    .search-input { border-radius: 999px; padding: 9px 15px; font-size: 14px; background: var(--tg-input); border: 1px solid transparent; }
+    .search-input:focus { border-color: var(--tg-accent-bright); }
 
-    .tabs-row { display: flex; gap: 7px; padding: 6px 14px 10px; border-bottom: 1px solid var(--border-subtle); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; background: var(--bg-elevated); backdrop-filter: blur(16px); }
-    .tab-pill { padding: 6px 13px; border-radius: 13px; font-size: 12.5px; font-weight: 600; background: var(--bg-input); color: var(--text-secondary); cursor: pointer; border: 1px solid transparent; white-space: nowrap; transition: background 0.14s var(--ease-fast), color 0.14s var(--ease-fast); }
-    .tab-pill.active { background: var(--accent-grad); color: #fff; }
+    .tabs-row { display: flex; gap: 6px; padding: 6px 14px 10px; border-bottom: 1px solid var(--tg-border); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; background: var(--tg-elevated); }
+    .tab-pill { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: transparent; color: var(--tg-muted); cursor: pointer; white-space: nowrap; }
+    .tab-pill.active { background: rgba(100, 181, 239, 0.16); color: var(--tg-accent-bright); }
 
     #chat-list, #contacts-list {
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 6px 0 94px;
-      background-color: var(--bg-surface);
+      padding: 4px 0 88px;
+      background-color: var(--tg-surface);
       background-position: center;
       background-repeat: no-repeat;
     }
 
-    .chat-item { margin: 3px 10px; padding: 10px 12px; border-radius: 18px; cursor: pointer; display: flex; align-items: center; gap: 12px; background: rgba(20, 26, 40, 0.45); transition: background 0.12s var(--ease-fast); }
-    body.theme-light .chat-item { background: rgba(255, 255, 255, 0.72); }
-    .chat-item:hover { background: rgba(148, 163, 184, 0.12); }
-    .chat-item.pinned-chat { background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.22); }
-    .chat-item.important-chat { box-shadow: inset 3px 0 0 var(--star-gold); }
+    .chat-item { padding: 9px 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.12s ease; }
+    .chat-item:hover { background: var(--tg-row-hover); }
+    .chat-item.pinned-chat { background: rgba(100, 181, 239, 0.07); }
+    .chat-item.important-chat { box-shadow: inset 3px 0 0 var(--tg-gold); }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
-    .avatar { width: 52px; height: 52px; border-radius: var(--av-radius); background: var(--accent-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; overflow: hidden; }
-    .avatar.frame-neon { box-shadow: 0 0 0 2.5px #38bdf8; }
-    .avatar.frame-emerald { box-shadow: 0 0 0 2.5px #10b981; }
-    .avatar.frame-gold { box-shadow: 0 0 0 2.5px #fbbf24; }
-    .avatar.frame-violet { box-shadow: 0 0 0 2.5px #a855f7; }
-    .avatar.frame-cyberpink { box-shadow: 0 0 0 2.5px #ec4899; }
-    .avatar.group-av { background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%); }
-    .avatar.channel-av { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
-    .avatar.saved-av { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-    .avatar.lg { width: 92px; height: 92px; border-radius: calc(var(--av-radius) + 8px); font-size: 32px; margin: 0 auto; }
+    .avatar { width: 50px; height: 50px; border-radius: var(--av-radius); background: linear-gradient(135deg, #3390ec 0%, #5288c1 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; overflow: hidden; }
+    .avatar.frame-neon { box-shadow: 0 0 0 2px #38bdf8; }
+    .avatar.frame-emerald { box-shadow: 0 0 0 2px #10b981; }
+    .avatar.frame-gold { box-shadow: 0 0 0 2px #fbbf24; }
+    .avatar.frame-violet { box-shadow: 0 0 0 2px #a855f7; }
+    .avatar.frame-cyberpink { box-shadow: 0 0 0 2px #ec4899; }
+    .avatar.group-av { background: linear-gradient(135deg, #5c6bc0 0%, #3949ab 100%); }
+    .avatar.channel-av { background: linear-gradient(135deg, #ab47bc 0%, #7e57c2 100%); }
+    .avatar.saved-av { background: linear-gradient(135deg, #26a69a 0%, #00897b 100%); }
+    .avatar.lg { width: 88px; height: 88px; border-radius: var(--av-radius); font-size: 30px; margin: 0 auto; }
     .avatar img, .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .online-badge-dot { position: absolute; right: -1px; bottom: -1px; width: 13px; height: 13px; border-radius: 50%; background: var(--success); border: 2.5px solid var(--bg-surface); }
+    .online-badge-dot { position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--tg-success); border: 2px solid var(--tg-surface); }
 
-    .chat-body { min-width: 0; flex: 1; }
-    .chat-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
-    .draft-label { color: #ef4444; font-weight: 700; }
-    .chat-time { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; font-weight: 500; }
-    .unread-pill { background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
+    .chat-body { min-width: 0; flex: 1; padding-bottom: 9px; border-bottom: 1px solid var(--tg-border); }
+    .chat-sub { font-size: 13px; color: var(--tg-muted); margin-top: 2px; }
+    .draft-label { color: #f87171; font-weight: 600; }
+    .chat-time { font-size: 11px; color: var(--tg-muted); flex-shrink: 0; }
+    .unread-pill { background: var(--tg-accent-bright); color: #fff; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
 
-    .read-check { font-size: 11px; letter-spacing: -1px; color: rgba(255,255,255,0.7); }
-    .read-check.seen { color: #38bdf8; font-weight: 700; }
+    .read-check { font-size: 11px; letter-spacing: -1px; color: rgba(255,255,255,0.65); }
+    body.theme-light .msg.mine .read-check { color: #4f9a2f; }
+    .read-check.seen { color: var(--tg-accent-bright); font-weight: 700; }
+    body.theme-light .msg.mine .read-check.seen { color: #2481dc; }
 
     #bottom-dock {
       position: absolute;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 470px;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top), 0 14px 34px rgba(0, 0, 0, 0.34);
-      border-radius: 22px;
-      padding: 6px 8px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--tg-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--tg-border);
+      padding: 6px 8px 10px;
       display: flex;
       justify-content: space-around;
       align-items: center;
       z-index: 20;
     }
-    #bottom-dock.dock-solid { background: var(--bg-card); backdrop-filter: none; }
-    #bottom-dock.dock-accent { border-color: rgba(59, 130, 246, 0.45); }
+    #bottom-dock.dock-solid { background: var(--tg-card); backdrop-filter: none; }
+    #bottom-dock.dock-accent { border-top-color: var(--tg-accent-bright); }
 
-    .dock-item { background: none; border: none; padding: 6px 8px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; box-shadow: none; }
-    .dock-item.active { background: rgba(59, 130, 246, 0.16); color: var(--accent); }
-    .dock-icon { font-size: 18px; line-height: 1; }
-    .dock-count { position: absolute; top: 1px; right: 12%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
+    .dock-item { background: none; border: none; padding: 4px 8px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--tg-muted); position: relative; flex: 1; }
+    .dock-item.active { color: var(--tg-accent-bright); }
+    .dock-icon { font-size: 19px; line-height: 1; }
+    .dock-count { position: absolute; top: 0; right: 16%; background: var(--tg-accent-bright); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
-    #pin-banner { background: var(--bg-elevated); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
-    .pin-left { border-left: 3px solid var(--accent); padding-left: 9px; overflow: hidden; }
-    .pin-title { color: var(--accent); font-weight: 700; font-size: 11px; }
-    .pin-text { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    /* TG-стиль сгруппированных кнопок в Настройках */
+    .tg-menu-group {
+      margin: 12px 14px 0;
+      background: var(--tg-card);
+      border: 1px solid var(--tg-border);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+    }
+    .tg-menu-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--tg-text);
+      border: none;
+      border-bottom: 1px solid var(--tg-border);
+      border-radius: 0;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      text-align: left;
+    }
+    .tg-menu-btn:last-child { border-bottom: none; }
+    .tg-menu-btn:hover { background: var(--tg-row-hover); }
+    .tg-menu-left { display: flex; align-items: center; gap: 12px; }
+    .tg-menu-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .tg-menu-arrow { color: var(--tg-muted); font-size: 18px; font-weight: 400; }
 
-    #room-search-bar { background: var(--bg-elevated); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
-    .msg-highlight .msg { outline: 2px solid #fbbf24; }
-    mark.search-hit { background: rgba(250, 204, 21, 0.35); color: inherit; border-radius: 4px; padding: 0 2px; }
+    /* Подуведомление / sub-экран настроек */
+    #settings-subview {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: var(--tg-bg);
+      padding-bottom: 92px;
+    }
 
-    #bulk-action-bar { background: var(--bg-elevated); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    #pin-banner { background: var(--tg-elevated); border-bottom: 1px solid var(--tg-border); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
+    .pin-left { border-left: 2.5px solid var(--tg-accent-bright); padding-left: 9px; overflow: hidden; }
+    .pin-title { color: var(--tg-accent-bright); font-weight: 700; font-size: 11px; }
+    .pin-text { color: var(--tg-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    #room-search-bar { background: var(--tg-elevated); border-bottom: 1px solid var(--tg-border); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg-highlight .msg { outline: 2px solid var(--tg-gold); }
+    mark.search-hit { background: rgba(245, 182, 66, 0.35); color: inherit; border-radius: 4px; padding: 0 2px; }
+
+    #bulk-action-bar { background: var(--tg-elevated); border-bottom: 1px solid var(--tg-border); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
 
     #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
     #messages {
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 16px 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(96, 165, 250, 0.09) 1px, transparent 1px);
-      background-size: 22px 22px;
+      gap: 6px;
+      background-color: var(--tg-bg);
+      background-image: radial-gradient(rgba(100, 181, 239, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
       background-position: center;
       background-repeat: repeat;
     }
 
-    .system-msg { align-self: center; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 12px; padding: 5px 13px; border-radius: 999px; max-width: 90%; text-align: center; }
+    .system-msg { align-self: center; background: rgba(0, 0, 0, 0.28); color: #e2e8f0; font-size: 12px; padding: 4px 12px; border-radius: 999px; max-width: 90%; text-align: center; margin: 4px 0; }
+    body.theme-light .system-msg { background: rgba(15, 23, 42, 0.08); color: #334155; }
 
     .msg-wrap { display: flex; flex-direction: column; max-width: 82%; }
     .msg-wrap.mine { align-self: flex-end; align-items: flex-end; }
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
-    .msg-wrap.selected-msg .msg { outline: 2.5px solid #38bdf8; }
+    .msg-wrap.selected-msg .msg { outline: 2px solid var(--tg-accent-bright); }
 
     .msg {
-      padding: 10px 14px;
-      border-radius: 20px;
-      font-size: 15.5px;
-      line-height: 1.44;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.42;
       word-break: break-word;
       width: fit-content;
       max-width: 100%;
       cursor: pointer;
     }
-    .msg.mine { background: var(--mine-grad); color: #fff; border-bottom-right-radius: 6px; box-shadow: var(--shine-top), 0 6px 16px rgba(37, 99, 235, 0.22); }
-    .msg.other { background: var(--other-bg); color: var(--text-primary); border: 1px solid var(--border-subtle); border-bottom-left-radius: 6px; box-shadow: var(--shine-top), 0 4px 12px rgba(0, 0, 0, 0.14); }
+    .msg.mine { background: var(--tg-mine); color: #fff; border-bottom-right-radius: 4px; }
+    body.theme-light .msg.mine { color: #111827; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+    .msg.other { background: var(--tg-other); color: var(--tg-text); border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14); }
 
-    .msg-author { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; cursor: pointer; }
-    .msg-avatar { width: 22px; height: 22px; border-radius: 8px; background: var(--bg-input); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; overflow: hidden; flex-shrink: 0; }
-    .msg-reply-quote { background: rgba(0, 0, 0, 0.22); border-left: 3px solid #93c5fd; padding: 5px 9px; border-radius: 10px; font-size: 12px; opacity: 0.92; margin-bottom: 6px; cursor: pointer; }
-    body.theme-light .msg.other .msg-reply-quote { background: rgba(37, 99, 235, 0.08); border-left-color: #2563eb; color: #1e3a8a; }
+    .msg-author { font-size: 12px; color: var(--tg-accent-bright); font-weight: 700; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; cursor: pointer; }
+    .msg-avatar { width: 20px; height: 20px; border-radius: var(--av-radius); background: var(--tg-input); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; overflow: hidden; flex-shrink: 0; }
+    .msg-reply-quote { background: rgba(100, 181, 239, 0.14); border-left: 2.5px solid var(--tg-accent-bright); padding: 4px 8px; border-radius: 8px; font-size: 12px; margin-bottom: 5px; cursor: pointer; }
 
-    .msg-img { max-width: 250px; max-height: 270px; border-radius: 14px; display: block; margin-bottom: 6px; object-fit: cover; cursor: zoom-in; }
+    .msg-img { max-width: 250px; max-height: 270px; border-radius: 12px; display: block; margin-bottom: 5px; object-fit: cover; cursor: zoom-in; }
     .msg-audio { width: 220px; height: 36px; margin-bottom: 4px; border-radius: 10px; }
     .msg-sticker { font-size: 48px; line-height: 1.1; padding: 2px 4px; }
-    .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 10.5px; opacity: 0.72; margin-top: 3px; }
+    .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 10.5px; color: var(--tg-muted); margin-top: 3px; }
+    body.theme-light .msg.mine .msg-meta { color: #4f9a2f; }
 
-    .active-reactions-row { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
-    .reaction-pill { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 999px; padding: 2px 8px; font-size: 11.5px; cursor: pointer; font-weight: 600; }
-    .reaction-pill.active { background: rgba(59, 130, 246, 0.2); border-color: var(--accent); color: var(--accent); }
+    .active-reactions-row { display: flex; gap: 4px; margin-top: 3px; flex-wrap: wrap; align-items: center; }
+    .reaction-pill { background: var(--tg-card); border: 1px solid var(--tg-border); color: var(--tg-text); border-radius: 999px; padding: 2px 8px; font-size: 11.5px; cursor: pointer; font-weight: 600; }
+    .reaction-pill.active { background: rgba(100, 181, 239, 0.18); border-color: var(--tg-accent-bright); color: var(--tg-accent-bright); }
 
-    #msg-action-sheet, #chat-quick-sheet {
+    #msg-action-sheet {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -553,67 +540,60 @@
     }
     .msg-sheet-card {
       width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.5);
+      max-width: 430px;
+      background: var(--tg-card);
+      border: 1px solid var(--tg-border);
       border-radius: var(--card-radius);
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      animation: sheetUp 0.18s var(--ease-fast);
     }
-    @keyframes sheetUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .sheet-emoji-bar { display: flex; justify-content: space-around; background: var(--bg-input); padding: 8px; border-radius: 18px; }
-    .sheet-emoji-btn { font-size: 22px; background: none; border: none; padding: 4px 8px; border-radius: 12px; box-shadow: none; }
+    .sheet-emoji-bar { display: flex; justify-content: space-around; background: var(--tg-input); padding: 8px; border-radius: 16px; }
+    .sheet-emoji-btn { font-size: 22px; background: none; border: none; padding: 4px 8px; border-radius: 10px; }
+    .sheet-emoji-btn:hover { background: rgba(255, 255, 255, 0.08); }
     .sheet-actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     .poll-box { min-width: 224px; display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
     .poll-question { font-weight: 700; font-size: 14px; margin-bottom: 2px; }
-    .poll-option { background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 8px 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    body.theme-light .poll-option { background: rgba(15, 23, 42, 0.04); border-color: rgba(15, 23, 42, 0.12); }
-    .poll-option.voted { border-color: #38bdf8; background: rgba(56, 189, 248, 0.2); font-weight: 600; }
+    .poll-option { background: rgba(0, 0, 0, 0.18); border: 1px solid var(--tg-border); border-radius: 10px; padding: 7px 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .poll-option.voted { border-color: var(--tg-accent-bright); background: rgba(100, 181, 239, 0.2); font-weight: 600; }
 
-    .msg-body a { color: #93c5fd; text-decoration: underline; }
-    body.theme-light .msg.other .msg-body a { color: #2563eb; }
-    .msg-body code { background: rgba(0, 0, 0, 0.28); padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+    .msg-body a { color: var(--tg-accent-bright); text-decoration: underline; }
+    body.theme-light .msg.mine .msg-body a { color: #2481dc; }
+    .msg-body code { background: rgba(0, 0, 0, 0.25); padding: 1px 6px; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
     .spoiler { background: #475569; color: transparent; border-radius: 6px; padding: 0 6px; cursor: pointer; user-select: none; }
     .spoiler.revealed { background: rgba(255, 255, 255, 0.14); color: inherit; user-select: text; }
 
-    #scroll-nav-group { position: absolute; right: 16px; bottom: 88px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
-    .nav-fab { width: 38px; height: 38px; border-radius: 13px; background: var(--bg-elevated); backdrop-filter: blur(16px); border: 1px solid var(--border-subtle); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: var(--shine-top), 0 6px 16px rgba(0, 0, 0, 0.25); padding: 0; }
+    #scroll-nav-group { position: absolute; right: 14px; bottom: 82px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
+    .nav-fab { width: 36px; height: 36px; border-radius: 50%; background: var(--tg-card); border: 1px solid var(--tg-border); color: var(--tg-text); display: flex; align-items: center; justify-content: center; font-size: 15px; padding: 0; }
 
-    #quick-bar { display: flex; gap: 6px; padding: 8px 12px 4px; background: var(--bg-elevated); backdrop-filter: blur(18px); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; }
-    .quick-chip { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 5px 11px; border-radius: 12px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
-    .sticker-chip { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 3px 8px; font-size: 18px; cursor: pointer; }
+    #quick-bar { display: flex; gap: 6px; padding: 8px 12px 4px; background: var(--tg-elevated); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; }
+    .quick-chip { background: var(--tg-input); border: 1px solid var(--tg-border); color: var(--tg-text); padding: 5px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .sticker-chip { background: var(--tg-input); border: 1px solid var(--tg-border); border-radius: 12px; padding: 3px 8px; font-size: 18px; cursor: pointer; }
 
     #photo-preview-bar, #reply-banner, #queue-banner {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent);
-      padding: 8px 12px;
+      background: var(--tg-elevated);
+      border-top: 1px solid var(--tg-border);
+      border-left: 3px solid var(--tg-accent-bright);
+      padding: 7px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       font-size: 13px;
     }
-    #reply-text-preview { color: var(--text-primary); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #reply-text-preview { color: var(--tg-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    #char-counter-bar { background: var(--bg-elevated); padding: 3px 14px 0; font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between; }
+    #char-counter-bar { background: var(--tg-elevated); padding: 3px 14px 0; font-size: 11px; color: var(--tg-muted); display: flex; justify-content: space-between; }
 
-    .input-bar { display: flex; gap: 6px; padding: 8px 10px 12px; background: var(--bg-elevated); backdrop-filter: blur(20px); align-items: center; border-top: 1px solid var(--border-subtle); }
-    .input-bar input[type="text"] { flex: 1; border-radius: 18px; padding: 10px 14px; font-size: 15px; }
-    .round-btn { border-radius: 13px; width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
-    .round-btn.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); box-shadow: none; }
-    .round-btn.recording { background: var(--danger); animation: pulseRec 1s infinite; }
+    .input-bar { display: flex; gap: 6px; padding: 8px 10px 10px; background: var(--tg-elevated); backdrop-filter: blur(18px); align-items: center; border-top: 1px solid var(--tg-border); }
+    .input-bar input[type="text"] { flex: 1; border-radius: 999px; padding: 10px 14px; font-size: 15px; }
+    .round-btn { border-radius: 50%; width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+    .round-btn.secondary { background: var(--tg-input); color: var(--tg-text); border: 1px solid var(--tg-border); }
+    .round-btn.recording { background: var(--tg-danger); animation: pulseRec 1s infinite; }
 
-    @keyframes pulseRec { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
+    @keyframes pulseRec { 0% { box-shadow: 0 0 0 0 rgba(229, 83, 83, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(229, 83, 83, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 83, 83, 0); } }
 
     #profile-view, #peer-view, #admin-view, #contacts-view {
       display: flex;
@@ -621,20 +601,18 @@
       height: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      background-color: var(--bg-surface);
+      background-color: var(--tg-bg);
       background-position: center;
       background-repeat: no-repeat;
-      padding-bottom: 96px;
+      padding-bottom: 92px;
     }
 
     .profile-card {
       margin: 12px 14px;
-      background: var(--bg-card);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      box-shadow: var(--shine-top), 0 10px 26px rgba(0, 0, 0, 0.2);
+      background: var(--tg-card);
+      border: 1px solid var(--tg-border);
       border-radius: var(--card-radius);
-      padding: 18px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -645,66 +623,63 @@
     .profile-card.accent-gold { border-color: rgba(251, 191, 36, 0.5); }
 
     .profile-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-    .profile-nick { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .profile-nick { font-size: 20px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .avatar-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .avatar-actions button { padding: 8px 13px; font-size: 13px; border-radius: 13px; }
-    .verify-status { font-size: 13px; padding: 9px 12px; border-radius: 14px; background: var(--bg-input); color: var(--text-secondary); text-align: center; font-weight: 500; }
-    .verify-status.ok { color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.35); }
-    body:not(.theme-light) .verify-status.ok { color: #93c5fd; }
-    .verify-status.gold { color: #d97706; border: 1px solid rgba(234, 179, 8, 0.4); }
-    body:not(.theme-light) .verify-status.gold { color: #fde047; }
-    .bio-box { background: var(--bg-input); padding: 12px 14px; border-radius: 14px; font-size: 14px; color: var(--text-primary); line-height: 1.45; }
-    .field-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; display: block; }
-    .status-msg { font-size: 13px; text-align: center; min-height: 18px; color: var(--accent); font-weight: 600; }
+    .avatar-actions button { padding: 8px 13px; font-size: 13px; border-radius: 12px; }
+    .verify-status { font-size: 13px; padding: 8px 12px; border-radius: 12px; background: var(--tg-input); color: var(--tg-muted); text-align: center; }
+    .verify-status.ok { color: var(--tg-accent-bright); border: 1px solid rgba(100, 181, 239, 0.35); }
+    .verify-status.gold { color: var(--tg-gold); border: 1px solid rgba(245, 182, 66, 0.4); }
+    .bio-box { background: var(--tg-input); padding: 11px 13px; border-radius: 12px; font-size: 14px; color: var(--tg-text); line-height: 1.45; }
+    .field-label { font-size: 12px; font-weight: 600; color: var(--tg-muted); margin-bottom: 5px; display: block; }
+    .status-msg { font-size: 13px; text-align: center; min-height: 18px; color: var(--tg-accent-bright); font-weight: 600; }
     .admin-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .mood-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .mood-preset-chip { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 5px 11px; border-radius: 12px; font-size: 12px; font-weight: 500; cursor: pointer; }
+    .mood-preset-chip { background: var(--tg-input); border: 1px solid var(--tg-border); color: var(--tg-text); padding: 5px 10px; border-radius: 10px; font-size: 12px; cursor: pointer; }
 
     .gifts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 6px; }
     .gifts-grid.compact-strip { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
     .gifts-grid.compact-strip .gift-item { min-width: 88px; flex-shrink: 0; }
-    .gift-item { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 11px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .gift-item.pinned-gift { border-color: var(--star-gold); box-shadow: 0 0 14px rgba(251, 191, 36, 0.25); }
-    .gift-emoji { font-size: 25px; line-height: 1.1; }
-    .gift-name { font-size: 11px; font-weight: 700; color: var(--text-primary); }
-    .gift-from { font-size: 10px; color: var(--text-secondary); }
+    .gift-item { background: var(--tg-input); border: 1px solid var(--tg-border); border-radius: 14px; padding: 10px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .gift-item.pinned-gift { border-color: var(--tg-gold); }
+    .gift-emoji { font-size: 24px; line-height: 1.1; }
+    .gift-name { font-size: 11px; font-weight: 600; color: var(--tg-text); }
+    .gift-from { font-size: 10px; color: var(--tg-muted); }
 
     #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal, #rating-modal, #poll-modal, #gift-detail-modal, #story-create-modal, #story-view-modal, #mini-profile-modal, #comments-modal, #bookmarks-modal, #trash-modal {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 60;
       padding: 16px;
     }
-    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.5); border-radius: var(--card-radius); width: 100%; max-width: 396px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden; animation: sheetUp 0.18s var(--ease-fast); }
-    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .modal-card { background: var(--tg-card); border: 1px solid var(--tg-border); border-radius: var(--card-radius); width: 100%; max-width: 390px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--tg-border); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .modal-list { overflow-y: auto; }
     .gift-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; max-height: 46dvh; overflow-y: auto; }
-    .gift-choice { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 10px 6px; text-align: center; cursor: pointer; }
-    .gift-choice.selected { border-color: var(--star-gold); background: rgba(251, 191, 36, 0.16); }
-    .gift-price-tag { font-size: 11px; color: #eab308; font-weight: 700; margin-top: 2px; }
-    body:not(.theme-light) .gift-price-tag { color: #fde047; }
-    #lightbox-img { max-width: 96vw; max-height: 88dvh; border-radius: 18px; object-fit: contain; }
+    .gift-choice { background: var(--tg-input); border: 1px solid var(--tg-border); border-radius: 14px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .gift-choice.selected { border-color: var(--tg-gold); background: rgba(245, 182, 66, 0.14); }
+    .gift-price-tag { font-size: 11px; color: var(--tg-gold); font-weight: 700; margin-top: 2px; }
+    #lightbox-img { max-width: 96vw; max-height: 88dvh; border-radius: 16px; object-fit: contain; }
 
-    .story-canvas-box { min-height: 220px; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: linear-gradient(135deg, #2563eb, #8b5cf6); }
+    .story-canvas-box { min-height: 220px; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; background: linear-gradient(135deg, #3390ec, #7e57c2); }
     .story-canvas-box.bg-sunset { background: linear-gradient(135deg, #ec4899, #f59e0b); }
     .story-canvas-box.bg-emerald { background: linear-gradient(135deg, #059669, #0284c7); }
 
     .rating-sheet { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
     .rating-bubble-wrap { display: flex; justify-content: center; }
-    .rating-bubble { background: var(--accent-grad); color: #fff; font-weight: 800; font-size: 17px; padding: 8px 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
-    .rating-bar-track { height: 28px; background: var(--bg-input); border-radius: 999px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12px; font-weight: 700; }
-    .rating-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent-grad); border-radius: 999px; }
+    .rating-bubble { background: var(--tg-accent-bright); color: #fff; font-weight: 800; font-size: 17px; padding: 7px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; }
+    .rating-bar-track { height: 28px; background: var(--tg-input); border-radius: 999px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 12px; font-weight: 700; }
+    .rating-bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tg-accent-bright); border-radius: 999px; }
     .rating-bar-label { position: relative; z-index: 2; }
-    .rating-rule-row { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--text-secondary); }
+    .rating-rule-row { display: flex; gap: 12px; align-items: flex-start; font-size: 13px; line-height: 1.4; color: var(--tg-muted); }
     .rating-rule-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
-    .tag-plus { background: rgba(59, 130, 246, 0.16); color: var(--accent); font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
-    .tag-minus { background: rgba(239, 68, 68, 0.16); color: #ef4444; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
+    .tag-plus { background: rgba(100, 181, 239, 0.16); color: var(--tg-accent-bright); font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
+    .tag-minus { background: rgba(229, 83, 83, 0.16); color: #f87171; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
   </style>
 </head>
 <body class="font-system">
@@ -724,8 +699,8 @@
 
   <div id="splash-screen">
     <div class="brand-logo">✈️</div>
-    <strong style="font-size:21px; letter-spacing:-0.3px;">MiniGram</strong>
-    <span style="font-size:12px; color:var(--text-secondary);">Загрузка чатов...</span>
+    <strong style="font-size:20px;">MiniGram</strong>
+    <span style="font-size:12px; color:var(--tg-muted);">Загрузка чатов...</span>
   </div>
 
   <div id="auth-screen" class="hidden">
@@ -757,12 +732,12 @@
       <div id="stories-strip"></div>
 
       <div class="search-wrap">
-        <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск по чатам и каналам" oninput="renderChatList()" />
-        <select id="chat-sort-select" onchange="renderChatList()" style="width:auto; padding:0 12px; font-size:12.5px; border-radius:16px;">
+        <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск" oninput="renderChatList()" />
+        <select id="chat-sort-select" onchange="renderChatList()" style="width:auto; padding:0 12px; font-size:12.5px; border-radius:999px;">
           <option value="default">По умолч.</option>
           <option value="unread">Непрочитанные</option>
           <option value="alpha">А–Я</option>
-          <option value="channels_first">Сначала каналы</option>
+          <option value="channels_first">Каналы</option>
         </select>
       </div>
 
@@ -836,7 +811,7 @@
           <div id="pin-title-label" class="pin-title">📌 Закреплённое сообщение</div>
           <div id="pin-text" class="pin-text"></div>
         </div>
-        <button class="icon-btn ghost" style="color:#ef4444;" onclick="event.stopPropagation(); unpinCurrentInBanner();">✕</button>
+        <button class="icon-btn ghost" style="color:#f87171;" onclick="event.stopPropagation(); unpinCurrentInBanner();">✕</button>
       </div>
 
       <div id="messages" onscroll="onMessagesScroll()"></div>
@@ -855,12 +830,12 @@
           <img id="photo-preview-thumb" src="" alt="preview" style="width:36px; height:36px; border-radius:10px; object-fit:cover;" />
           <span id="photo-preview-name" style="font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
         </div>
-        <button class="icon-btn ghost" style="color:#ef4444;" onclick="cancelPendingPhoto()">✕</button>
+        <button class="icon-btn ghost" style="color:#f87171;" onclick="cancelPendingPhoto()">✕</button>
       </div>
 
       <div id="reply-banner" class="hidden">
         <div id="reply-text-preview">Ответ на сообщение</div>
-        <button class="icon-btn ghost" style="color:#ef4444;" onclick="cancelComposerMode()">✕</button>
+        <button class="icon-btn ghost" style="color:#f87171;" onclick="cancelComposerMode()">✕</button>
       </div>
 
       <div id="quick-bar" class="hidden">
@@ -878,7 +853,7 @@
 
       <div id="char-counter-bar" class="hidden">
         <span id="char-count-text">0 символов</span>
-        <span style="cursor:pointer; color:var(--accent);" onclick="document.getElementById('msg-input').value=''; onMessageInputChange();">Очистить</span>
+        <span style="cursor:pointer; color:var(--tg-accent-bright);" onclick="document.getElementById('msg-input').value=''; onMessageInputChange();">Очистить</span>
       </div>
 
       <form class="input-bar" onsubmit="sendMessage(event)">
@@ -1041,84 +1016,20 @@
             <button class="icon-btn red" onclick="clearAdminLogs()">Очистить</button>
           </div>
         </div>
-        <div id="admin-log-list" style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--text-secondary);">Пока действий нет</div>
+        <div id="admin-log-list" style="display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--tg-muted);">Пока действий нет</div>
       </div>
     </div>
 
-    <!-- Профиль / Настройки -->
+    <!-- Главный экран Настроек (разделён на отдельные кнопки-разделы в стиле TG) -->
     <div id="profile-view" class="hidden">
       <div class="header">
         <h3>Настройки</h3>
-        <div style="display:flex; gap:6px;">
-          <button class="icon-btn" onclick="lockAppNow()">🔒 Замок</button>
-          <button class="icon-btn red" onclick="signOut()">Выйти</button>
-        </div>
-      </div>
-
-      <div class="profile-card">
-        <strong>🔄 Аккаунты на устройстве</strong>
-        <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-        <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить / войти в другой аккаунт</button>
-      </div>
-
-      <div class="profile-card">
-        <strong>🔖 Все мои юзы (основной + запасные)</strong>
-        <div id="all-my-usernames-summary" class="bio-box"></div>
-        <div id="extra-usernames-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-        <button type="button" class="secondary" onclick="addExtraUsername()">+ Добавить запасной @юз</button>
-      </div>
-
-      <div class="profile-card">
-        <strong>💸 Перевод MiniStars и журнал ⭐</strong>
-        <div class="mood-presets">
-          <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='25'">25 ⭐</span>
-          <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='50'">50 ⭐</span>
-          <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='100'">100 ⭐</span>
-        </div>
-        <div class="admin-row">
-          <input id="transfer-stars-nick" type="text" placeholder="@юз получателя" style="flex:1;" />
-          <input id="transfer-stars-amount" type="number" min="5" placeholder="⭐" style="width:92px;" />
-          <button type="button" class="star-btn" onclick="transferStarsToUser()">Отправить</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <select id="stars-tx-filter" onchange="renderStarTransactions()" style="width:auto; padding:6px 10px; font-size:12px;">
-            <option value="all">Все операции</option>
-            <option value="spend">Траты</option>
-            <option value="gain">Обмены</option>
-          </select>
-          <button type="button" class="icon-btn red" onclick="clearStarTransactions()">Очистить</button>
-        </div>
-        <div id="stars-history-list" style="display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--text-secondary);">Операций пока нет</div>
-      </div>
-
-      <div class="profile-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>🏷️ Биржа юзов (@username за ⭐)</strong>
-          <span id="market-count-badge" class="stars-pill">0 лотов</span>
-        </div>
-        <div class="admin-row">
-          <input id="market-sell-price" type="number" min="10" placeholder="Цена вашего юза в ⭐" style="flex:1;" />
-          <button type="button" class="star-btn" onclick="listMyUsernameForSale()">Выставить</button>
-        </div>
-        <div class="admin-row">
-          <input id="market-search-input" type="text" placeholder="🔍 Поиск юза..." oninput="renderUsernameMarket()" style="flex:1;" />
-          <select id="market-sort-select" onchange="renderUsernameMarket()" style="width:auto;">
-            <option value="new">Сначала новые</option>
-            <option value="cheap">Дешевле ⭐</option>
-            <option value="expensive">Дороже ⭐</option>
-          </select>
-        </div>
-        <div id="username-market-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button class="icon-btn red" onclick="signOut()">Выйти</button>
       </div>
 
       <div id="my-profile-card" class="profile-card">
         <div class="profile-top">
           <div id="profile-avatar" class="avatar lg">U</div>
-          <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)" />
-          <div class="avatar-actions">
-            <button type="button" class="secondary" onclick="document.getElementById('avatar-file-input').click()">Сменить аватарку</button>
-            <button type="button" class="secondary" onclick="removeAvatar()">Убрать</button>
-          </div>
           <div id="profile-display-name" class="profile-nick">@user</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
             <span id="my-rating-badge" class="rating-pill" onclick="openRatingModal(currentUser.id)">👑 Уровень 1 · 100</span>
@@ -1128,35 +1039,125 @@
           <div id="profile-email" class="chat-sub"></div>
           <div id="profile-days-badge" class="chat-sub"></div>
         </div>
-
         <div id="profile-verify-box" class="verify-status">Верификация не выдана</div>
+      </div>
+
+      <div class="tg-menu-group">
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-profile')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3390ec;">👤</span><span>Мой профиль и юзы</span></span>
+          <span class="tg-menu-arrow">›</span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-appearance')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🎨</span><span>Оформление и обои</span></span>
+          <span class="tg-menu-arrow">›</span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-security')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔒</span><span>Безопасность и приватность</span></span>
+          <span class="tg-menu-arrow">›</span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-economy')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">⭐</span><span>MiniStars, подарки и биржа</span></span>
+          <span class="tg-menu-arrow">›</span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-accounts')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">🔄</span><span>Аккаунты и резервные копии</span></span>
+          <span class="tg-menu-arrow">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Отдельный экран выбранного раздела Настроек -->
+    <div id="settings-subview" class="hidden">
+      <div class="header">
+        <button class="icon-btn ghost" onclick="closeSettingsSection()">← Настройки</button>
+        <h3 id="settings-subview-title">Раздел</h3>
+        <div style="width:60px;"></div>
+      </div>
+
+      <!-- Раздел 1: Мой профиль и юзы -->
+      <div id="sec-profile" class="profile-card hidden">
+        <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)" />
+        <div class="avatar-actions">
+          <button type="button" class="secondary" onclick="document.getElementById('avatar-file-input').click()">Сменить аватарку</button>
+          <button type="button" class="secondary" onclick="removeAvatar()">Убрать аватарку</button>
+        </div>
 
         <div>
-          <span class="field-label">Пресеты оформления в один клик</span>
-          <div class="admin-row">
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('classic')">🌌 Glass</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('light')">☀️ Daylight</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('emerald')">🌿 Emerald</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('cyber')">⚡ Aurora</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('sunset')">🌸 Velvet</button>
+          <label class="field-label" for="edit-username">Основной уникальный юз (без @)</label>
+          <input id="edit-username" type="text" placeholder="Например: yaroslav_01" oninput="checkUsernameAvailability()" />
+          <div id="username-check-hint" style="font-size:12px; margin-top:4px; min-height:16px;"></div>
+        </div>
+
+        <div>
+          <strong>🔖 Все мои юзы (до 5 запасных)</strong>
+          <div id="all-my-usernames-summary" class="bio-box" style="margin-top:6px;"></div>
+          <div id="extra-usernames-list" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+          <button type="button" class="secondary" style="width:100%; margin-top:8px;" onclick="addExtraUsername()">+ Добавить запасной @юз</button>
+        </div>
+
+        <div>
+          <label class="field-label" for="edit-daily-status">Статус дня</label>
+          <div class="mood-presets">
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На учёбе 📚'">На учёбе</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='В зале 💪'">В зале</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На прогулке 🚶'">На прогулке</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value=''">✕ Очистить</span>
+          </div>
+          <input id="edit-daily-status" type="text" placeholder="Короткая мысль или статус на сегодня" />
+        </div>
+
+        <div>
+          <span class="field-label">Эмодзи-статус рядом с ником</span>
+          <div class="mood-presets">
+            <span class="mood-preset-chip" onclick="setMoodPreset('🎮', 'В игре')">🎮 В игре</span>
+            <span class="mood-preset-chip" onclick="setMoodPreset('🎧', 'В наушниках')">🎧 В наушниках</span>
+            <span class="mood-preset-chip" onclick="setMoodPreset('💤', 'Занят')">💤 Занят</span>
+            <span class="mood-preset-chip" onclick="setMoodPreset('🔥', 'На связи')">🔥 На связи</span>
+            <span class="mood-preset-chip" onclick="setMoodPreset('', '')">✕ Сброс</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input id="edit-status-emoji" type="text" placeholder="Эмодзи" style="max-width:78px; text-align:center;" />
+            <input id="edit-status-text" type="text" placeholder="Короткий статус" />
           </div>
         </div>
 
         <div>
-          <span class="field-label">Атмосферная тема, форма аватаров и скругление карточек</span>
+          <label class="field-label" for="edit-bio">О себе</label>
+          <textarea id="edit-bio" placeholder="Напиши пару слов о себе..."></textarea>
+        </div>
+
+        <button onclick="saveProfile()">Сохранить профиль</button>
+        <button type="button" class="secondary" onclick="copyInviteLink()">🔗 Скопировать приглашение (@юз)</button>
+        <div id="profile-msg" class="status-msg"></div>
+      </div>
+
+      <!-- Раздел 2: Оформление и обои -->
+      <div id="sec-appearance" class="profile-card hidden">
+        <div>
+          <span class="field-label">Пресеты оформления в один клик</span>
+          <div class="admin-row">
+            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('classic')">🌌 TG Dark</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('light')">☀️ TG Light</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('emerald')">🌿 Emerald</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('amoled')">🖤 AMOLED</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label">Тема, форма аватаров и скругление карточек</span>
           <div class="admin-row">
             <select id="edit-theme-select" style="flex:1;" onchange="setAppTheme(this.value)">
-              <option value="dark">🌙 Obsidian Glass</option>
-              <option value="light">☀️ Daylight Air</option>
-              <option value="emerald">🌿 Emerald Night</option>
-              <option value="aurora">🌊 Cyber Aurora</option>
-              <option value="velvet">🌸 Sunset Velvet</option>
-              <option value="amoled">🖤 AMOLED Void</option>
+              <option value="dark">🌙 TG Dark</option>
+              <option value="light">☀️ TG Light</option>
+              <option value="emerald">🌿 Emerald</option>
+              <option value="aurora">🌊 Aurora</option>
+              <option value="velvet">🌸 Velvet</option>
+              <option value="amoled">🖤 AMOLED</option>
             </select>
             <select id="edit-avatar-shape" style="flex:1;" onchange="setAvatarShape(this.value)">
-              <option value="squircle">Аватар: Скругл. квадрат</option>
               <option value="circle">Аватар: Круг</option>
-              <option value="oval">Аватар: Мягкий овал</option>
+              <option value="squircle">Аватар: Скругл.</option>
+              <option value="oval">Аватар: Овал</option>
             </select>
           </div>
           <div class="admin-row" style="margin-top:8px;">
@@ -1174,20 +1175,7 @@
         </div>
 
         <div>
-          <span class="field-label">Автоблокировка и PIN-код</span>
-          <div class="admin-row">
-            <select id="edit-auto-lock" style="flex:1;">
-              <option value="0">Автоблок: Выкл</option>
-              <option value="60">Автоблок: 1 мин</option>
-              <option value="300">Автоблок: 5 мин</option>
-            </select>
-            <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код" style="flex:1;" />
-          </div>
-        </div>
-
-        <!-- Обои для всех экранов (Чат, Список чатов, Контакты, Настройки) -->
-        <div>
-          <span class="field-label">Обои для экрана переписки (Чат)</span>
+          <span class="field-label">Обои для переписки (Чат)</span>
           <select id="edit-chat-wallpaper" onchange="previewAllWallpapers()">
             <option value="dots">Точки (классика)</option>
             <option value="ocean">Океан</option>
@@ -1243,13 +1231,13 @@
         </div>
 
         <div>
-          <span class="field-label">Стиль пузырей и размер текста</span>
+          <span class="field-label">Пузыри, шрифт, плотность и док</span>
           <div class="admin-row">
             <select id="edit-bubble-style" style="flex:1;" onchange="previewCustomization()">
-              <option value="tg">Классические</option>
-              <option value="soft">Мягкие</option>
-              <option value="square">Квадратные</option>
-              <option value="neon">Неоновые</option>
+              <option value="tg">Пузыри: TG</option>
+              <option value="soft">Пузыри: Мягкие</option>
+              <option value="square">Пузыри: Строгие</option>
+              <option value="neon">Пузыри: Неон</option>
             </select>
             <select id="edit-msg-font-size" style="flex:1;" onchange="previewCustomization()">
               <option value="sm">Текст: мелкий</option>
@@ -1257,15 +1245,11 @@
               <option value="lg">Текст: крупный</option>
             </select>
           </div>
-        </div>
-
-        <div>
-          <span class="field-label">Шрифт, плотность списка и док</span>
-          <div class="admin-row">
+          <div class="admin-row" style="margin-top:8px;">
             <select id="edit-ui-font-style" style="flex:1;" onchange="previewCustomization()">
               <option value="system">Шрифт: современный</option>
               <option value="rounded">Шрифт: округлый</option>
-              <option value="mono">Шрифт: моноширинный</option>
+              <option value="mono">Шрифт: моно</option>
             </select>
             <select id="edit-chat-density" style="flex:1;" onchange="previewCustomization()">
               <option value="normal">Список: обычный</option>
@@ -1287,57 +1271,58 @@
         </div>
 
         <div>
-          <span class="field-label">Витрина и сортировка подарков</span>
+          <span class="field-label">Рамка аватара и акцент карточки</span>
           <div class="admin-row">
-            <select id="edit-gifts-view-mode" style="flex:1;" onchange="previewCustomization()">
-              <option value="grid">Сетка</option>
-              <option value="compact">Горизонтальная лента</option>
-              <option value="hide_empty">Скрывать если пусто</option>
+            <select id="edit-avatar-frame" style="flex:1;">
+              <option value="none">Рамка: нет</option>
+              <option value="neon">Неон (0 ⭐)</option>
+              <option value="emerald">Изумруд (30 ⭐)</option>
+              <option value="violet">Фиолет (40 ⭐)</option>
+              <option value="gold">Золото (50 ⭐)</option>
+              <option value="cyberpink">Розовый (60 ⭐)</option>
             </select>
-            <select id="edit-gifts-sort" style="flex:1;" onchange="openProfile()">
-              <option value="newest">Сначала новые</option>
-              <option value="price_desc">Сначала дорогие ⭐</option>
-              <option value="name">По алфавиту</option>
+            <select id="edit-accent-color" style="flex:1;">
+              <option value="blue">Акцент: синий</option>
+              <option value="purple">Фиолетовый</option>
+              <option value="pink">Розовый</option>
+              <option value="emerald">Изумрудный</option>
+              <option value="gold">Золотой</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="field-label" for="edit-daily-status">Статус дня</label>
-          <div class="mood-presets">
-            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На учёбе 📚'">На учёбе</span>
-            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='В зале 💪'">В зале</span>
-            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На прогулке 🚶'">На прогулке</span>
-            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value=''">✕ Очистить</span>
+          <span class="field-label">Личные шаблоны быстрых фраз (кнопка ⚡ в чате)</span>
+          <div class="admin-row">
+            <input id="new-template-input" type="text" placeholder="Новая быстрая фраза..." style="flex:1;" />
+            <button type="button" class="secondary" onclick="addCustomQuickTemplate()">+</button>
           </div>
-          <input id="edit-daily-status" type="text" placeholder="Короткая мысль или статус на сегодня" />
+          <div id="custom-templates-list" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
+        </div>
+
+        <button onclick="saveProfile()">Сохранить оформление</button>
+      </div>
+
+      <!-- Раздел 3: Безопасность и приватность -->
+      <div id="sec-security" class="profile-card hidden">
+        <div>
+          <span class="field-label">PIN-код блокировки приложения и автоблокировка</span>
+          <div class="admin-row">
+            <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код (пусто = выкл)" style="flex:1;" />
+            <select id="edit-auto-lock" style="flex:1;">
+              <option value="0">Автоблок: Выкл</option>
+              <option value="60">Автоблок: 1 мин</option>
+              <option value="300">Автоблок: 5 мин</option>
+            </select>
+          </div>
+          <div class="admin-row" style="margin-top:8px;">
+            <button type="button" class="secondary" style="flex:1;" onclick="lockAppNow()">🔒 Заблокировать сейчас</button>
+            <button type="button" onclick="saveProfile()" style="flex:1;">Сохранить PIN</button>
+          </div>
         </div>
 
         <div>
-          <span class="field-label">Рамка аватара</span>
-          <select id="edit-avatar-frame">
-            <option value="none">Без рамки (Бесплатно)</option>
-            <option value="neon">Неоновое сияние (Бесплатно)</option>
-            <option value="emerald">Изумрудное кольцо (30 ⭐)</option>
-            <option value="violet">Фиолетовый пульс (40 ⭐)</option>
-            <option value="gold">Золотое кольцо (50 ⭐)</option>
-            <option value="cyberpink">Кибер-розовый (60 ⭐)</option>
-          </select>
-        </div>
-
-        <div>
-          <span class="field-label">Акцент карточки профиля</span>
-          <select id="edit-accent-color">
-            <option value="blue">Классический синий</option>
-            <option value="purple">Неоновый фиолетовый</option>
-            <option value="pink">Розовый закат</option>
-            <option value="emerald">Изумрудный</option>
-            <option value="gold">Золотой</option>
-          </select>
-        </div>
-
-        <div>
-          <span class="field-label">Приватность, звук и поведение списка</span>
+          <span class="field-label">Звук, статус сети и скрытые настройки</span>
           <div class="admin-row">
             <button type="button" id="sound-toggle-btn" class="secondary" style="flex:1;" onclick="toggleSoundNotify()">🔔 Звук: Вкл</button>
             <button type="button" id="hide-online-btn" class="secondary" style="flex:1;" onclick="toggleHideOnline()">👻 Скрывать сеть: Выкл</button>
@@ -1346,60 +1331,84 @@
             <button type="button" id="hide-typing-btn" class="secondary" style="flex:1;" onclick="toggleHideTyping()">⌨️ Печатает: Вкл</button>
             <button type="button" id="link-preview-btn" class="secondary" style="flex:1;" onclick="toggleLinkPreview()">🔗 Ссылки: Вкл</button>
           </div>
-          <div style="margin-top:8px;">
-            <button type="button" id="hide-saved-list-btn" class="secondary" style="width:100%;" onclick="toggleHideSavedInList()">🔖 Показывать Избранное в списке чатов: Вкл</button>
-          </div>
+          <button type="button" id="hide-saved-list-btn" class="secondary" style="width:100%; margin-top:8px;" onclick="toggleHideSavedInList()">🔖 Показывать Избранное в списке чатов: Вкл</button>
         </div>
 
         <div>
-          <span class="field-label">Личные шаблоны быстрых фраз (появляются по кнопке ⚡ в чате)</span>
-          <div class="admin-row">
-            <input id="new-template-input" type="text" placeholder="Новая быстрая фраза..." style="flex:1;" />
-            <button type="button" class="secondary" onclick="addCustomQuickTemplate()">+</button>
-          </div>
-          <div id="custom-templates-list" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
+          <span class="field-label">Чёрный список</span>
+          <div id="blocked-users-manage-list" style="display:flex; flex-direction:column; gap:6px;"></div>
         </div>
-
-        <div>
-          <span class="field-label">Эмодзи-статус рядом с ником</span>
-          <div class="mood-presets">
-            <span class="mood-preset-chip" onclick="setMoodPreset('🎮', 'В игре')">🎮 В игре</span>
-            <span class="mood-preset-chip" onclick="setMoodPreset('🎧', 'В наушниках')">🎧 В наушниках</span>
-            <span class="mood-preset-chip" onclick="setMoodPreset('💤', 'Занят')">💤 Занят</span>
-            <span class="mood-preset-chip" onclick="setMoodPreset('🔥', 'На связи')">🔥 На связи</span>
-            <span class="mood-preset-chip" onclick="setMoodPreset('', '')">✕ Сброс</span>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <input id="edit-status-emoji" type="text" placeholder="Эмодзи" style="max-width:78px; text-align:center;" />
-            <input id="edit-status-text" type="text" placeholder="Короткий статус" />
-          </div>
-        </div>
-
-        <div>
-          <span class="field-label">Мои подарки (нажми для деталей, закрепления топ-3, передачи или обмена)</span>
-          <div id="my-gifts-list" class="gifts-grid"></div>
-        </div>
-
-        <div>
-          <label class="field-label" for="edit-username">Уникальный юз (без @, латиница и цифры)</label>
-          <input id="edit-username" type="text" placeholder="Например: yaroslav_01" oninput="checkUsernameAvailability()" />
-          <div id="username-check-hint" style="font-size:12px; margin-top:4px; min-height:16px;"></div>
-        </div>
-
-        <div>
-          <label class="field-label" for="edit-bio">О себе</label>
-          <textarea id="edit-bio" placeholder="Напиши пару слов о себе..."></textarea>
-        </div>
-
-        <button onclick="saveProfile()">Сохранить профиль</button>
-        <button type="button" class="secondary" onclick="copyInviteLink()">🔗 Скопировать приглашение (@юз)</button>
-        <div id="profile-msg" class="status-msg"></div>
       </div>
 
-      <div class="profile-card">
-        <strong>🚫 Чёрный список и обслуживание</strong>
-        <div id="blocked-users-manage-list" style="display:flex; flex-direction:column; gap:6px;"></div>
-        <div class="admin-row">
+      <!-- Раздел 4: MiniStars, подарки и биржа -->
+      <div id="sec-economy" class="profile-card hidden">
+        <div>
+          <strong>💸 Перевод MiniStars другу</strong>
+          <div class="mood-presets" style="margin-top:6px;">
+            <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='25'">25 ⭐</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='50'">50 ⭐</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='100'">100 ⭐</span>
+          </div>
+          <div class="admin-row">
+            <input id="transfer-stars-nick" type="text" placeholder="@юз получателя" style="flex:1;" />
+            <input id="transfer-stars-amount" type="number" min="5" placeholder="⭐" style="width:92px;" />
+            <button type="button" class="star-btn" onclick="transferStarsToUser()">Отправить</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
+            <select id="stars-tx-filter" onchange="renderStarTransactions()" style="width:auto; padding:6px 10px; font-size:12px;">
+              <option value="all">Все операции</option>
+              <option value="spend">Траты</option>
+              <option value="gain">Обмены</option>
+            </select>
+            <button type="button" class="icon-btn red" onclick="clearStarTransactions()">Очистить</button>
+          </div>
+          <div id="stars-history-list" style="display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--tg-muted); margin-top:6px;">Операций пока нет</div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>🏷️ Биржа юзов (@username за ⭐)</strong>
+            <span id="market-count-badge" class="stars-pill">0 лотов</span>
+          </div>
+          <div class="admin-row" style="margin-top:6px;">
+            <input id="market-sell-price" type="number" min="10" placeholder="Цена вашего юза в ⭐" style="flex:1;" />
+            <button type="button" class="star-btn" onclick="listMyUsernameForSale()">Выставить</button>
+          </div>
+          <div class="admin-row" style="margin-top:8px;">
+            <input id="market-search-input" type="text" placeholder="🔍 Поиск юза..." oninput="renderUsernameMarket()" style="flex:1;" />
+            <select id="market-sort-select" onchange="renderUsernameMarket()" style="width:auto;">
+              <option value="new">Сначала новые</option>
+              <option value="cheap">Дешевле ⭐</option>
+              <option value="expensive">Дороже ⭐</option>
+            </select>
+          </div>
+          <div id="username-market-list" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
+        </div>
+
+        <div>
+          <span class="field-label">Витрина и сортировка подарков</span>
+          <div class="admin-row">
+            <select id="edit-gifts-view-mode" style="flex:1;" onchange="previewCustomization()">
+              <option value="grid">Сетка</option>
+              <option value="compact">Лента</option>
+              <option value="hide_empty">Скрывать пусто</option>
+            </select>
+            <select id="edit-gifts-sort" style="flex:1;" onchange="openProfile()">
+              <option value="newest">Сначала новые</option>
+              <option value="price_desc">Дорогие ⭐</option>
+              <option value="name">По алфавиту</option>
+            </select>
+          </div>
+          <div id="my-gifts-list" class="gifts-grid"></div>
+        </div>
+      </div>
+
+      <!-- Раздел 5: Аккаунты и резервные копии -->
+      <div id="sec-accounts" class="profile-card hidden">
+        <strong>🔄 Аккаунты на устройстве</strong>
+        <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить / войти в другой аккаунт</button>
+        <div class="admin-row" style="margin-top:8px;">
           <button type="button" class="secondary" style="flex:1;" onclick="exportLocalBackupJson()">📤 Бэкап настроек</button>
           <button type="button" class="secondary" style="flex:1;" onclick="importLocalBackupJson()">📥 Импорт</button>
         </div>
@@ -1468,7 +1477,7 @@
       </div>
     </div>
 
-    <!-- Нижняя панель навигации -->
+    <!-- Нижняя панель навигации в стиле TG -->
     <div id="bottom-dock">
       <button class="dock-item" data-tab="contacts" onclick="switchDockTab('contacts')">
         <span class="dock-icon">👤</span>
@@ -1542,7 +1551,7 @@
           <button class="icon-btn ghost" onclick="closeCommentsModal()">✕</button>
         </div>
         <div id="comments-list" style="padding:12px 16px; display:flex; flex-direction:column; gap:8px; overflow-y:auto; max-height:46dvh;"></div>
-        <form onsubmit="submitPostComment(event)" style="padding:10px 14px 14px; display:flex; gap:8px; border-top:1px solid var(--border-subtle);">
+        <form onsubmit="submitPostComment(event)" style="padding:10px 14px 14px; display:flex; gap:8px; border-top:1px solid var(--tg-border);">
           <input id="comment-input" type="text" placeholder="Написать комментарий..." style="padding:9px 12px; font-size:14px;" />
           <button type="submit" style="padding:9px 14px;">➤</button>
         </form>
@@ -1580,7 +1589,7 @@
         </div>
         <div id="story-view-canvas" class="story-canvas-box" style="margin:14px;">
           <div id="story-view-caption" style="font-size:19px; font-weight:700; color:#fff;"></div>
-          <div id="story-view-time" style="font-size:12px; color:rgba(255,255,255,0.8);"></div>
+          <div id="story-view-time" style="font-size:12px; color:rgba(255,255,255,0.85);"></div>
         </div>
         <div style="padding:0 16px 16px;">
           <button class="secondary" style="width:100%;" onclick="closeStoryViewModal()">Закрыть</button>
@@ -1602,9 +1611,9 @@
           <div class="rating-bar-track">
             <div id="rating-bar-fill" class="rating-bar-fill" style="width:10%;"></div>
             <span id="rating-cur-lvl" class="rating-bar-label">Уровень 1</span>
-            <span id="rating-next-lvl" class="rating-bar-label" style="color:var(--text-secondary);">Уровень 2</span>
+            <span id="rating-next-lvl" class="rating-bar-label" style="color:var(--tg-muted);">Уровень 2</span>
           </div>
-          <div style="text-align:center; font-size:13px; color:var(--text-secondary); line-height:1.45;">
+          <div style="text-align:center; font-size:13px; color:var(--tg-muted); line-height:1.45;">
             Рейтинг отражает Вашу активность в MiniGram. На него влияют:
           </div>
           <div class="rating-rule-row">
@@ -1689,7 +1698,7 @@
         <div id="gift-picker-grid" class="gift-picker-grid"></div>
         <div style="padding:10px 16px 16px; display:flex; flex-direction:column; gap:10px;">
           <input id="gift-note-input" type="text" placeholder="Подпись к подарку (необязательно)" />
-          <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-secondary); cursor:pointer;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--tg-muted); cursor:pointer;">
             <input id="gift-post-chat" type="checkbox" checked style="width:auto;" />
             <span>Отправить уведомление о подарке в чат</span>
           </label>
@@ -1758,6 +1767,13 @@
       { sec: 60, label: '1м' },
       { sec: 3600, label: '1ч' }
     ];
+    const SETTINGS_SECTION_TITLES = {
+      'sec-profile': 'Мой профиль и юзы',
+      'sec-appearance': 'Оформление и обои',
+      'sec-security': 'Безопасность и приватность',
+      'sec-economy': 'MiniStars, подарки и биржа',
+      'sec-accounts': 'Аккаунты и бэкап'
+    };
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = null;
@@ -1801,14 +1817,27 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
     }
 
-    /* Обои на всех экранах: чат, список чатов, контакты, профиль */
+    function openSettingsSection(sectionId) {
+      document.getElementById('profile-view').classList.add('hidden');
+      document.getElementById('settings-subview').classList.remove('hidden');
+      ['sec-profile', 'sec-appearance', 'sec-security', 'sec-economy', 'sec-accounts'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== sectionId);
+      });
+      document.getElementById('settings-subview-title').textContent = SETTINGS_SECTION_TITLES[sectionId] || 'Настройки';
+    }
+
+    function closeSettingsSection() {
+      document.getElementById('settings-subview').classList.add('hidden');
+      document.getElementById('profile-view').classList.remove('hidden');
+    }
+
     function applyScreenBackground(elId, mode, customUrl, dimVal) {
       const el = document.getElementById(elId);
       if (!el) return;
       el.classList.remove('bg-theme-ocean', 'bg-theme-aurora', 'bg-theme-cosmos', 'bg-theme-sunset', 'bg-theme-plain');
       if (mode === 'custom' && customUrl) {
         const d = Math.min(0.9, Math.max(0.25, Number(dimVal || 0.62)));
-        el.style.backgroundImage = `linear-gradient(rgba(7,9,15,${d}), rgba(7,9,15,${d})), url("${customUrl}")`;
+        el.style.backgroundImage = `linear-gradient(rgba(10,14,22,${d}), rgba(10,14,22,${d})), url("${customUrl}")`;
         el.style.backgroundSize = 'cover';
       } else {
         el.style.backgroundImage = '';
@@ -1822,21 +1851,11 @@
       const me = getMyProfile() || {};
       const dim = me.wallpaper_dim || localStorage.getItem('mg_wp_dim') || 0.62;
 
-      const chatWp = me.chat_wallpaper || localStorage.getItem('mg_wp') || 'dots';
-      const chatUrl = me.custom_wallpaper_url || localStorage.getItem('mg_wp_url') || '';
-      applyScreenBackground('messages', chatWp, chatUrl, dim);
-
-      const listWp = me.list_wallpaper || localStorage.getItem('mg_wp_list') || 'none';
-      const listUrl = me.custom_list_wallpaper_url || localStorage.getItem('mg_wp_url_list') || '';
-      applyScreenBackground('chat-list', listWp, listUrl, dim);
-
-      const contactsWp = me.contacts_wallpaper || localStorage.getItem('mg_wp_contacts') || 'none';
-      const contactsUrl = me.custom_contacts_wallpaper_url || localStorage.getItem('mg_wp_url_contacts') || '';
-      applyScreenBackground('contacts-list', contactsWp, contactsUrl, dim);
-
-      const profileWp = me.profile_wallpaper || localStorage.getItem('mg_wp_profile') || 'none';
-      const profileUrl = me.custom_profile_wallpaper_url || localStorage.getItem('mg_wp_url_profile') || '';
-      applyScreenBackground('profile-view', profileWp, profileUrl, dim);
+      applyScreenBackground('messages', me.chat_wallpaper || localStorage.getItem('mg_wp') || 'dots', me.custom_wallpaper_url || localStorage.getItem('mg_wp_url') || '', dim);
+      applyScreenBackground('chat-list', me.list_wallpaper || localStorage.getItem('mg_wp_list') || 'none', me.custom_list_wallpaper_url || localStorage.getItem('mg_wp_url_list') || '', dim);
+      applyScreenBackground('contacts-list', me.contacts_wallpaper || localStorage.getItem('mg_wp_contacts') || 'none', me.custom_contacts_wallpaper_url || localStorage.getItem('mg_wp_url_contacts') || '', dim);
+      applyScreenBackground('profile-view', me.profile_wallpaper || localStorage.getItem('mg_wp_profile') || 'none', me.custom_profile_wallpaper_url || localStorage.getItem('mg_wp_url_profile') || '', dim);
+      applyScreenBackground('settings-subview', me.profile_wallpaper || localStorage.getItem('mg_wp_profile') || 'none', me.custom_profile_wallpaper_url || localStorage.getItem('mg_wp_url_profile') || '', dim);
     }
 
     function previewAllWallpapers() {
@@ -2226,15 +2245,15 @@
     function applyDesignPreset(preset) {
       if (preset === 'classic') {
         setAppTheme('dark');
-        setAvatarShape('squircle');
+        setAvatarShape('circle');
         setCardRadius('normal');
         document.getElementById('edit-bubble-style').value = 'tg';
         document.getElementById('edit-chat-wallpaper').value = 'dots';
       } else if (preset === 'light') {
         setAppTheme('light');
         setAvatarShape('circle');
-        setCardRadius('soft');
-        document.getElementById('edit-bubble-style').value = 'soft';
+        setCardRadius('normal');
+        document.getElementById('edit-bubble-style').value = 'tg';
         document.getElementById('edit-chat-wallpaper').value = 'plain';
       } else if (preset === 'emerald') {
         setAppTheme('emerald');
@@ -2242,18 +2261,12 @@
         setCardRadius('soft');
         document.getElementById('edit-bubble-style').value = 'soft';
         document.getElementById('edit-chat-wallpaper').value = 'aurora';
-      } else if (preset === 'cyber') {
-        setAppTheme('aurora');
-        setAvatarShape('squircle');
-        setCardRadius('normal');
-        document.getElementById('edit-bubble-style').value = 'neon';
-        document.getElementById('edit-chat-wallpaper').value = 'cosmos';
-      } else if (preset === 'sunset') {
-        setAppTheme('velvet');
-        setAvatarShape('oval');
+      } else if (preset === 'amoled') {
+        setAppTheme('amoled');
+        setAvatarShape('circle');
         setCardRadius('soft');
-        document.getElementById('edit-bubble-style').value = 'soft';
-        document.getElementById('edit-chat-wallpaper').value = 'sunset';
+        document.getElementById('edit-bubble-style').value = 'neon';
+        document.getElementById('edit-chat-wallpaper').value = 'plain';
       }
       previewCustomization();
       previewAllWallpapers();
@@ -2263,7 +2276,7 @@
     function setAvatarShape(shape) {
       localStorage.setItem('mg_av_shape', shape);
       document.body.classList.remove('av-circle', 'av-squircle', 'av-oval');
-      document.body.classList.add('av-' + (['circle', 'squircle', 'oval'].includes(shape) ? shape : 'squircle'));
+      document.body.classList.add('av-' + (['circle', 'squircle', 'oval'].includes(shape) ? shape : 'circle'));
     }
 
     function getBookmarkedIds() { try { return JSON.parse(localStorage.getItem('mg_bookmarks') || '[]'); } catch { return []; } }
@@ -2323,7 +2336,7 @@
       box.innerHTML = extras.length === 0
         ? '<div class="chat-sub">Запасных юзов пока нет</div>'
         : extras.map(nick => `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--tg-input); padding:10px 12px; border-radius:12px;">
             <strong>@${escapeHtml(nick)}</strong>
             <div style="display:flex; gap:6px;">
               <button class="icon-btn" onclick="activateExtraUsername('${escapeHtml(nick)}')">Активировать</button>
@@ -2386,7 +2399,7 @@
 
       const note = enable ? `Канал «${found.title}» верифицирован (${badgeType})` : `Верификация снята с канала «${found.title}»`;
       logAdminAction(note);
-      msgEl.style.color = '#22c55e';
+      msgEl.style.color = '#4dcd5b';
       msgEl.textContent = note;
       await loadChats();
       await renderAdminChannelsQuickList();
@@ -2397,7 +2410,7 @@
       const { data } = await db.from('chats').select('id, title, is_verified, badge_type').eq('is_channel', true).limit(15);
       const rows = data || [];
       box.innerHTML = rows.map(c => `
-        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); padding:8px 10px; border-radius:12px; font-size:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; background:var(--tg-input); padding:8px 10px; border-radius:12px; font-size:12px;">
           <span>📣 ${escapeHtml(c.title)} ${c.is_verified ? '✓' : ''}</span>
           <button class="icon-btn" onclick="adminVerifyChannel(${!c.is_verified}, '${escapeHtml(c.title).replace(/'/g, "\\'")}')">${c.is_verified ? 'Снять ✓' : 'Выдать ✓'}</button>
         </div>
@@ -2537,8 +2550,8 @@
       box.innerHTML = rows.map(item => {
         const isMine = item.seller_id === currentUser.id;
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
-            <div><strong>@${escapeHtml(item.username)}</strong> <span style="color:#eab308; font-weight:700;">· ${item.price} ⭐</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--tg-input); padding:10px 12px; border-radius:12px;">
+            <div><strong>@${escapeHtml(item.username)}</strong> <span style="color:var(--tg-gold); font-weight:700;">· ${item.price} ⭐</span></div>
             ${isMine
               ? `<button class="icon-btn red" onclick="cancelUsernameListing('${item.id}')">Снять</button>`
               : `<button class="icon-btn" onclick="buyUsernameListing('${item.id}', '${escapeHtml(item.username)}', '${item.seller_id}', ${item.price})">Купить</button>`}
@@ -2639,13 +2652,13 @@
       if (!nick) { hint.textContent = ''; return; }
       if (!isValidUsernameFormat(nick)) { hint.style.color = '#f87171'; hint.textContent = 'Только латиница (a-z), цифры и _, от 3 до 20 символов'; return; }
       if (isUsernameTakenByOther(nick)) { hint.style.color = '#f87171'; hint.textContent = `❌ Юз @${nick} уже занят`; return; }
-      hint.style.color = '#22c55e';
+      hint.style.color = '#4dcd5b';
       hint.textContent = `✅ Юз @${nick} свободен`;
     }
 
     function getSavedAppPin() { return localStorage.getItem('mg_app_pin') || ''; }
     function lockAppNow() {
-      if (!getSavedAppPin()) { showToast('Сначала задай PIN в Настройках'); return; }
+      if (!getSavedAppPin()) { showToast('Сначала задай PIN в разделе Безопасность'); return; }
       document.getElementById('pin-unlock-input').value = '';
       document.getElementById('pin-unlock-err').textContent = '';
       document.getElementById('pin-lock-screen').classList.remove('hidden');
@@ -2672,7 +2685,7 @@
         bar.classList.remove('hidden');
         const words = val.trim().split(/\s+/).filter(Boolean).length;
         txtEl.textContent = `${val.length} симв. · ${words} сл.`;
-        txtEl.style.color = val.length > 500 ? '#f87171' : (val.length > 200 ? '#eab308' : 'var(--text-secondary)');
+        txtEl.style.color = val.length > 500 ? '#f87171' : (val.length > 200 ? 'var(--tg-gold)' : 'var(--tg-muted)');
       } else {
         bar.classList.add('hidden');
       }
@@ -2766,7 +2779,7 @@
       const rStyle = p.rating_badge_style || 'blue';
       const gMode = p.gifts_view_mode || 'grid';
 
-      setAvatarShape(localStorage.getItem('mg_av_shape') || 'squircle');
+      setAvatarShape(localStorage.getItem('mg_av_shape') || 'circle');
       setCardRadius(localStorage.getItem('mg_card_radius') || 'normal');
       applyAllScreenWallpapers();
 
@@ -2835,7 +2848,7 @@
         : list.map(acc => {
             const isCurrent = (currentUser?.email || '').toLowerCase() === acc.email.toLowerCase();
             return `
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--tg-input); padding:10px 12px; border-radius:12px;">
                 <div style="min-width:0;">
                   <strong>@${escapeHtml(acc.username || acc.email.split('@')[0])}</strong>
                   <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(acc.email)}</div>
@@ -3060,9 +3073,9 @@
       box.innerHTML = sorted.map((u, idx) => {
         const info = getRatingInfo(u.rating_points);
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); padding:8px 10px; border-radius:12px; font-size:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--tg-input); padding:8px 10px; border-radius:12px; font-size:12px;">
             <span><strong>#${idx + 1}</strong> @${escapeHtml(u.username || 'user')}</span>
-            <span style="color:var(--accent); font-weight:700;">👑 ${info.pts} (Ур.${info.level})</span>
+            <span style="color:var(--tg-accent-bright); font-weight:700;">👑 ${info.pts} (Ур.${info.level})</span>
           </div>
         `;
       }).join('');
@@ -3159,7 +3172,7 @@
       safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
       safe = safe.replace(/\|\|([^|]+)\|\|/g, '<span class="spoiler" onclick="this.classList.toggle(\'revealed\')">$1</span>');
-      safe = safe.replace(/(^|\s)@([a-zA-Z0-9_.-]+)/g, '$1<strong style="color:var(--accent);">@$2</strong>');
+      safe = safe.replace(/(^|\s)@([a-zA-Z0-9_.-]+)/g, '$1<strong style="color:var(--tg-accent-bright);">@$2</strong>');
       const q = (document.getElementById('room-search-input')?.value || '').trim();
       if (q) safe = highlightSearchInHtml(safe, q);
       return safe.replace(/\n/g, '<br/>');
@@ -3232,7 +3245,7 @@
     }
 
     function hideAllMainScreens() {
-      ['list-view', 'contacts-view', 'room-view', 'profile-view', 'peer-view', 'admin-view'].forEach(id => {
+      ['list-view', 'contacts-view', 'room-view', 'profile-view', 'settings-subview', 'peer-view', 'admin-view'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
     }
@@ -3377,7 +3390,7 @@
       const splash = document.getElementById('splash-screen');
       if (!splash) return;
       splash.classList.add('fade-out');
-      setTimeout(() => splash.classList.add('hidden'), 240);
+      setTimeout(() => splash.classList.add('hidden'), 220);
     }
 
     async function init() {
@@ -3536,7 +3549,7 @@
         return true;
       });
 
-      if (users.length === 0) { box.innerHTML = '<div style="padding:28px; text-align:center; color:var(--text-secondary);">Пользователи не найдены</div>'; return; }
+      if (users.length === 0) { box.innerHTML = '<div style="padding:28px; text-align:center; color:var(--tg-muted);">Пользователи не найдены</div>'; return; }
 
       box.innerHTML = '';
       for (const u of users) {
@@ -3551,7 +3564,7 @@
             ${online ? '<span class="online-badge-dot"></span>' : ''}
           </div>
           <div class="chat-body">
-            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:var(--accent); font-weight:700;">👑 Ур.${rInfo.level}</span>${moodChipHtml(u)}${statusPillsHtml(u)}</div>
+            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:var(--tg-accent-bright); font-weight:700;">👑 Ур.${rInfo.level}</span>${moodChipHtml(u)}${statusPillsHtml(u)}</div>
             <div class="chat-sub">${online ? 'в сети' : escapeHtml(u.daily_status || u.bio || 'Нажми, чтобы написать')}</div>
           </div>
         `;
@@ -3635,7 +3648,7 @@
       box.innerHTML = `
         <span class="role-tag">👥 Всего: ${all.length}</span>
         <span class="admin-crown-badge">🛡️ Админов: ${adminsCnt}</span>
-        <span class="role-tag dev">✓ Вериф: ${verifCnt}</span>
+        <span class="role-tag">✓ Вериф: ${verifCnt}</span>
         <span class="status-pill banned">⛔ Бан: ${bannedCnt}</span>
       `;
     }
@@ -3659,9 +3672,9 @@
         const rInfo = getRatingInfo(u.rating_points);
         const reasonNote = u.ban_reason || u.freeze_reason || '';
         return `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--tg-input); padding:10px 12px; border-radius:12px;">
             <div style="min-width:0;">
-              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:#eab308;">⭐ ${stars}</span><span style="font-size:11px; color:var(--accent);">👑 ${rInfo.pts}</span>${statusPillsHtml(u)}</div>
+              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:var(--tg-gold);">⭐ ${stars}</span><span style="font-size:11px; color:var(--tg-accent-bright);">👑 ${rInfo.pts}</span>${statusPillsHtml(u)}</div>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(reasonNote ? 'Причина: ' + reasonNote : (u.bio || 'Без описания'))}</div>
             </div>
             <button class="icon-btn" onclick="selectAdminUserNick('${escapeHtml(nick)}')">Выбрать</button>
@@ -3701,7 +3714,7 @@
       renderAdminUsersList();
       const label = badgeVal === 'none' ? `Снят спец-значок с @${target.username}` : `Выдан значок «${SPECIAL_BADGES[badgeVal].label}» для @${target.username}`;
       logAdminAction(label);
-      msgEl.style.color = '#22c55e';
+      msgEl.style.color = '#4dcd5b';
       msgEl.textContent = label;
     }
 
@@ -3729,7 +3742,7 @@
 
       document.getElementById('admin-broadcast-text').value = '';
       logAdminAction(`Объявление отправлено в чатов: ${sentCount}`);
-      msgEl.style.color = '#22c55e';
+      msgEl.style.color = '#4dcd5b';
       msgEl.textContent = `Отправлено в чатов: ${sentCount}`;
     }
 
@@ -3752,7 +3765,7 @@
       renderAdminUsersList();
       const note = sign > 0 ? `+${amount} ⭐ для @${target.username}` : `-${amount} ⭐ у @${target.username}`;
       logAdminAction(note);
-      msgEl.style.color = '#eab308';
+      msgEl.style.color = 'var(--tg-gold)';
       msgEl.textContent = `${note} (баланс ⭐ ${nextBalance})`;
     }
 
@@ -3775,7 +3788,7 @@
       renderAdminUsersList();
       const note = sign > 0 ? `+${amount} 👑 рейтинга для @${target.username}` : `-${amount} 👑 рейтинга у @${target.username}`;
       logAdminAction(note);
-      msgEl.style.color = 'var(--accent)';
+      msgEl.style.color = 'var(--tg-accent-bright)';
       msgEl.textContent = `${note} (теперь 👑 ${nextPts})`;
     }
 
@@ -3817,7 +3830,7 @@
       renderAdminStatsSummary();
       renderAdminUsersList();
       logAdminAction(label);
-      msgEl.style.color = '#22c55e';
+      msgEl.style.color = '#4dcd5b';
       msgEl.textContent = label;
     }
 
@@ -3876,7 +3889,7 @@
       const el = document.getElementById(containerId);
       if (!el) return;
       if (!gifts || gifts.length === 0) {
-        el.innerHTML = '<div style="grid-column:1/-1; font-size:12px; color:var(--text-secondary); padding:6px 0;">Подарков пока нет</div>';
+        el.innerHTML = '<div style="grid-column:1/-1; font-size:12px; color:var(--tg-muted); padding:6px 0;">Подарков пока нет</div>';
         applyCustomizationFromProfile(getMyProfile());
         return;
       }
@@ -3967,7 +3980,7 @@
       const firstTs = parseInt(localStorage.getItem('mg_first_seen_ts') || String(Date.now()), 10);
       const days = Math.max(1, Math.floor((Date.now() - firstTs) / 86400000) + 1);
       const dBadge = document.getElementById('profile-days-badge');
-      if (dBadge) dBadge.textContent = `На устройстве в MiniGram: дн. ${days}`;
+      if (dBadge) dBadge.textContent = `В MiniGram на устройстве: дн. ${days}`;
 
       refreshStarsUI();
       applyCustomizationFromProfile(me);
@@ -3982,7 +3995,7 @@
         : blocked.map(id => {
             const nick = profilesCache[id]?.username || id.slice(0, 6);
             return `
-              <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-input); padding:8px 10px; border-radius:12px; font-size:13px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; background:var(--tg-input); padding:8px 10px; border-radius:12px; font-size:13px;">
                 <span>@${escapeHtml(nick)}</span>
                 <button class="icon-btn" onclick="unblockUserById('${id}')">Разблокировать</button>
               </div>
@@ -4056,7 +4069,7 @@
       document.getElementById('edit-theme-select').value = localStorage.getItem('mg_theme') || 'dark';
       document.getElementById('edit-start-screen').value = localStorage.getItem('mg_start_screen') || 'chats';
       document.getElementById('edit-auto-lock').value = localStorage.getItem('mg_auto_lock') || '0';
-      document.getElementById('edit-avatar-shape').value = localStorage.getItem('mg_av_shape') || 'squircle';
+      document.getElementById('edit-avatar-shape').value = localStorage.getItem('mg_av_shape') || 'circle';
       document.getElementById('edit-card-radius').value = localStorage.getItem('mg_card_radius') || 'normal';
       document.getElementById('edit-chat-wallpaper').value = me.chat_wallpaper || localStorage.getItem('mg_wp') || 'dots';
       document.getElementById('edit-list-wallpaper').value = me.list_wallpaper || localStorage.getItem('mg_wp_list') || 'none';
@@ -4229,13 +4242,13 @@
           const isOwner = row.user_id === currentChatMeta.ownerId;
           const online = isUserOnline(row.user_id);
           const item = document.createElement('div');
-          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:14px; cursor:pointer;';
+          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--tg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
           item.innerHTML = `
             <div style="display:flex; align-items:center; gap:10px;">
               <div class="avatar ${frameClassFor(p)} ${adminAvatarClass(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
               <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${adminHighlightBadgeHtml(p)}${specialBadgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
             </div>
-            <span style="font-size:11px; color:${online ? '#22c55e' : 'var(--text-secondary)'};">${online ? '● онлайн' : '○'}</span>
+            <span style="font-size:11px; color:${online ? '#4dcd5b' : 'var(--tg-muted)'};">${online ? '● онлайн' : '○'}</span>
           `;
           item.onclick = () => {
             closePeerView();
@@ -4315,7 +4328,7 @@
       const updatedGifts = await loadGiftsForUser(currentPeerId);
       document.getElementById('peer-gifts-count-badge').textContent = `🎁 ${updatedGifts.length}`;
       renderGiftsGrid('peer-gifts-list', updatedGifts, currentPeerId, false);
-      msgEl.style.color = '#22c55e';
+      msgEl.style.color = '#4dcd5b';
       msgEl.textContent = `Подарок ${selectedGift.emoji} отправлен (+${selectedGift.price} 👑)!`;
       setTimeout(() => closeGiftModal(), 650);
     }
@@ -4426,8 +4439,7 @@
       renderSavedAccountsList();
       renderProfileHeader(profilesCache[currentUser.id]);
       applyAllScreenWallpapers();
-      msgEl.style.color = '#22c55e';
-      msgEl.textContent = 'Профиль и настройки сохранены';
+      if (msgEl) { msgEl.style.color = '#4dcd5b'; msgEl.textContent = 'Сохранено'; }
       showToast('Сохранено');
     }
 
@@ -4467,13 +4479,15 @@
         return;
       }
 
-      const { data: chats } = await db.from('chats').select('*').in('id', myChatIds).order('created_at', { ascending: false });
-      const { data: allMembers } = await db.from('chat_members').select('chat_id, user_id').in('chat_id', myChatIds);
-      const { data: readsRows } = await db.from('chat_reads').select('chat_id, user_id, last_read_at').in('chat_id', myChatIds);
-      const { data: recentMsgs } = await db.from('messages').select('chat_id, sender_id, content, image_url, is_system, poll_data, created_at').in('chat_id', myChatIds).order('created_at', { ascending: false }).limit(300);
+      const [chatsRes, membersRes, readsRes, msgsRes] = await Promise.all([
+        db.from('chats').select('*').in('id', myChatIds).order('created_at', { ascending: false }),
+        db.from('chat_members').select('chat_id, user_id').in('chat_id', myChatIds),
+        db.from('chat_reads').select('chat_id, user_id, last_read_at').in('chat_id', myChatIds),
+        db.from('messages').select('chat_id, sender_id, content, image_url, is_system, poll_data, created_at').in('chat_id', myChatIds).order('created_at', { ascending: false }).limit(300)
+      ]);
 
       readTimestampsCache = {};
-      (readsRows || []).forEach(r => {
+      (readsRes.data || []).forEach(r => {
         if (!readTimestampsCache[r.chat_id]) readTimestampsCache[r.chat_id] = {};
         readTimestampsCache[r.chat_id][r.user_id] = r.last_read_at;
       });
@@ -4482,7 +4496,7 @@
       const unreadByChat = {};
       let totalUnread = 0;
 
-      (recentMsgs || []).forEach(m => {
+      (msgsRes.data || []).forEach(m => {
         if (!lastMsgByChat[m.chat_id]) lastMsgByChat[m.chat_id] = m;
         const myLastRead = readTimestampsCache[m.chat_id]?.[currentUser.id];
         const myReadMs = myLastRead ? new Date(myLastRead).getTime() : 0;
@@ -4493,7 +4507,7 @@
         }
       });
 
-      (chats || []).forEach(c => {
+      (chatsRes.data || []).forEach(c => {
         if (localStorage.getItem('mg_force_unread_' + c.id) === '1' && !unreadByChat[c.id]) {
           unreadByChat[c.id] = 1;
           totalUnread += 1;
@@ -4505,14 +4519,14 @@
 
       const draftsMap = getDraftsMap();
 
-      loadedChatsCache = (chats || []).map(chat => {
+      loadedChatsCache = (chatsRes.data || []).map(chat => {
         let title = chat.title || chat.name || 'Чат';
         let subtitle = chat.is_channel ? 'Канал' : (chat.is_group ? 'Групповой чат' : 'Личный чат');
         let otherProfile = null;
         let isSaved = false;
 
         if (!chat.is_group && !chat.is_channel) {
-          const membersOfChat = (allMembers || []).filter(m => m.chat_id === chat.id);
+          const membersOfChat = (membersRes.data || []).filter(m => m.chat_id === chat.id);
           const other = membersOfChat.find(m => m.user_id !== currentUser.id);
           if (other && profilesCache[other.user_id]) {
             otherProfile = profilesCache[other.user_id];
@@ -4599,7 +4613,7 @@
       }
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-secondary);">${chatFilter === 'archive' ? 'Архив пуст' : 'Чатов в этом разделе пока нет'}</div>`;
+        list.innerHTML = `<div style="padding:28px; text-align:center; color:var(--tg-muted);">${chatFilter === 'archive' ? 'Архив пуст' : 'Чатов в этом разделе пока нет'}</div>`;
         return;
       }
 
@@ -4629,7 +4643,7 @@
               <div class="name-row" style="min-width:0;"><strong>${escapeHtml(item.title)}</strong>${badges}</div>
               ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:3px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
               <div class="chat-sub" style="margin-top:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${subHtml}</div>
               ${item.unreadCount > 0 ? `<span class="unread-pill">${item.unreadCount}</span>` : ''}
             </div>
@@ -5120,7 +5134,7 @@
         return `
           <div class="poll-option ${voted ? 'voted' : ''}" onclick="event.stopPropagation(); voteInPoll('${msg.id}', ${idx})">
             <span>${voted ? '✓ ' : ''}${escapeHtml(opt.text)}</span>
-            <span style="font-size:11px; color:var(--accent); font-weight:700;">${voters.length} (${pct}%)</span>
+            <span style="font-size:11px; color:var(--tg-accent-bright); font-weight:700;">${voters.length} (${pct}%)</span>
           </div>
         `;
       }).join('');
