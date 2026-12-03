@@ -13,11 +13,11 @@
     :root {
       --bg-canvas: #0d1117;
       --bg-surface: #121720;
-      --bg-elevated: rgba(22, 28, 38, 0.88);
+      --bg-elevated: rgba(22, 28, 38, 0.86);
       --bg-card: #18202c;
       --bg-row-hover: rgba(255, 255, 255, 0.045);
       --bg-input: #1f2837;
-      --border-subtle: rgba(255, 255, 255, 0.075);
+      --border-subtle: rgba(255, 255, 255, 0.08);
       --border-focus: rgba(59, 158, 255, 0.85);
       --accent: #3b9eff;
       --accent-soft: rgba(59, 158, 255, 0.16);
@@ -36,7 +36,7 @@
     body.theme-light {
       --bg-canvas: #e9eef5;
       --bg-surface: #f7f9fc;
-      --bg-elevated: rgba(255, 255, 255, 0.9);
+      --bg-elevated: rgba(255, 255, 255, 0.88);
       --bg-card: #ffffff;
       --bg-row-hover: rgba(15, 23, 42, 0.04);
       --bg-input: #eef2f7;
@@ -53,7 +53,7 @@
     body.theme-amoled {
       --bg-canvas: #000000;
       --bg-surface: #05070a;
-      --bg-elevated: rgba(10, 13, 18, 0.92);
+      --bg-elevated: rgba(12, 16, 23, 0.9);
       --bg-card: #0e131b;
       --bg-row-hover: rgba(255, 255, 255, 0.05);
       --bg-input: #141b26;
@@ -63,7 +63,7 @@
     body.theme-emerald {
       --bg-canvas: #061210;
       --bg-surface: #0a1916;
-      --bg-elevated: rgba(12, 31, 27, 0.9);
+      --bg-elevated: rgba(12, 31, 27, 0.88);
       --bg-card: #102722;
       --bg-input: #16332d;
       --accent: #22c55e;
@@ -111,7 +111,128 @@
 
     .hidden { display: none !important; }
 
-    /* Плавающие значки / иконки в шапке профиля */
+    /* Плавающий поиск */
+    .floating-search-bar {
+      margin: 6px 14px 4px;
+      padding: 6px 8px 6px 14px;
+      border-radius: 20px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .floating-search-bar .search-input {
+      background: transparent;
+      border: none;
+      padding: 5px 4px;
+      box-shadow: none;
+    }
+    .floating-search-bar .search-input:focus { box-shadow: none; }
+
+    /* Плавающие вкладки / группы / папки */
+    .floating-tabs-row {
+      margin: 4px 12px 6px;
+      padding: 6px 8px;
+      border-radius: 20px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      align-items: center;
+    }
+    .tab-pill {
+      padding: 6px 13px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .tab-pill:hover { transform: translateY(-1px); color: var(--text-primary); }
+    .tab-pill.active {
+      background: var(--accent-grad);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(43, 125, 233, 0.35);
+    }
+    .tab-pill .pill-cnt { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: rgba(255,255,255,0.2); }
+
+    /* Плавающий нижний док */
+    #bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 480px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 30;
+      transition: border-radius 0.18s ease, width 0.18s ease, bottom 0.18s ease;
+    }
+    body.dock-flat #bottom-dock {
+      left: 0;
+      right: 0;
+      bottom: 0;
+      transform: none;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding-bottom: 10px;
+    }
+    #bottom-dock.dock-solid { background: var(--bg-card); backdrop-filter: none; }
+    #bottom-dock.dock-accent { border-color: var(--accent); box-shadow: 0 14px 36px rgba(59, 158, 255, 0.28); }
+    .dock-item { background: none; border: none; padding: 5px 6px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; }
+    .dock-item.active { background: var(--accent-soft); color: var(--accent); }
+    .dock-icon { font-size: 19px; line-height: 1; }
+    .dock-count { position: absolute; top: 0; right: 16%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
+
+    /* Мини-плеер музыки поверх плавающего дока */
+    #music-mini-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 78px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 472px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 25;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Плавающие значки в шапке профиля */
     .floating-badges-stage {
       position: relative;
       width: 100%;
@@ -142,34 +263,13 @@
       50% { transform: translateY(-7px) rotate(4deg); }
     }
 
-    /* Мини-плеер музыки внизу */
-    #music-mini-bar {
-      position: fixed;
-      left: 50%;
-      bottom: 66px;
-      transform: translateX(-50%);
-      width: calc(100% - 24px);
-      max-width: 750px;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 25;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-
     .bg-theme-ocean { background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 46%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.2), transparent 52%); background-size: cover; }
     .bg-theme-aurora { background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.22), transparent 46%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.18), transparent 52%); background-size: cover; }
     .bg-theme-cosmos { background-image: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.25), transparent 46%), radial-gradient(circle at 78% 75%, rgba(236, 72, 153, 0.16), transparent 52%); background-size: cover; }
     .bg-theme-sunset { background-image: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.22), transparent 46%), radial-gradient(circle at 82% 78%, rgba(239, 68, 68, 0.18), transparent 52%); background-size: cover; }
     .bg-theme-plain { background-image: none !important; }
 
-    #toast-banner { position: fixed; left: 50%; bottom: 118px; transform: translateX(-50%); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); color: var(--text-primary); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 115; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #toast-banner { position: fixed; left: 50%; bottom: 130px; transform: translateX(-50%); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); color: var(--text-primary); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 115; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     #pin-lock-screen { position: fixed; inset: 0; background: rgba(10, 14, 20, 0.96); backdrop-filter: blur(20px); z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
     .pin-box { width: 100%; max-width: 320px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
@@ -201,7 +301,7 @@
     .header h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 7px; }
     .header-sub { font-size: 11.5px; color: var(--accent); margin-top: 1px; min-height: 14px; }
 
-    .net-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+    .net-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; cursor: pointer; }
     .net-dot.offline { background: var(--danger); }
 
     .stars-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.32); color: var(--star-gold); padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -232,7 +332,7 @@
 
     #freeze-banner { background: rgba(2, 132, 199, 0.16); border-bottom: 1px solid rgba(59, 158, 255, 0.32); color: var(--text-primary); padding: 8px 14px; font-size: 12px; text-align: center; }
 
-    #stories-strip { display: flex; gap: 12px; padding: 10px 14px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; }
+    #stories-strip { display: flex; gap: 12px; padding: 10px 14px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; }
     .story-bubble-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 62px; flex-shrink: 0; cursor: pointer; }
     .story-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #38bdf8, #3b82f6, #a855f7); display: flex; align-items: center; justify-content: center; }
     .story-ring.add-ring { background: var(--bg-input); border: 1.5px dashed var(--border-subtle); }
@@ -240,16 +340,7 @@
     .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
     .story-label { font-size: 11px; color: var(--text-secondary); max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 
-    .search-wrap { padding: 6px 14px 8px; background: transparent; display: flex; gap: 8px; }
-    .search-input { flex: 1; min-width: 0; border-radius: 999px; padding: 9px 14px; font-size: 14px; background: var(--bg-input); border: 1px solid transparent; }
-    .search-input:focus { border-color: var(--border-focus); }
-
-    .tabs-row { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--border-subtle); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; }
-    .tab-pill { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--bg-input); color: var(--text-secondary); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .tab-pill.active { background: var(--accent); color: #fff; }
-    .tab-pill .pill-cnt { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: rgba(255,255,255,0.16); }
-
-    #chat-list, #contacts-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 116px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
+    #chat-list, #contacts-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 132px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
     .chat-item { padding: 9px 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.12s ease; }
     .chat-item:hover { background: var(--bg-row-hover); }
     .chat-item.pinned-chat { background: rgba(59, 158, 255, 0.06); }
@@ -279,14 +370,6 @@
     .read-check { font-size: 11px; letter-spacing: -1px; color: rgba(255,255,255,0.65); }
     body.theme-light .msg.mine .read-check { color: #2b7de9; }
     .read-check.seen { color: #38bdf8; font-weight: 700; }
-
-    #bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg-elevated); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-top: 1px solid var(--border-subtle); padding: 6px 8px 10px; display: flex; justify-content: space-around; align-items: center; z-index: 30; max-width: 780px; margin: 0 auto; }
-    #bottom-dock.dock-solid { background: var(--bg-card); backdrop-filter: none; }
-    #bottom-dock.dock-accent { border-top-color: var(--accent); }
-    .dock-item { background: none; border: none; padding: 4px 6px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; }
-    .dock-item.active { color: var(--accent); }
-    .dock-icon { font-size: 19px; line-height: 1; }
-    .dock-count { position: absolute; top: 0; right: 16%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
     .soft-promo-banner { margin: 12px 14px 0; padding: 14px 16px; border-radius: var(--card-radius); background: linear-gradient(125deg, rgba(59, 158, 255, 0.16), rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.12)); border: 1px solid rgba(147, 197, 253, 0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
@@ -323,7 +406,7 @@
     .tg-info-val { font-size: 14.5px; color: var(--text-primary); word-break: break-word; }
     .tg-info-link { color: var(--accent); font-weight: 500; }
 
-    #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 120px; }
+    #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 132px; }
 
     #pin-banner { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
     .pin-left { border-left: 2.5px solid var(--accent); padding-left: 9px; overflow: hidden; }
@@ -383,7 +466,7 @@
     .spoiler { background: #475569; color: transparent; border-radius: 6px; padding: 0 6px; cursor: pointer; user-select: none; }
     .spoiler.revealed { background: rgba(255, 255, 255, 0.14); color: inherit; user-select: text; }
 
-    #scroll-nav-group { position: absolute; right: 14px; bottom: 118px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
+    #scroll-nav-group { position: absolute; right: 14px; bottom: 130px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
     .nav-fab { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 15px; padding: 0; }
 
     #quick-bar { display: flex; gap: 6px; padding: 8px 12px 4px; background: var(--tg-elevated); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; }
@@ -403,7 +486,7 @@
 
     @keyframes pulseRec { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 
-    #profile-view, #peer-view, #admin-view, #contacts-view { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 120px; }
+    #profile-view, #peer-view, #admin-view, #contacts-view { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 132px; }
 
     .profile-card { margin: 12px 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); }
@@ -499,7 +582,7 @@
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
         <button class="icon-btn ghost" style="padding-left:0;" onclick="markAllChatsRead()">✓ Проч.</button>
-        <h3><span id="net-dot" class="net-dot" title="Статус сети"></span>Чаты</h3>
+        <h3><span id="net-dot" class="net-dot" title="Статус сети" onclick="showToast(navigator.onLine ? '🟢 Сеть онлайн' : '🔴 Нет сети')"></span>Чаты</h3>
         <div style="display:flex; align-items:center; gap:6px;">
           <span id="header-stars-pill" class="stars-pill" onclick="switchDockTab('settings')">⭐ 0</span>
           <button class="compose-circle-btn" onclick="openNewChatSheet()" title="Новый чат или канал">✎</button>
@@ -508,9 +591,12 @@
 
       <div id="stories-strip"></div>
 
-      <div class="search-wrap">
-        <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск" oninput="renderChatList()" />
-        <select id="chat-sort-select" onchange="renderChatList()" style="width:auto; padding:0 12px; font-size:12.5px; border-radius:999px;">
+      <!-- Плавающий поиск -->
+      <div class="floating-search-bar">
+        <span>🔍</span>
+        <input id="chat-search" class="search-input" type="text" placeholder="Поиск по чатам и каналам" oninput="onChatSearchInput()" />
+        <button type="button" id="clear-chat-search-btn" class="icon-btn ghost hidden" onclick="clearChatSearch()">✕</button>
+        <select id="chat-sort-select" onchange="renderChatList()" style="width:auto; padding:6px 10px; font-size:12px; border-radius:12px;">
           <option value="default">Недавние</option>
           <option value="unread">Непрочит.</option>
           <option value="alpha">А–Я</option>
@@ -518,7 +604,8 @@
         </select>
       </div>
 
-      <div class="tabs-row" id="chat-tabs-row">
+      <!-- Плавающие вкладки / группы / папки -->
+      <div class="floating-tabs-row" id="chat-tabs-row">
         <div class="tab-pill active" data-filter="all" onclick="setChatFilter('all', this)">Все</div>
         <div class="tab-pill" data-filter="direct" onclick="setChatFilter('direct', this)">Личные</div>
         <div class="tab-pill" data-filter="group" onclick="setChatFilter('group', this)">Группы</div>
@@ -537,10 +624,15 @@
     <div id="contacts-view" class="hidden">
       <div class="header">
         <h3>Контакты</h3>
-        <button class="compose-circle-btn" onclick="createDirectChat()" title="Найти по @юзу">+</button>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button id="contacts-verif-only-btn" class="icon-btn" onclick="toggleContactsVerifiedOnly()">✓ Все</button>
+          <button class="compose-circle-btn" onclick="createDirectChat()" title="Найти по @юзу">+</button>
+        </div>
       </div>
-      <div class="search-wrap">
-        <input id="contacts-search" class="search-input" type="text" placeholder="🔍 Найти пользователя по @юзу" oninput="renderContactsList()" />
+      <div class="floating-search-bar">
+        <span>🔍</span>
+        <input id="contacts-search" class="search-input" type="text" placeholder="Найти пользователя по @юзу" oninput="renderContactsList()" />
+        <button type="button" class="icon-btn ghost" onclick="document.getElementById('contacts-search').value=''; renderContactsList();">✕</button>
       </div>
       <div id="contacts-list"></div>
     </div>
@@ -622,6 +714,9 @@
         <span class="sticker-chip" onclick="sendSticker('🫶')">🫶</span>
         <span class="sticker-chip" onclick="sendSticker('🫡')">🫡</span>
         <span id="custom-quick-phrases-wrap" style="display:inline-flex; gap:6px;"></span>
+        <span class="quick-chip" onclick="insertQuickPhrase('—')">— Тире</span>
+        <span class="quick-chip" onclick="insertQuickPhrase('•')">• Маркер</span>
+        <span class="quick-chip" onclick="shareDailyStatusToChat()">💬 Статус дня</span>
         <span class="quick-chip" onclick="insertCurrentDateTime()">🕒 Дата/время</span>
         <span class="quick-chip" onclick="queueCurrentMessage()">⏳ В очередь</span>
         <span class="quick-chip" onclick="toggleTextOnlyMode()">🅰️ Только текст</span>
@@ -826,7 +921,7 @@
       <div class="soft-promo-banner">
         <div>
           <strong style="font-size:13.5px; display:block;">🎵 Музыка и атмосфера MiniGram</strong>
-          <span style="font-size:12px; color:var(--text-secondary);">Включай треки, настраивай плавающие значки и обои</span>
+          <span style="font-size:12px; color:var(--text-secondary);">Плавающий док, поиск и папки + музыкальный плеер</span>
         </div>
         <button class="icon-btn" onclick="openSettingsSection('sec-music')">Плеер</button>
       </div>
@@ -967,6 +1062,11 @@
               <option value="velvet">Velvet</option>
               <option value="amoled">AMOLED</option>
             </select>
+          </div>
+
+          <div class="tg-menu-btn" onclick="toggleDockFloatingMode()">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b82f6;">🎈</span><span>Плавающий нижний док</span></span>
+            <div id="sw-dock-float" class="ios-switch on"></div>
           </div>
 
           <div class="tg-menu-btn" style="cursor:default;">
@@ -1166,7 +1266,6 @@
             </select>
           </div>
         </div>
-        <div class="tg-group-note">Автоматически удалять сообщения спустя выбранное время в новых переписках.</div>
 
         <div class="tg-group-label">Конфиденциальность</div>
         <div class="tg-menu-group">
@@ -1378,12 +1477,16 @@
         <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
         <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить аккаунт</button>
         <div class="admin-row" style="margin-top:8px;">
+          <button type="button" class="secondary" style="flex:1;" onclick="openLastChatQuick()">💬 Последний чат</button>
+          <button type="button" class="secondary" style="flex:1;" onclick="clearAllDraftsQuick()">📝 Очистить черновики</button>
+        </div>
+        <div class="admin-row">
           <button type="button" class="secondary" style="flex:1;" onclick="exportLocalBackupJson()">📤 Бэкап настроек</button>
           <button type="button" class="secondary" style="flex:1;" onclick="importLocalBackupJson()">📥 Импорт</button>
         </div>
         <div class="admin-row">
           <button type="button" class="secondary" style="flex:1;" onclick="runDiagnostics()">🩺 Диагностика</button>
-          <button type="button" class="secondary" style="flex:1;" onclick="resetLocalDraftsAndPins()">🧹 Сброс черновиков</button>
+          <button type="button" class="secondary" style="flex:1;" onclick="resetLocalDraftsAndPins()">🧹 Сброс закрепов</button>
         </div>
       </div>
     </div>
@@ -1478,7 +1581,7 @@
       </div>
     </div>
 
-    <!-- Нижняя панель навигации -->
+    <!-- Плавающая нижняя панель навигации -->
     <div id="bottom-dock">
       <button class="dock-item" data-tab="contacts" onclick="switchDockTab('contacts')">
         <span class="dock-icon">👤</span>
@@ -1803,6 +1906,7 @@
     let readTimestampsCache = {};
     let chatFilter = 'all';
     let roomMediaFilter = 'all';
+    let contactsVerifiedOnly = false;
     let timerIdx = 0;
     let activePinIndex = 0;
     let selectedMsgIds = new Set();
@@ -1817,9 +1921,72 @@
     let audioChunks = [];
     let toastTimer = null;
     let lastActivityTs = Date.now();
+    let lastOpenedChatItem = null;
     let musicIdx = 0;
     let musicPlaying = false;
     let musicTimer = null;
+
+    function onChatSearchInput() {
+      const val = document.getElementById('chat-search')?.value || '';
+      document.getElementById('clear-chat-search-btn')?.classList.toggle('hidden', !val);
+      renderChatList();
+    }
+
+    function clearChatSearch() {
+      const inp = document.getElementById('chat-search');
+      if (inp) inp.value = '';
+      onChatSearchInput();
+    }
+
+    function toggleContactsVerifiedOnly() {
+      contactsVerifiedOnly = !contactsVerifiedOnly;
+      const btn = document.getElementById('contacts-verif-only-btn');
+      if (btn) btn.textContent = contactsVerifiedOnly ? '✓ Только вериф' : '✓ Все';
+      renderContactsList();
+    }
+
+    function toggleDockFloatingMode() {
+      const isFlat = document.body.classList.toggle('dock-flat');
+      localStorage.setItem('mg_dock_flat', isFlat ? '1' : '0');
+      document.getElementById('sw-dock-float')?.classList.toggle('on', !isFlat);
+      showToast(isFlat ? 'Док прижат к краю' : 'Док плавающий 🎈');
+    }
+
+    async function shareDailyStatusToChat() {
+      if (!currentChatId || !ensureCanAct('отправка статуса')) return;
+      const st = (getMyProfile()?.daily_status || '').trim();
+      if (!st) { showToast('Сначала укажи Статус дня в профиле'); return; }
+      await db.from('messages').insert({ chat_id: currentChatId, sender_id: currentUser.id, content: `💭 Статус дня: ${st}` });
+      showToast('Статус дня отправлен');
+    }
+
+    async function copyMsgToSaved(msgId) {
+      const msg = messagesCache[msgId];
+      if (!msg) return;
+      await openSavedMessages();
+      if (currentChatId) {
+        await db.from('messages').insert({
+          chat_id: currentChatId,
+          sender_id: currentUser.id,
+          content: msg.content || '',
+          image_url: msg.image_url || null,
+          reply_preview: '🔖 Сохранено в Избранное'
+        });
+        showToast('Сохранено в Избранное');
+      }
+    }
+
+    function openLastChatQuick() {
+      if (!lastOpenedChatItem) { showToast('Пока нет открытого чата'); return; }
+      const it = lastOpenedChatItem;
+      openChat(it.chatId, it.title, it.dmProfile, it.isGroup, it.isSaved, it.isChannel, it.chatRow);
+    }
+
+    function clearAllDraftsQuick() {
+      const cnt = Object.keys(getDraftsMap()).length;
+      localStorage.removeItem('mg_drafts');
+      showToast(`Очищено черновиков: ${cnt}`);
+    }
 
     function getActiveTrack() {
       const custom = localStorage.getItem('mg_custom_track');
@@ -1935,6 +2102,8 @@
     function applyRuntimePreferences() {
       const animUi = getBoolPref('mg_pref_anim_ui', true);
       document.body.classList.toggle('no-ui-animations', !animUi);
+      const isFlatDock = localStorage.getItem('mg_dock_flat') === '1';
+      document.body.classList.toggle('dock-flat', isFlatDock);
 
       const badgeCountEl = document.getElementById('dock-chats-count');
       if (badgeCountEl && !getBoolPref('mg_pref_badge_msgs', true)) {
@@ -1954,6 +2123,7 @@
         const el = document.getElementById(id);
         if (el) el.classList.toggle('on', Boolean(isOn));
       };
+      setSw('sw-dock-float', localStorage.getItem('mg_dock_flat') !== '1');
       setSw('sw-sound', isSoundEnabled());
       setSw('sw-vibrate', getBoolPref('mg_pref_vibrate', false));
       setSw('sw-preview-text', getBoolPref('mg_pref_preview_text', true));
@@ -2143,7 +2313,8 @@
       const actions = [
         `<button class="secondary" onclick="closeMsgActionSheet(); setReply('${msgId}');">↩ Ответить</button>`,
         `<button class="secondary" onclick="closeMsgActionSheet(); openForwardModal('${msgId}', false);">↪ Переслать</button>`,
-        `<button class="secondary" onclick="closeMsgActionSheet(); toggleBookmarkMessage('${msgId}');">${isBookmarked ? '✓ В закладках' : '🔖 Закладка'}</button>`,
+        `<button class="secondary" onclick="closeMsgActionSheet(); copyMsgToSaved('${msgId}');">🔖 В Избранное</button>`,
+        `<button class="secondary" onclick="closeMsgActionSheet(); toggleBookmarkMessage('${msgId}');">${isBookmarked ? '✓ В закладках' : '⭐ Закладка'}</button>`,
         `<button class="secondary" onclick="closeMsgActionSheet(); pinMessage('${msgId}');">📌 Закрепить</button>`,
         `<button class="secondary" onclick="closeMsgActionSheet(); toggleSelectMessage('${msgId}');">☑️ Выбрать</button>`
       ];
@@ -3430,6 +3601,7 @@
       setActiveDockButton(tabName);
       hideAllMainScreens();
       document.getElementById('bottom-dock').classList.remove('hidden');
+      document.getElementById('music-mini-bar').classList.remove('hidden');
       applyAllScreenWallpapers();
 
       if (tabName === 'chats') {
@@ -3719,6 +3891,7 @@
       const users = Object.values(profilesCache).filter(u => {
         if (!u || u.id === currentUser?.id) return false;
         if (blocked.has(u.id)) return false;
+        if (contactsVerifiedOnly && !u.is_verified) return false;
         if (q && !normalizeUsername(u.username).includes(q)) return false;
         return true;
       });
@@ -4222,10 +4395,9 @@
       alert(`MiniGram Диагностика:\n• Сеть: ${navigator.onLine ? 'Online' : 'Offline'}\n• Пользователей в кеше: ${Object.keys(profilesCache).length}\n• Чатов загружено: ${loadedChatsCache.length}\n• Черновиков: ${Object.keys(getDraftsMap()).length}`);
     }
     function resetLocalDraftsAndPins() {
-      if (!confirm('Сбросить все локальные черновики и закреплённые чаты?')) return;
-      localStorage.removeItem('mg_drafts');
+      if (!confirm('Сбросить закреплённые чаты?')) return;
       localStorage.removeItem('mg_pinned_chats');
-      showToast('Черновики и закрепы сброшены');
+      showToast('Закрепы сброшены');
     }
 
     async function openProfile() {
@@ -5001,6 +5173,7 @@
     }
 
     async function openChat(chatId, title, dmProfile = null, isGroup = true, isSaved = false, isChannel = false, chatRow = {}) {
+      lastOpenedChatItem = { chatId, title, dmProfile, isGroup, isSaved, isChannel, chatRow };
       currentChatId = chatId;
       currentChatMeta = {
         title,
@@ -5029,6 +5202,7 @@
       document.getElementById('room-search-input').value = '';
       document.getElementById('quick-bar').classList.add('hidden');
       document.getElementById('bottom-dock').classList.add('hidden');
+      document.getElementById('music-mini-bar').classList.add('hidden');
 
       document.getElementById('msg-input').value = getDraftsMap()[chatId] || '';
       onMessageInputChange();
