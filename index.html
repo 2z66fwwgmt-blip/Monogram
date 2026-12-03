@@ -305,9 +305,9 @@
     button.star-btn { background: var(--star-gold); color: #111827; }
     #auth-error { color: #f87171; font-size: 13px; text-align: center; }
 
-    #app-screen { display: flex; flex-direction: column; height: 100dvh; max-width: 780px; width: 100%; margin: 0 auto; background: var(--bg-surface); border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); position: relative; }
+    #app-screen { display: flex; flex-direction: column; height: 100dvh; max-width: 780px; width: 100%; margin: 0 auto; background: var(--bg-surface); border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); position: relative; overflow: hidden; }
 
-    .header { background: var(--bg-elevated); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border-subtle); z-index: 10; }
+    .header { background: var(--bg-elevated); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border-subtle); z-index: 10; flex-shrink: 0; }
     .header h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 7px; }
     .header-sub { font-size: 11.5px; color: var(--accent); margin-top: 1px; min-height: 14px; }
 
@@ -342,7 +342,7 @@
 
     #freeze-banner { background: rgba(2, 132, 199, 0.16); border-bottom: 1px solid rgba(59, 158, 255, 0.32); color: var(--text-primary); padding: 8px 14px; font-size: 12px; text-align: center; }
 
-    #stories-strip { display: flex; gap: 12px; padding: 10px 14px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; }
+    #stories-strip { display: flex; gap: 12px; padding: 10px 14px 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; flex-shrink: 0; }
     .story-bubble-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 62px; flex-shrink: 0; cursor: pointer; }
     .story-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #38bdf8, #3b82f6, #a855f7); display: flex; align-items: center; justify-content: center; }
     .story-ring.add-ring { background: var(--bg-input); border: 1.5px dashed var(--border-subtle); }
@@ -350,7 +350,7 @@
     .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
     .story-label { font-size: 11px; color: var(--text-secondary); max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 
-    #chat-list, #contacts-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 176px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
+    #chat-list, #contacts-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 180px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
     .chat-item { padding: 9px 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.12s ease; }
     .chat-item:hover { background: var(--bg-row-hover); }
     .chat-item.pinned-chat { background: rgba(59, 158, 255, 0.06); }
@@ -388,6 +388,7 @@
 
     .tg-menu-group { margin: 6px 14px 0; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
     .tg-menu-btn { width: 100%; background: transparent; color: var(--text-primary); border: none; border-bottom: 1px solid var(--border-subtle); border-radius: 0; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; text-align: left; }
+    body.compact-settings .tg-menu-btn { padding: 10px 14px; font-size: 14px; }
     .tg-menu-btn:last-child { border-bottom: none; }
     .tg-menu-btn:hover { background: var(--bg-row-hover); }
     .tg-menu-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
@@ -416,7 +417,7 @@
     .tg-info-val { font-size: 14.5px; color: var(--text-primary); word-break: break-word; }
     .tg-info-link { color: var(--accent); font-weight: 500; }
 
-    #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 176px; }
+    #settings-subview { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 180px; }
 
     #pin-banner { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
     .pin-left { border-left: 2.5px solid var(--accent); padding-left: 9px; overflow: hidden; }
@@ -429,8 +430,8 @@
 
     #bulk-action-bar { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
 
-    #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
-    #messages { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; display: flex; flex-direction: column; gap: 6px; background-color: var(--bg-canvas); background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px); background-size: 20px 20px; background-position: center; background-repeat: repeat; }
+    #room-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; height: 100%; position: relative; }
+    #messages { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; display: flex; flex-direction: column; gap: 6px; background-color: var(--bg-canvas); background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px); background-size: 20px 20px; background-position: center; background-repeat: repeat; }
 
     .system-msg { align-self: center; background: rgba(0, 0, 0, 0.28); color: #e2e8f0; font-size: 12px; padding: 4px 12px; border-radius: 999px; max-width: 90%; text-align: center; margin: 4px 0; }
     body.theme-light .system-msg { background: rgba(15, 23, 42, 0.08); color: #334155; }
@@ -488,7 +489,7 @@
 
     #char-counter-bar { background: var(--tg-elevated); padding: 3px 14px 0; font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between; }
 
-    .input-bar { display: flex; gap: 6px; padding: 8px 10px 10px; background: var(--tg-elevated); backdrop-filter: blur(18px); align-items: center; border-top: 1px solid var(--border-subtle); }
+    .input-bar { display: flex; gap: 6px; padding: 8px 10px 10px; background: var(--tg-elevated); backdrop-filter: blur(18px); align-items: center; border-top: 1px solid var(--border-subtle); flex-shrink: 0; }
     .input-bar input[type="text"] { flex: 1; border-radius: 999px; padding: 10px 14px; font-size: 15px; }
     .round-btn { border-radius: 50%; width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
     .round-btn.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); }
@@ -496,7 +497,7 @@
 
     @keyframes pulseRec { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 
-    #profile-view, #peer-view, #admin-view, #contacts-view { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 176px; }
+    #profile-view, #peer-view, #admin-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 180px; }
 
     .profile-card { margin: 12px 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); }
@@ -589,7 +590,7 @@
     <div id="freeze-banner" class="hidden"></div>
 
     <!-- Список чатов -->
-    <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
+    <div id="list-view" style="display:flex; flex-direction:column; height:100%; min-height:0;">
       <div class="header">
         <button class="icon-btn ghost" style="padding-left:0;" onclick="markAllChatsRead()">✓ Проч.</button>
         <h3><span id="net-dot" class="net-dot" title="Статус сети" onclick="showToast(navigator.onLine ? '🟢 Сеть онлайн' : '🔴 Нет сети')"></span>Чаты</h3>
@@ -629,7 +630,7 @@
     </div>
 
     <!-- Вкладка Контакты -->
-    <div id="contacts-view" class="hidden">
+    <div id="contacts-view" class="hidden" style="display:flex; flex-direction:column; height:100%; min-height:0;">
       <div class="header">
         <h3>Контакты</h3>
         <div style="display:flex; gap:6px; align-items:center;">
@@ -906,6 +907,7 @@
       <div class="header">
         <h3>Настройки</h3>
         <div style="display:flex; gap:6px; align-items:center;">
+          <button class="icon-btn" onclick="document.getElementById('profile-view').scrollTo({top:9999, behavior:'smooth'})" title="Вниз меню">↓</button>
           <button class="icon-btn" onclick="showProfileSummaryToast()">📊 Сводка</button>
           <button class="icon-btn red" onclick="signOut()">Выйти</button>
         </div>
@@ -987,10 +989,11 @@
 
       <!-- Раздел Музыка -->
       <div id="sec-music" class="profile-card hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
           <strong>🎵 Плейлист MiniGram</strong>
           <div style="display:flex; gap:6px;">
             <button type="button" class="icon-btn" id="music-tempo-btn" onclick="toggleMusicTempo()">Темп: Спокойный</button>
+            <button type="button" class="icon-btn" id="music-sleep-btn" onclick="cycleMusicSleepTimer()">Таймер: Выкл</button>
             <button type="button" class="icon-btn" onclick="copyActiveTrackName()">Копировать</button>
           </div>
         </div>
@@ -1010,6 +1013,7 @@
         <div class="avatar-actions">
           <button type="button" class="secondary" onclick="document.getElementById('avatar-file-input').click()">Изменить фотографию</button>
           <button type="button" class="secondary" onclick="removeAvatar()">Убрать фото</button>
+          <button type="button" class="secondary" onclick="copyMyUsernameQuick()">📋 Копировать @юз</button>
         </div>
 
         <div>
@@ -1084,6 +1088,11 @@
           <div class="tg-menu-btn" onclick="toggleDockFloatingMode()">
             <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b82f6;">🎈</span><span>Плавающий нижний док</span></span>
             <div id="sw-dock-float" class="ios-switch on"></div>
+          </div>
+
+          <div class="tg-menu-btn" onclick="toggleCompactSettingsMenu()">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#14b8a6;">📏</span><span>Компактные пункты меню</span></span>
+            <div id="sw-compact-menu" class="ios-switch"></div>
           </div>
 
           <div class="tg-menu-btn" style="cursor:default;">
@@ -1453,7 +1462,10 @@
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>🏷️ Биржа юзов (@username за ⭐)</strong>
-            <span id="market-count-badge" class="stars-pill">0 лотов</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span id="market-count-badge" class="stars-pill">0 лотов</span>
+              <button type="button" class="icon-btn" onclick="document.getElementById('market-search-input')?.focus()">Поиск</button>
+            </div>
           </div>
           <div class="admin-row" style="margin-top:6px;">
             <input id="market-sell-price" type="number" min="10" placeholder="Цена вашего юза в ⭐" style="flex:1;" />
@@ -1862,6 +1874,7 @@
       { title: 'Midnight Synth — Neon Wave', notes: [220.0, 277.18, 329.63, 440.0] },
       { title: 'Morning Breeze — Acoustic', notes: [293.66, 369.99, 440.0, 587.33] }
     ];
+    const SLEEP_STEPS = [0, 15, 30];
     const GIFTS_CATALOG = [
       { emoji: '🌹', name: 'Роза', price: 15 },
       { emoji: '🌷', name: 'Тюльпан', price: 20 },
@@ -1946,7 +1959,40 @@
     let musicPlaying = false;
     let musicFastTempo = false;
     let musicBarCollapsed = false;
+    let musicSleepIdx = 0;
+    let musicSleepTimeout = null;
     let musicTimer = null;
+
+    function cycleMusicSleepTimer() {
+      musicSleepIdx = (musicSleepIdx + 1) % SLEEP_STEPS.length;
+      const mins = SLEEP_STEPS[musicSleepIdx];
+      const btn = document.getElementById('music-sleep-btn');
+      if (btn) btn.textContent = mins > 0 ? `Таймер: ${mins}м` : 'Таймер: Выкл';
+      clearTimeout(musicSleepTimeout);
+      if (mins > 0) {
+        musicSleepTimeout = setTimeout(() => {
+          if (musicPlaying) toggleMusicPlayback();
+          showToast('Таймер сна: музыка остановлена');
+        }, mins * 60 * 1000);
+        showToast(`Таймер сна на ${mins} мин`);
+      } else {
+        showToast('Таймер сна выключен');
+      }
+    }
+
+    function toggleCompactSettingsMenu() {
+      const next = !document.body.classList.contains('compact-settings');
+      document.body.classList.toggle('compact-settings', next);
+      localStorage.setItem('mg_compact_settings', next ? '1' : '0');
+      document.getElementById('sw-compact-menu')?.classList.toggle('on', next);
+      showToast(next ? 'Компактное меню: Вкл' : 'Компактное меню: Выкл');
+    }
+
+    async function copyMyUsernameQuick() {
+      const nick = getMyProfile()?.username || currentUser?.email?.split('@')[0] || 'user';
+      try { await navigator.clipboard.writeText('@' + nick); showToast(`Скопировано @${nick}`); }
+      catch { showToast('@' + nick); }
+    }
 
     function setMusicBarHidden(hide) {
       musicBarCollapsed = Boolean(hide);
@@ -2157,6 +2203,8 @@
       document.body.classList.toggle('no-ui-animations', !animUi);
       const isFlatDock = localStorage.getItem('mg_dock_flat') === '1';
       document.body.classList.toggle('dock-flat', isFlatDock);
+      const isCompactSet = localStorage.getItem('mg_compact_settings') === '1';
+      document.body.classList.toggle('compact-settings', isCompactSet);
 
       const badgeCountEl = document.getElementById('dock-chats-count');
       if (badgeCountEl && !getBoolPref('mg_pref_badge_msgs', true)) {
@@ -2177,6 +2225,7 @@
         if (el) el.classList.toggle('on', Boolean(isOn));
       };
       setSw('sw-dock-float', localStorage.getItem('mg_dock_flat') !== '1');
+      setSw('sw-compact-menu', localStorage.getItem('mg_compact_settings') === '1');
       setSw('sw-sound', isSoundEnabled());
       setSw('sw-vibrate', getBoolPref('mg_pref_vibrate', false));
       setSw('sw-preview-text', getBoolPref('mg_pref_preview_text', true));
@@ -3123,6 +3172,7 @@
 
     function filterRoomMessages() {
       const q = (document.getElementById('room-search-input')?.value || '').trim().toLowerCase();
+      let firstMatchEl = null;
       Object.values(messagesCache).forEach(msg => {
         const el = document.getElementById('wrap-' + msg.id);
         if (!el) return;
@@ -3137,11 +3187,13 @@
         if (matchType && matchQuery) {
           el.classList.remove('hidden');
           el.classList.toggle('msg-highlight', Boolean(q));
+          if (q && !firstMatchEl) firstMatchEl = el;
         } else {
           el.classList.add('hidden');
           el.classList.remove('msg-highlight');
         }
       });
+      if (firstMatchEl) firstMatchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     async function sendSticker(emoji) {
