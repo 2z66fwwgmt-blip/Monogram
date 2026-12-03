@@ -13,33 +13,34 @@
     :root {
       --bg-canvas: #07090f;
       --bg-surface: #0c1018;
-      --bg-elevated: rgba(18, 23, 35, 0.78);
-      --bg-card: rgba(21, 27, 41, 0.84);
-      --bg-input: rgba(31, 39, 58, 0.85);
+      --bg-elevated: rgba(18, 24, 37, 0.82);
+      --bg-card: rgba(22, 29, 44, 0.9);
+      --bg-input: rgba(31, 40, 60, 0.88);
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-focus: rgba(96, 165, 250, 0.85);
-      --shine-top: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --shine-top: inset 0 1px 0 rgba(255, 255, 255, 0.11);
       --accent: #3b82f6;
       --accent-grad: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
       --mine-grad: linear-gradient(135deg, #2563eb 0%, #6366f1 100%);
-      --other-bg: rgba(26, 33, 49, 0.92);
+      --other-bg: rgba(26, 34, 52, 0.94);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
       --danger: #ef4444;
       --success: #22c55e;
       --star-gold: #fbbf24;
-      --av-radius: 20px;
+      --av-radius: 18px;
+      --card-radius: 24px;
       --ease-spring: cubic-bezier(0.2, 0.9, 0.3, 1);
     }
 
     body.theme-light {
-      --bg-canvas: #eef2f8;
+      --bg-canvas: #edf2f7;
       --bg-surface: #f5f7fb;
-      --bg-elevated: rgba(255, 255, 255, 0.82);
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --bg-input: rgba(235, 240, 248, 0.95);
+      --bg-elevated: rgba(255, 255, 255, 0.86);
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-input: rgba(235, 240, 248, 0.96);
       --border-subtle: rgba(15, 23, 42, 0.08);
-      --border-focus: rgba(37, 99, 235, 0.7);
+      --border-focus: rgba(37, 99, 235, 0.72);
       --shine-top: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --mine-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
       --other-bg: #ffffff;
@@ -47,11 +48,22 @@
       --text-secondary: #64748b;
     }
 
+    body.theme-emerald {
+      --bg-canvas: #05100e;
+      --bg-surface: #081714;
+      --bg-elevated: rgba(11, 29, 25, 0.85);
+      --bg-card: rgba(15, 38, 33, 0.9);
+      --bg-input: rgba(21, 52, 45, 0.9);
+      --accent: #10b981;
+      --accent-grad: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      --mine-grad: linear-gradient(135deg, #059669 0%, #0891b2 100%);
+    }
+
     body.theme-amoled {
       --bg-canvas: #000000;
       --bg-surface: #030407;
-      --bg-elevated: rgba(10, 12, 18, 0.88);
-      --bg-card: rgba(13, 16, 24, 0.92);
+      --bg-elevated: rgba(10, 12, 18, 0.9);
+      --bg-card: rgba(13, 16, 24, 0.94);
       --bg-input: #141824;
       --other-bg: #10131d;
     }
@@ -59,9 +71,9 @@
     body.theme-aurora {
       --bg-canvas: #050b14;
       --bg-surface: #091220;
-      --bg-elevated: rgba(12, 24, 42, 0.84);
-      --bg-card: rgba(16, 30, 52, 0.88);
-      --bg-input: rgba(23, 42, 71, 0.88);
+      --bg-elevated: rgba(12, 24, 42, 0.86);
+      --bg-card: rgba(16, 30, 52, 0.9);
+      --bg-input: rgba(23, 42, 71, 0.9);
       --accent-grad: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
       --mine-grad: linear-gradient(135deg, #0284c7 0%, #7c3aed 100%);
     }
@@ -69,21 +81,27 @@
     body.theme-velvet {
       --bg-canvas: #100714;
       --bg-surface: #170a1d;
-      --bg-elevated: rgba(29, 14, 36, 0.84);
-      --bg-card: rgba(37, 18, 46, 0.88);
-      --bg-input: rgba(49, 24, 61, 0.88);
+      --bg-elevated: rgba(29, 14, 36, 0.86);
+      --bg-card: rgba(37, 18, 46, 0.9);
+      --bg-input: rgba(49, 24, 61, 0.9);
       --accent-grad: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
       --mine-grad: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
     }
 
-    body.av-circle { --av-radius: 50%; }
-    body.av-squircle { --av-radius: 20px; }
-    body.av-oval { --av-radius: 28px; }
+    body.rad-soft { --card-radius: 28px; }
+    body.rad-sharp { --card-radius: 15px; }
 
-    body.font-mono { --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    body.av-circle { --av-radius: 50%; }
+    body.av-squircle { --av-radius: 18px; }
+    body.av-oval { --av-radius: 26px; }
+
+    /* Чистый шрифт по умолчанию — без моноширинного */
+    body.font-system { --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif; }
     body.font-rounded { --font-main: "SF Pro Rounded", "Nunito", -apple-system, BlinkMacSystemFont, sans-serif; }
+    body.font-mono { --font-main: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
     body, input, textarea, select, button {
-      font-family: var(--font-main, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif);
+      font-family: var(--font-main, -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif);
     }
 
     body.msg-sm .msg { font-size: 14px; }
@@ -107,9 +125,8 @@
 
     body {
       background:
-        radial-gradient(circle at 10% 8%, rgba(59, 130, 246, 0.18), transparent 38%),
-        radial-gradient(circle at 90% 15%, rgba(168, 85, 247, 0.16), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.12), transparent 45%),
+        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.16), transparent 40%),
+        radial-gradient(circle at 88% 14%, rgba(139, 92, 246, 0.15), transparent 42%),
         var(--bg-canvas);
       color: var(--text-primary);
       height: 100dvh;
@@ -127,7 +144,6 @@
       transform: translateX(-50%);
       background: var(--bg-elevated);
       backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top), 0 14px 32px rgba(0, 0, 0, 0.45);
       color: var(--text-primary);
@@ -167,7 +183,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.55);
-      border-radius: 28px;
+      border-radius: var(--card-radius);
       padding: 24px;
       display: flex;
       flex-direction: column;
@@ -195,9 +211,8 @@
       max-width: 384px;
       background: var(--bg-elevated);
       backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
       padding: 30px 24px;
-      border-radius: 30px;
+      border-radius: var(--card-radius);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top), 0 24px 64px rgba(0, 0, 0, 0.55);
       display: flex;
@@ -226,11 +241,11 @@
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
       padding: 12px 14px;
-      border-radius: 16px;
-      font-size: 15px;
+      border-radius: 15px;
+      font-size: 14.5px;
       outline: none;
       width: 100%;
-      transition: border-color 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-spring), background 0.18s var(--ease-spring);
+      transition: border-color 0.18s var(--ease-spring), box-shadow 0.18s var(--ease-spring);
     }
 
     input:focus, textarea:focus, select:focus {
@@ -245,15 +260,15 @@
       color: #fff;
       border: none;
       padding: 12px 16px;
-      border-radius: 16px;
-      font-size: 15px;
+      border-radius: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.14s var(--ease-spring), opacity 0.15s, box-shadow 0.18s var(--ease-spring);
-      box-shadow: var(--shine-top), 0 8px 20px rgba(37, 99, 235, 0.25);
+      box-shadow: var(--shine-top), 0 8px 20px rgba(37, 99, 235, 0.24);
     }
 
-    button:hover { transform: translateY(-1px); box-shadow: var(--shine-top), 0 10px 24px rgba(59, 130, 246, 0.34); }
+    button:hover { transform: translateY(-1px); }
     button:active { transform: scale(0.97); opacity: 0.92; }
     button.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); box-shadow: var(--shine-top); }
     button.danger { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); box-shadow: 0 8px 20px rgba(239, 68, 68, 0.26); }
@@ -279,19 +294,18 @@
     .header {
       background: var(--bg-elevated);
       backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      padding: 12px 16px;
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       border-bottom: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top);
       z-index: 10;
     }
 
     .header h3 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.35px;
       white-space: nowrap;
@@ -299,15 +313,15 @@
       text-overflow: ellipsis;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
-    .header-sub { font-size: 11px; color: var(--accent); font-weight: 600; margin-top: 1px; min-height: 14px; }
+    .header-sub { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 1px; min-height: 14px; }
 
     .net-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 10px rgba(34, 197, 94, 0.75); flex-shrink: 0; }
     .net-dot.offline { background: var(--danger); box-shadow: 0 0 10px rgba(239, 68, 68, 0.75); }
 
-    .stars-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.36); color: #eab308; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .stars-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(251, 191, 36, 0.16); border: 1px solid rgba(251, 191, 36, 0.36); color: #eab308; padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
     body:not(.theme-light) .stars-pill { color: #fde047; }
 
     .rating-pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.35); color: #2563eb; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -320,19 +334,19 @@
     .gifts-count-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.35); color: #db2777; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
     body:not(.theme-light) .gifts-count-pill { color: #f9a8d4; }
 
-    .compose-circle-btn { width: 38px; height: 38px; border-radius: 14px; padding: 0; background: var(--accent-grad); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35); flex-shrink: 0; }
+    .compose-circle-btn { width: 38px; height: 38px; border-radius: 13px; padding: 0; background: var(--accent-grad); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35); flex-shrink: 0; }
     .icon-btn { background: var(--bg-input); border: 1px solid var(--border-subtle); padding: 7px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; box-shadow: none; }
     .icon-btn.ghost { background: none; border: none; padding: 6px 7px; font-size: 15px; color: var(--text-secondary); box-shadow: none; }
-    .icon-btn.ghost:hover { color: var(--text-primary); transform: none; box-shadow: none; }
+    .icon-btn.ghost:hover { color: var(--text-primary); transform: none; }
     .icon-btn.red { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.28); color: #ef4444; }
     body:not(.theme-light) .icon-btn.red { color: #fca5a5; }
 
     .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-grad); color: #fff; font-size: 10px; font-weight: 800; flex-shrink: 0; }
     .verified-badge.gold { background: linear-gradient(135deg, #fde047 0%, #eab308 100%); color: #0f172a; }
     .verified-badge.lg { width: 20px; height: 20px; font-size: 12px; }
-    .name-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .name-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .role-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); white-space: nowrap; }
+    .role-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); white-space: nowrap; }
     .role-tag.blogger { background: rgba(236, 72, 153, 0.16); border-color: rgba(236, 72, 153, 0.42); color: #db2777; }
     body:not(.theme-light) .role-tag.blogger { color: #f9a8d4; }
     .role-tag.dev { background: rgba(59, 130, 246, 0.16); border-color: rgba(59, 130, 246, 0.45); color: #2563eb; }
@@ -345,14 +359,14 @@
     body:not(.theme-light) .role-tag.legend { color: #6ee7b7; }
 
     .admin-crown-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.14)); border: 1px solid rgba(251, 191, 36, 0.55); color: #d97706; white-space: nowrap; }
-    body:not(.theme-light) .admin-crown-badge { color: #fde047; box-shadow: 0 0 12px rgba(251, 191, 36, 0.22); }
+    body:not(.theme-light) .admin-crown-badge { color: #fde047; }
     .admin-crown-badge.super { background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(59, 130, 246, 0.2)); border-color: rgba(168, 85, 247, 0.6); color: #7c3aed; }
-    body:not(.theme-light) .admin-crown-badge.super { color: #f3e8ff; box-shadow: 0 0 14px rgba(168, 85, 247, 0.28); }
+    body:not(.theme-light) .admin-crown-badge.super { color: #f3e8ff; }
     .avatar.admin-ring { box-shadow: 0 0 0 2.5px #fbbf24, 0 0 16px rgba(251, 191, 36, 0.5); }
     .msg-author .admin-name-highlight { color: #f59e0b; font-weight: 700; }
 
-    .mood-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--bg-input); color: var(--text-secondary); font-weight: 500; }
-    .status-pill { font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 700; text-transform: uppercase; }
+    .mood-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--bg-input); color: var(--text-secondary); font-weight: 600; }
+    .status-pill { font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: 700; text-transform: uppercase; }
     .status-pill.frozen { background: rgba(59, 130, 246, 0.16); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.35); }
     body:not(.theme-light) .status-pill.frozen { color: #93c5fd; }
     .status-pill.banned { background: rgba(239, 68, 68, 0.16); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.35); }
@@ -365,9 +379,9 @@
     #stories-strip { display: flex; gap: 12px; padding: 12px 14px 4px; overflow-x: auto; background: var(--bg-surface); }
     .story-bubble-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 64px; flex-shrink: 0; cursor: pointer; transition: transform 0.15s var(--ease-spring); }
     .story-bubble-item:active { transform: scale(0.94); }
-    .story-ring { width: 58px; height: 58px; border-radius: 22px; padding: 2.5px; background: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(139, 92, 246, 0.24); }
+    .story-ring { width: 58px; height: 58px; border-radius: 21px; padding: 2.5px; background: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(139, 92, 246, 0.22); }
     .story-ring.add-ring { background: var(--bg-input); border: 1.5px dashed rgba(59, 130, 246, 0.65); box-shadow: none; }
-    .story-ring-inner { width: 100%; height: 100%; border-radius: 19px; background: var(--bg-card); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 18px; font-weight: 700; }
+    .story-ring-inner { width: 100%; height: 100%; border-radius: 18px; background: var(--bg-card); display: flex; align-items: center; justify-content: center; overflow: hidden; font-size: 18px; font-weight: 700; }
     .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
     .story-label { font-size: 11px; color: var(--text-secondary); max-width: 66px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; font-weight: 500; }
 
@@ -379,14 +393,14 @@
     .tab-pill.active { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28); }
 
     #chat-list, #contacts-list { flex: 1; overflow-y: auto; padding: 6px 0 94px; }
-    .chat-item { margin: 3px 10px; padding: 10px 12px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.15s var(--ease-spring), transform 0.12s var(--ease-spring); }
+    .chat-item { margin: 3px 10px; padding: 10px 12px; border-radius: 18px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.15s var(--ease-spring), transform 0.12s var(--ease-spring); }
     .chat-item:hover { background: rgba(148, 163, 184, 0.08); }
     .chat-item:active { transform: scale(0.99); }
     .chat-item.pinned-chat { background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.18); }
     .chat-item.important-chat { box-shadow: inset 3px 0 0 var(--star-gold); }
 
     .avatar-wrap { position: relative; flex-shrink: 0; }
-    .avatar { width: 52px; height: 52px; border-radius: var(--av-radius); background: var(--accent-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24); }
+    .avatar { width: 52px; height: 52px; border-radius: var(--av-radius); background: var(--accent-grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; overflow: hidden; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22); }
     .avatar.frame-neon { box-shadow: 0 0 0 2.5px #38bdf8, 0 0 14px rgba(56, 189, 248, 0.65); }
     .avatar.frame-emerald { box-shadow: 0 0 0 2.5px #10b981, 0 0 14px rgba(16, 185, 129, 0.65); }
     .avatar.frame-gold { box-shadow: 0 0 0 2.5px #fbbf24, 0 0 16px rgba(251, 191, 36, 0.72); }
@@ -403,12 +417,9 @@
     .chat-body { min-width: 0; flex: 1; }
     .chat-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
     .draft-label { color: #ef4444; font-weight: 700; }
-    .chat-time { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; }
+    .chat-time { font-size: 11px; color: var(--text-secondary); flex-shrink: 0; font-weight: 500; }
     .unread-pill { background: var(--accent-grad); color: #fff; font-size: 11px; font-weight: 700; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
 
-    .chat-pin-btn { background: none; border: none; padding: 2px 4px; font-size: 12px; color: var(--text-secondary); opacity: 0.7; box-shadow: none; }
-    .chat-pin-btn:hover { transform: none; box-shadow: none; }
-    .chat-pin-btn.active { color: var(--accent); opacity: 1; }
     .read-check { font-size: 11px; letter-spacing: -1px; color: rgba(255,255,255,0.7); }
     .read-check.seen { color: #38bdf8; font-weight: 700; }
 
@@ -421,10 +432,9 @@
       max-width: 470px;
       background: var(--bg-elevated);
       backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top), 0 16px 40px rgba(0, 0, 0, 0.36);
-      border-radius: 24px;
+      border-radius: 22px;
       padding: 6px 8px;
       display: flex;
       justify-content: space-around;
@@ -434,8 +444,8 @@
     #bottom-dock.dock-solid { background: var(--bg-card); backdrop-filter: none; }
     #bottom-dock.dock-accent { border-color: rgba(59, 130, 246, 0.45); box-shadow: var(--shine-top), 0 14px 36px rgba(59, 130, 246, 0.25); }
 
-    .dock-item { background: none; border: none; padding: 6px 8px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; box-shadow: none; }
-    .dock-item:hover { transform: none; box-shadow: none; color: var(--text-primary); }
+    .dock-item { background: none; border: none; padding: 6px 8px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; box-shadow: none; }
+    .dock-item:hover { transform: none; color: var(--text-primary); }
     .dock-item.active { background: rgba(59, 130, 246, 0.16); color: var(--accent); }
     .dock-icon { font-size: 18px; line-height: 1; }
     .dock-count { position: absolute; top: 1px; right: 12%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
@@ -447,6 +457,7 @@
 
     #room-search-bar { background: var(--bg-elevated); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
     .msg-highlight .msg { outline: 2px solid #fbbf24; }
+    mark.search-hit { background: rgba(250, 204, 21, 0.35); color: inherit; border-radius: 4px; padding: 0 2px; }
 
     #bulk-action-bar { background: var(--bg-elevated); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
 
@@ -478,7 +489,6 @@
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
     .msg-wrap.selected-msg .msg { outline: 2.5px solid #38bdf8; }
 
-    /* Чистый пузырь сообщения без мусора снизу */
     .msg {
       padding: 10px 14px;
       border-radius: 20px;
@@ -504,13 +514,11 @@
     .msg-sticker { font-size: 48px; line-height: 1.1; padding: 2px 4px; }
     .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 5px; font-size: 10.5px; opacity: 0.72; margin-top: 3px; }
 
-    /* Только поставленные реакции-пилюли под пузырём */
     .active-reactions-row { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
     .reaction-pill { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 999px; padding: 2px 8px; font-size: 11.5px; cursor: pointer; font-weight: 600; }
     .reaction-pill.active { background: rgba(59, 130, 246, 0.2); border-color: var(--accent); color: var(--accent); }
 
-    /* Всплывающее меню действий по тапу на сообщение */
-    #msg-action-sheet {
+    #msg-action-sheet, #chat-quick-sheet {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.55);
@@ -527,7 +535,7 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.5);
-      border-radius: 26px;
+      border-radius: var(--card-radius);
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -540,7 +548,7 @@
     }
     .sheet-emoji-bar { display: flex; justify-content: space-around; background: var(--bg-input); padding: 8px; border-radius: 18px; }
     .sheet-emoji-btn { font-size: 22px; background: none; border: none; padding: 4px 8px; border-radius: 12px; box-shadow: none; }
-    .sheet-emoji-btn:hover { background: rgba(255, 255, 255, 0.08); transform: scale(1.12); box-shadow: none; }
+    .sheet-emoji-btn:hover { background: rgba(255, 255, 255, 0.08); transform: scale(1.12); }
     .sheet-actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     .poll-box { min-width: 224px; display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
@@ -556,7 +564,7 @@
     .spoiler.revealed { background: rgba(255, 255, 255, 0.14); color: inherit; user-select: text; }
 
     #scroll-nav-group { position: absolute; right: 16px; bottom: 88px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
-    .nav-fab { width: 38px; height: 38px; border-radius: 14px; background: var(--bg-elevated); backdrop-filter: blur(16px); border: 1px solid var(--border-subtle); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: var(--shine-top), 0 8px 20px rgba(0, 0, 0, 0.28); padding: 0; }
+    .nav-fab { width: 38px; height: 38px; border-radius: 13px; background: var(--bg-elevated); backdrop-filter: blur(16px); border: 1px solid var(--border-subtle); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: var(--shine-top), 0 8px 20px rgba(0, 0, 0, 0.28); padding: 0; }
 
     #quick-bar { display: flex; gap: 6px; padding: 8px 12px 4px; background: var(--bg-elevated); backdrop-filter: blur(20px); overflow-x: auto; align-items: center; }
     .quick-chip { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 5px 11px; border-radius: 12px; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; }
@@ -578,9 +586,9 @@
 
     #char-counter-bar { background: var(--bg-elevated); padding: 3px 14px 0; font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between; }
 
-    .input-bar { display: flex; gap: 6px; padding: 8px 10px 12px; background: var(--bg-elevated); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); align-items: center; border-top: 1px solid var(--border-subtle); }
+    .input-bar { display: flex; gap: 6px; padding: 8px 10px 12px; background: var(--bg-elevated); backdrop-filter: blur(24px); align-items: center; border-top: 1px solid var(--border-subtle); }
     .input-bar input[type="text"] { flex: 1; border-radius: 18px; padding: 10px 14px; font-size: 15px; }
-    .round-btn { border-radius: 14px; width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+    .round-btn { border-radius: 13px; width: 38px; height: 38px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
     .round-btn.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); box-shadow: none; }
     .round-btn.recording { background: var(--danger); animation: pulseRec 1s infinite; }
 
@@ -594,17 +602,17 @@
       backdrop-filter: blur(20px);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--shine-top), 0 12px 30px rgba(0, 0, 0, 0.22);
-      border-radius: 26px;
+      border-radius: var(--card-radius);
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); box-shadow: var(--shine-top), 0 12px 32px rgba(168, 85, 247, 0.16); }
-    .profile-card.accent-pink { border-color: rgba(236, 72, 153, 0.45); box-shadow: var(--shine-top), 0 12px 32px rgba(236, 72, 153, 0.16); }
-    .profile-card.accent-emerald { border-color: rgba(16, 185, 129, 0.45); box-shadow: var(--shine-top), 0 12px 32px rgba(16, 185, 129, 0.16); }
-    .profile-card.accent-gold { border-color: rgba(251, 191, 36, 0.5); box-shadow: var(--shine-top), 0 12px 32px rgba(251, 191, 36, 0.16); }
+    .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); }
+    .profile-card.accent-pink { border-color: rgba(236, 72, 153, 0.45); }
+    .profile-card.accent-emerald { border-color: rgba(16, 185, 129, 0.45); }
+    .profile-card.accent-gold { border-color: rgba(251, 191, 36, 0.5); }
 
     .profile-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
     .profile-nick { font-size: 21px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
@@ -626,8 +634,7 @@
     .gifts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 6px; }
     .gifts-grid.compact-strip { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; }
     .gifts-grid.compact-strip .gift-item { min-width: 88px; flex-shrink: 0; }
-    .gift-item { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 11px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; transition: transform 0.14s var(--ease-spring); }
-    .gift-item:hover { transform: translateY(-2px); }
+    .gift-item { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 11px 6px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
     .gift-item.pinned-gift { border-color: var(--star-gold); box-shadow: 0 0 14px rgba(251, 191, 36, 0.25); }
     .gift-emoji { font-size: 25px; line-height: 1.1; }
     .gift-name { font-size: 11px; font-weight: 700; color: var(--text-primary); }
@@ -644,7 +651,7 @@
       z-index: 60;
       padding: 16px;
     }
-    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.5); border-radius: 28px; width: 100%; max-width: 396px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden; animation: sheetUp 0.2s var(--ease-spring); }
+    .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: var(--shine-top), 0 24px 60px rgba(0, 0, 0, 0.5); border-radius: var(--card-radius); width: 100%; max-width: 396px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden; animation: sheetUp 0.2s var(--ease-spring); }
     .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .modal-list { overflow-y: auto; }
     .gift-picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px 16px 6px; max-height: 46dvh; overflow-y: auto; }
@@ -670,7 +677,7 @@
     .tag-minus { background: rgba(239, 68, 68, 0.16); color: #ef4444; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 6px; }
   </style>
 </head>
-<body>
+<body class="font-system">
 
   <div id="toast-banner" class="hidden"></div>
 
@@ -710,12 +717,8 @@
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
         <h3><span id="net-dot" class="net-dot" title="Статус сети"></span>Чаты</h3>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <select id="chat-sort-select" onchange="renderChatList()" style="width:auto; padding:6px 10px; font-size:11.5px; border-radius:999px;">
-            <option value="default">По умолч.</option>
-            <option value="unread">Непрочитанные</option>
-            <option value="alpha">А–Я</option>
-          </select>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button class="icon-btn" onclick="markAllChatsRead()">✓ Все проч.</button>
           <span id="header-stars-pill" class="stars-pill" onclick="switchDockTab('settings')">⭐ 0</span>
           <button class="compose-circle-btn" onclick="openNewChatSheet()" title="Новый чат или канал">✎</button>
         </div>
@@ -725,13 +728,22 @@
 
       <div class="search-wrap">
         <input id="chat-search" class="search-input" type="text" placeholder="🔍 Поиск по чатам и каналам" oninput="renderChatList()" />
+        <select id="chat-sort-select" onchange="renderChatList()" style="width:auto; padding:0 12px; font-size:12.5px; border-radius:16px;">
+          <option value="default">По умолч.</option>
+          <option value="unread">Непрочитанные</option>
+          <option value="alpha">А–Я</option>
+          <option value="channels_first">Сначала каналы</option>
+        </select>
       </div>
+
       <div class="tabs-row" id="chat-tabs-row">
         <div class="tab-pill active" data-filter="all" onclick="setChatFilter('all', this)">Все</div>
         <div class="tab-pill" data-filter="direct" onclick="setChatFilter('direct', this)">Личные</div>
         <div class="tab-pill" data-filter="group" onclick="setChatFilter('group', this)">Группы</div>
         <div class="tab-pill" data-filter="channel" onclick="setChatFilter('channel', this)">Каналы</div>
-        <div class="tab-pill" data-filter="pinned" onclick="setChatFilter('pinned', this)">Закреплённые</div>
+        <div class="tab-pill" data-filter="unread_only" onclick="setChatFilter('unread_only', this)">Непрочит.</div>
+        <div class="tab-pill" data-filter="important_only" onclick="setChatFilter('important_only', this)">Важные</div>
+        <div class="tab-pill" data-filter="pinned" onclick="setChatFilter('pinned', this)">Закреп.</div>
         <div class="tab-pill" data-filter="archive" onclick="setChatFilter('archive', this)">📦 Архив</div>
         <div class="tab-pill" onclick="createCustomFolderPrompt()">+ Папка</div>
       </div>
@@ -836,7 +848,7 @@
 
       <div id="char-counter-bar" class="hidden">
         <span id="char-count-text">0 символов</span>
-        <span>**жирный**, *курсив*, `код`, ||спойлер||</span>
+        <span style="cursor:pointer; color:var(--accent);" onclick="document.getElementById('msg-input').value=''; onMessageInputChange();">Очистить</span>
       </div>
 
       <form class="input-bar" onsubmit="sendMessage(event)">
@@ -854,6 +866,10 @@
       <div class="header">
         <h3>🛡️ Админ-панель</h3>
         <span id="admin-role-indicator" class="admin-crown-badge super">👑 Админ</span>
+      </div>
+
+      <div class="profile-card">
+        <div id="admin-stats-summary" style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px;"></div>
       </div>
 
       <div class="profile-card">
@@ -962,6 +978,11 @@
 
       <div class="profile-card">
         <strong>📢 Объявление в чаты</strong>
+        <div class="mood-presets">
+          <span class="mood-preset-chip" onclick="document.getElementById('admin-broadcast-text').value='Плановые технические работы. Спасибо, что остаётесь в MiniGram!'">Техработы</span>
+          <span class="mood-preset-chip" onclick="document.getElementById('admin-broadcast-text').value='Вышло обновление MiniGram! Проверьте новые темы и функции.'">Обновление</span>
+          <span class="mood-preset-chip" onclick="document.getElementById('admin-broadcast-text').value='Стартовала активность в MiniGram — делитесь постами, опросами и реакциями!'">Активность</span>
+        </div>
         <textarea id="admin-broadcast-text" placeholder="Текст системного объявления во все ваши чаты..."></textarea>
         <button onclick="adminSendBroadcast()">📢 Отправить во все мои чаты</button>
         <div id="admin-broadcast-msg" class="status-msg"></div>
@@ -1011,23 +1032,40 @@
       </div>
 
       <div class="profile-card">
-        <strong>🔖 Запасные юзы аккаунта (до 5)</strong>
+        <strong>🔖 Все мои юзы (основной + запасные)</strong>
+        <div id="all-my-usernames-summary" class="bio-box"></div>
         <div id="extra-usernames-list" style="display:flex; flex-direction:column; gap:8px;"></div>
         <button type="button" class="secondary" onclick="addExtraUsername()">+ Добавить запасной @юз</button>
       </div>
 
       <div class="profile-card">
         <strong>💸 Перевод MiniStars и журнал ⭐</strong>
+        <div class="mood-presets">
+          <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='25'">25 ⭐</span>
+          <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='50'">50 ⭐</span>
+          <span class="mood-preset-chip" onclick="document.getElementById('transfer-stars-amount').value='100'">100 ⭐</span>
+        </div>
         <div class="admin-row">
           <input id="transfer-stars-nick" type="text" placeholder="@юз получателя" style="flex:1;" />
           <input id="transfer-stars-amount" type="number" min="5" placeholder="⭐" style="width:92px;" />
           <button type="button" class="star-btn" onclick="transferStarsToUser()">Отправить</button>
         </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <select id="stars-tx-filter" onchange="renderStarTransactions()" style="width:auto; padding:6px 10px; font-size:12px;">
+            <option value="all">Все операции</option>
+            <option value="spend">Траты</option>
+            <option value="gain">Обмены</option>
+          </select>
+          <button type="button" class="icon-btn red" onclick="clearStarTransactions()">Очистить</button>
+        </div>
         <div id="stars-history-list" style="display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--text-secondary);">Операций пока нет</div>
       </div>
 
       <div class="profile-card">
-        <strong>🏷️ Биржа юзов (@username за ⭐)</strong>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>🏷️ Биржа юзов (@username за ⭐)</strong>
+          <span id="market-count-badge" class="stars-pill">0 лотов</span>
+        </div>
         <div class="admin-row">
           <input id="market-sell-price" type="number" min="10" placeholder="Цена вашего юза в ⭐" style="flex:1;" />
           <button type="button" class="star-btn" onclick="listMyUsernameForSale()">Выставить</button>
@@ -1058,6 +1096,7 @@
             <span id="my-gifts-count-badge" class="gifts-count-pill">🎁 0</span>
           </div>
           <div id="profile-email" class="chat-sub"></div>
+          <div id="profile-days-badge" class="chat-sub"></div>
         </div>
 
         <div id="profile-verify-box" class="verify-status">Верификация не выдана</div>
@@ -1067,44 +1106,53 @@
           <div class="admin-row">
             <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('classic')">🌌 Glass</button>
             <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('light')">☀️ Daylight</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('emerald')">🌿 Emerald</button>
             <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('cyber')">⚡ Aurora</button>
             <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('sunset')">🌸 Velvet</button>
           </div>
         </div>
 
         <div>
-          <span class="field-label">Атмосферная тема и форма аватаров</span>
+          <span class="field-label">Атмосферная тема, форма аватаров и скругление карточек</span>
           <div class="admin-row">
             <select id="edit-theme-select" style="flex:1;" onchange="setAppTheme(this.value)">
               <option value="dark">🌙 Obsidian Glass</option>
               <option value="light">☀️ Daylight Air</option>
+              <option value="emerald">🌿 Emerald Night</option>
               <option value="aurora">🌊 Cyber Aurora</option>
               <option value="velvet">🌸 Sunset Velvet</option>
               <option value="amoled">🖤 AMOLED Void</option>
             </select>
             <select id="edit-avatar-shape" style="flex:1;" onchange="setAvatarShape(this.value)">
-              <option value="squircle">Форма: Скругл. квадрат</option>
-              <option value="circle">Форма: Круг</option>
-              <option value="oval">Форма: Мягкий овал</option>
+              <option value="squircle">Аватар: Скругл. квадрат</option>
+              <option value="circle">Аватар: Круг</option>
+              <option value="oval">Аватар: Мягкий овал</option>
             </select>
           </div>
-        </div>
-
-        <div>
-          <span class="field-label">Стартовый экран и автоблокировка PIN</span>
-          <div class="admin-row">
+          <div class="admin-row" style="margin-top:8px;">
+            <select id="edit-card-radius" style="flex:1;" onchange="setCardRadius(this.value)">
+              <option value="normal">Карточки: Стандарт</option>
+              <option value="soft">Карточки: Мягкие</option>
+              <option value="sharp">Карточки: Строгие</option>
+            </select>
             <select id="edit-start-screen" style="flex:1;">
               <option value="chats">Старт: Чаты</option>
               <option value="contacts">Старт: Контакты</option>
               <option value="saved">Старт: Избранное</option>
             </select>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label">Автоблокировка и PIN-код</span>
+          <div class="admin-row">
             <select id="edit-auto-lock" style="flex:1;">
               <option value="0">Автоблок: Выкл</option>
               <option value="60">Автоблок: 1 мин</option>
               <option value="300">Автоблок: 5 мин</option>
             </select>
+            <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код" style="flex:1;" />
           </div>
-          <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код (оставь пустым для отключения)" style="margin-top:8px;" />
         </div>
 
         <div>
@@ -1144,7 +1192,7 @@
           <span class="field-label">Шрифт, плотность списка и док</span>
           <div class="admin-row">
             <select id="edit-ui-font-style" style="flex:1;" onchange="previewCustomization()">
-              <option value="system">Шрифт: системный</option>
+              <option value="system">Шрифт: современный</option>
               <option value="rounded">Шрифт: округлый</option>
               <option value="mono">Шрифт: моноширинный</option>
             </select>
@@ -1185,6 +1233,12 @@
 
         <div>
           <label class="field-label" for="edit-daily-status">Статус дня</label>
+          <div class="mood-presets">
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На учёбе 📚'">На учёбе</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='В зале 💪'">В зале</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На прогулке 🚶'">На прогулке</span>
+            <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value=''">✕ Очистить</span>
+          </div>
           <input id="edit-daily-status" type="text" placeholder="Короткая мысль или статус на сегодня" />
         </div>
 
@@ -1676,7 +1730,24 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
     }
 
-    /* Контекстное меню сообщения (без визуального шума под пузырями) */
+    /* Скругление карточек и форм */
+    function setCardRadius(mode) {
+      localStorage.setItem('mg_card_radius', mode);
+      document.body.classList.remove('rad-soft', 'rad-sharp');
+      if (mode === 'soft') document.body.classList.add('rad-soft');
+      if (mode === 'sharp') document.body.classList.add('rad-sharp');
+    }
+
+    /* Пометить все чаты прочитанными */
+    async function markAllChatsRead() {
+      for (const item of loadedChatsCache) {
+        await markChatRead(item.chat.id);
+      }
+      await loadChats();
+      showToast('Все чаты отмечены прочитанными ✓');
+    }
+
+    /* Контекстное меню сообщения */
     function openMsgActionSheet(msgId) {
       const msg = messagesCache[msgId];
       if (!msg || msg.is_system) return;
@@ -1686,6 +1757,7 @@
       const stickerMatch = !isPoll && msg.content && msg.content.match(/^\[STICKER:(.+)\]$/);
       const hasText = Boolean(msg.content && !isPoll && !stickerMatch);
       const isBookmarked = getBookmarkedIds().includes(msgId);
+      const hasUrl = hasText && /https?:\/\//i.test(msg.content);
 
       document.getElementById('sheet-emoji-bar').innerHTML = EMOJIS.map(em => `
         <button class="sheet-emoji-btn" onclick="toggleReaction('${msgId}', '${em}'); closeMsgActionSheet();">${em}</button>
@@ -1699,14 +1771,19 @@
         `<button class="secondary" onclick="closeMsgActionSheet(); toggleSelectMessage('${msgId}');">☑️ Выбрать</button>`
       ];
       if (hasText) {
-        actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); copyMessageText('${msgId}', null, false);">📋 Копировать</button>`);
-        actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); copyMessageText('${msgId}', null, true);">❝ Цитата</button>`);
+        actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); copyMessageText('${msgId}', null, 'raw');">📋 Копировать</button>`);
+        actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); copyMessageText('${msgId}', null, 'quote');">❝ Цитата</button>`);
+        actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); copyMessageText('${msgId}', null, 'plain');">📄 Без разметки</button>`);
+        if (hasUrl) {
+          actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); copyMessageText('${msgId}', null, 'url');">🔗 Ссылка</button>`);
+        }
       }
       if (currentChatMeta?.isChannel && currentChatMeta?.commentsEnabled !== false) {
         actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); openCommentsModal('${msgId}');">💬 Комменты</button>`);
       }
       if (isMine && hasText) {
         actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); startEditMessage('${msgId}');">✏️ Изменить</button>`);
+        actions.push(`<button class="secondary" onclick="closeMsgActionSheet(); resendOwnMessage('${msgId}');">↻ Повторить</button>`);
       }
       if (isMine) {
         actions.push(`<button class="danger" onclick="closeMsgActionSheet(); deleteMessage('${msgId}', false);">🗑 Удалить</button>`);
@@ -1719,6 +1796,13 @@
     function closeMsgActionSheet() {
       activeSheetMsgId = null;
       document.getElementById('msg-action-sheet').classList.add('hidden');
+    }
+
+    async function resendOwnMessage(msgId) {
+      const msg = messagesCache[msgId];
+      if (!msg || !currentChatId) return;
+      await db.from('messages').insert({ chat_id: currentChatId, sender_id: currentUser.id, content: msg.content || '', image_url: msg.image_url || null });
+      showToast('Отправлено повторно');
     }
 
     /* Автоблокировка по бездействию */
@@ -1846,6 +1930,7 @@
       closeTrashModal();
       const inp = document.getElementById('msg-input');
       inp.value = item.content;
+      onMessageInputChange();
       inp.focus();
     }
 
@@ -1857,6 +1942,7 @@
       queuedMessages.push({ chatId: currentChatId, content: txt });
       inp.value = '';
       saveDraftForChat(currentChatId, '');
+      onMessageInputChange();
       updateQueueBanner();
       showToast('Добавлено в очередь ⏳');
     }
@@ -1892,8 +1978,8 @@
       if (e) e.stopPropagation();
       const list = getImportantChatIds();
       const idx = list.indexOf(chatId);
-      if (idx >= 0) list.splice(idx, 1);
-      else list.unshift(chatId);
+      if (idx >= 0) { list.splice(idx, 1); showToast('Отметка «Важный» снята'); }
+      else { list.unshift(chatId); showToast('Отмечено как «Важный»'); }
       localStorage.setItem('mg_important_chats', JSON.stringify(list));
       renderChatList();
     }
@@ -1939,22 +2025,29 @@
     }
 
     /* Перевод звёзд и журнал транзакций */
-    function logStarTransaction(text) {
+    function logStarTransaction(text, kind = 'spend') {
       try {
         const list = JSON.parse(localStorage.getItem('mg_star_tx') || '[]');
         const t = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        list.unshift(`[${t}] ${text}`);
-        localStorage.setItem('mg_star_tx', JSON.stringify(list.slice(0, 20)));
+        list.unshift({ text: `[${t}] ${text}`, kind });
+        localStorage.setItem('mg_star_tx', JSON.stringify(list.slice(0, 30)));
         renderStarTransactions();
       } catch {}
     }
     function renderStarTransactions() {
       const box = document.getElementById('stars-history-list');
+      const filter = document.getElementById('stars-tx-filter')?.value || 'all';
       if (!box) return;
       try {
-        const list = JSON.parse(localStorage.getItem('mg_star_tx') || '[]');
-        box.innerHTML = list.length === 0 ? 'Операций пока нет' : list.map(x => `<div>• ${escapeHtml(x)}</div>`).join('');
+        const raw = JSON.parse(localStorage.getItem('mg_star_tx') || '[]');
+        const list = raw.map(x => (typeof x === 'string' ? { text: x, kind: 'spend' } : x)).filter(x => filter === 'all' || x.kind === filter);
+        box.innerHTML = list.length === 0 ? 'Операций пока нет' : list.map(x => `<div>• ${escapeHtml(x.text)}</div>`).join('');
       } catch {}
+    }
+    function clearStarTransactions() {
+      localStorage.removeItem('mg_star_tx');
+      renderStarTransactions();
+      showToast('Журнал звёзд очищен');
     }
     async function transferStarsToUser() {
       const nick = normalizeUsername(document.getElementById('transfer-stars-nick').value);
@@ -1966,7 +2059,7 @@
       if (!(await spendMyStars(amount))) return;
       const targetStars = Number(target.stars ?? 0);
       await db.from('profiles').update({ stars: targetStars + amount }).eq('id', target.id);
-      logStarTransaction(`Перевод -${amount} ⭐ для @${target.username}`);
+      logStarTransaction(`Перевод -${amount} ⭐ для @${target.username}`, 'spend');
       document.getElementById('transfer-stars-nick').value = '';
       document.getElementById('transfer-stars-amount').value = '';
       await openProfile();
@@ -1978,21 +2071,31 @@
       if (preset === 'classic') {
         setAppTheme('dark');
         setAvatarShape('squircle');
+        setCardRadius('normal');
         document.getElementById('edit-bubble-style').value = 'tg';
         document.getElementById('edit-chat-wallpaper').value = 'dots';
       } else if (preset === 'light') {
         setAppTheme('light');
         setAvatarShape('circle');
+        setCardRadius('soft');
         document.getElementById('edit-bubble-style').value = 'soft';
         document.getElementById('edit-chat-wallpaper').value = 'plain';
+      } else if (preset === 'emerald') {
+        setAppTheme('emerald');
+        setAvatarShape('squircle');
+        setCardRadius('soft');
+        document.getElementById('edit-bubble-style').value = 'soft';
+        document.getElementById('edit-chat-wallpaper').value = 'aurora';
       } else if (preset === 'cyber') {
         setAppTheme('aurora');
         setAvatarShape('squircle');
+        setCardRadius('normal');
         document.getElementById('edit-bubble-style').value = 'neon';
         document.getElementById('edit-chat-wallpaper').value = 'cosmos';
       } else if (preset === 'sunset') {
         setAppTheme('velvet');
         setAvatarShape('oval');
+        setCardRadius('soft');
         document.getElementById('edit-bubble-style').value = 'soft';
         document.getElementById('edit-chat-wallpaper').value = 'sunset';
       }
@@ -2056,11 +2159,17 @@
     }
     function renderExtraUsernamesList() {
       const box = document.getElementById('extra-usernames-list');
+      const sum = document.getElementById('all-my-usernames-summary');
+      const mainNick = normalizeUsername(getMyProfile()?.username || currentUser.email.split('@')[0]);
+      const extras = getMyExtraUsernames();
+      if (sum) {
+        const all = ['@' + mainNick, ...extras.map(x => '@' + x)].join(', ');
+        sum.textContent = `Активный: @${mainNick} · Всего юзов: ${1 + extras.length} (${all})`;
+      }
       if (!box) return;
-      const list = getMyExtraUsernames();
-      box.innerHTML = list.length === 0
+      box.innerHTML = extras.length === 0
         ? '<div class="chat-sub">Запасных юзов пока нет</div>'
-        : list.map(nick => `
+        : extras.map(nick => `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:14px;">
             <strong>@${escapeHtml(nick)}</strong>
             <div style="display:flex; gap:6px;">
@@ -2125,7 +2234,7 @@
 
       const note = enable ? `Канал «${found.title}» верифицирован (${badgeType})` : `Верификация снята с канала «${found.title}»`;
       logAdminAction(note);
-      msgEl.style.color = '#4ade80';
+      msgEl.style.color = '#22c55e';
       msgEl.textContent = note;
       await loadChats();
       await renderAdminChannelsQuickList();
@@ -2171,8 +2280,25 @@
         pill.className = 'tab-pill custom-folder-pill' + (chatFilter === 'folder:' + name ? ' active' : '');
         pill.textContent = `📁 ${name}`;
         pill.onclick = () => setChatFilter('folder:' + name, pill);
+        pill.ondblclick = () => manageFolder(name);
         row.insertBefore(pill, addBtn);
       });
+    }
+    function manageFolder(name) {
+      const act = prompt(`Папка «${name}»:\n1 — Переименовать\n2 — Удалить папку`);
+      const folders = getCustomFolders();
+      const idx = folders.indexOf(name);
+      if (idx < 0) return;
+      if (act === '1') {
+        const nextName = (prompt('Новое название:', name) || '').trim();
+        if (nextName) folders[idx] = nextName;
+      } else if (act === '2') {
+        folders.splice(idx, 1);
+        if (chatFilter === 'folder:' + name) chatFilter = 'all';
+      }
+      localStorage.setItem('mg_custom_folders', JSON.stringify(folders));
+      renderFolderTabs();
+      renderChatList();
     }
     function createCustomFolderPrompt() {
       const name = (prompt('Название новой папки (например: Друзья или Работа):') || '').trim();
@@ -2251,11 +2377,13 @@
     /* Биржа юзов */
     async function renderUsernameMarket() {
       const box = document.getElementById('username-market-list');
+      const badge = document.getElementById('market-count-badge');
       if (!box) return;
       const q = normalizeUsername(document.getElementById('market-search-input')?.value || '');
       const sort = document.getElementById('market-sort-select')?.value || 'new';
       const { data } = await db.from('username_listings').select('id, seller_id, username, price, created_at').order('created_at', { ascending: false }).limit(30);
       let rows = (data || []).filter(item => !q || item.username.includes(q));
+      if (badge) badge.textContent = `${rows.length} лотов`;
       if (sort === 'cheap') rows.sort((a, b) => a.price - b.price);
       if (sort === 'expensive') rows.sort((a, b) => b.price - a.price);
 
@@ -2273,9 +2401,10 @@
       }).join('');
     }
     async function listMyUsernameForSale() {
-      const price = Math.max(10, parseInt(document.getElementById('market-sell-price').value, 10) || 0);
       const nick = normalizeUsername(getMyProfile()?.username);
-      if (!nick || price <= 0) { showToast('Укажи цену от 10 ⭐'); return; }
+      const suggested = nick && nick.length <= 5 ? 150 : 50;
+      const price = Math.max(10, parseInt(document.getElementById('market-sell-price').value, 10) || suggested);
+      if (!nick) { showToast('Укажи юз в профиле'); return; }
       const { error } = await db.from('username_listings').upsert({ seller_id: currentUser.id, username: nick, price }, { onConflict: 'username' });
       if (error) { showToast('Ошибка выставления'); return; }
       document.getElementById('market-sell-price').value = '';
@@ -2297,7 +2426,7 @@
       const { error } = await db.from('profiles').update({ username: newUsername }).eq('id', currentUser.id);
       if (error) { showToast('Ошибка покупки юза'); return; }
       await db.from('username_listings').delete().eq('id', listingId);
-      logStarTransaction(`Покупка юза @${newUsername} за -${price} ⭐`);
+      logStarTransaction(`Покупка юза @${newUsername} за -${price} ⭐`, 'spend');
       await loadProfiles();
       renderProfileHeader(profilesCache[currentUser.id]);
       await renderUsernameMarket();
@@ -2332,7 +2461,7 @@
       await loadProfiles();
       const curStars = getMyStars();
       await db.from('profiles').update({ stars: curStars + refund }).eq('id', currentUser.id);
-      logStarTransaction(`Обмен подарка «${gift.gift_name}» (+${refund} ⭐)`);
+      logStarTransaction(`Обмен подарка «${gift.gift_name}» (+${refund} ⭐)`, 'gain');
       await loadProfiles();
       closeGiftDetailModal();
       await openProfile();
@@ -2392,10 +2521,12 @@
       const val = document.getElementById('msg-input').value;
       if (currentChatId) saveDraftForChat(currentChatId, val);
       const bar = document.getElementById('char-counter-bar');
-      if (val.length >= 40) {
+      const txtEl = document.getElementById('char-count-text');
+      if (val.length > 0) {
         bar.classList.remove('hidden');
         const words = val.trim().split(/\s+/).filter(Boolean).length;
-        document.getElementById('char-count-text').textContent = `${val.length} симв. · ${words} сл.`;
+        txtEl.textContent = `${val.length} симв. · ${words} сл.`;
+        txtEl.style.color = val.length > 500 ? '#f87171' : (val.length > 200 ? '#eab308' : 'var(--text-secondary)');
       } else {
         bar.classList.add('hidden');
       }
@@ -2490,6 +2621,7 @@
       const gMode = p.gifts_view_mode || 'grid';
 
       setAvatarShape(localStorage.getItem('mg_av_shape') || 'squircle');
+      setCardRadius(localStorage.getItem('mg_card_radius') || 'normal');
 
       document.body.classList.remove('bubble-soft', 'bubble-square', 'bubble-neon');
       if (['soft', 'square', 'neon'].includes(bStyle)) document.body.classList.add('bubble-' + bStyle);
@@ -2497,9 +2629,8 @@
       document.body.classList.remove('msg-sm', 'msg-md', 'msg-lg');
       document.body.classList.add('msg-' + (['sm', 'md', 'lg'].includes(mSize) ? mSize : 'md'));
 
-      document.body.classList.remove('font-mono', 'font-rounded');
-      if (fStyle === 'mono') document.body.classList.add('font-mono');
-      if (fStyle === 'rounded') document.body.classList.add('font-rounded');
+      document.body.classList.remove('font-system', 'font-mono', 'font-rounded');
+      document.body.classList.add('font-' + (['system', 'mono', 'rounded'].includes(fStyle) ? fStyle : 'system'));
 
       document.body.classList.toggle('density-compact', density === 'compact');
 
@@ -2542,6 +2673,7 @@
     function getSavedAccounts() { try { return JSON.parse(localStorage.getItem('mg_saved_accounts') || '[]'); } catch { return []; } }
     function saveCurrentAccountToDevice() {
       if (!currentUser?.email) return;
+      if (!localStorage.getItem('mg_first_seen_ts')) localStorage.setItem('mg_first_seen_ts', String(Date.now()));
       const nick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
       const list = getSavedAccounts().filter(a => a.email.toLowerCase() !== currentUser.email.toLowerCase());
       list.unshift({ email: currentUser.email, username: nick });
@@ -2561,10 +2693,19 @@
                   <strong>@${escapeHtml(acc.username || acc.email.split('@')[0])}</strong>
                   <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(acc.email)}</div>
                 </div>
-                ${isCurrent ? '<span class="status-pill owner">Активен</span>' : `<button class="icon-btn" onclick="switchToSavedAccount('${escapeHtml(acc.email)}')">Переключить</button>`}
+                <div style="display:flex; gap:6px; align-items:center;">
+                  ${isCurrent ? '<span class="status-pill owner">Активен</span>' : `<button class="icon-btn" onclick="switchToSavedAccount('${escapeHtml(acc.email)}')">Войти</button>`}
+                  ${!isCurrent ? `<button class="icon-btn red" onclick="removeSavedAccountItem('${escapeHtml(acc.email)}')">✕</button>` : ''}
+                </div>
               </div>
             `;
           }).join('');
+    }
+    function removeSavedAccountItem(email) {
+      const next = getSavedAccounts().filter(a => a.email.toLowerCase() !== email.toLowerCase());
+      localStorage.setItem('mg_saved_accounts', JSON.stringify(next));
+      renderSavedAccountsList();
+      showToast('Удалено из списка на устройстве');
     }
     async function switchToSavedAccount(email) {
       document.getElementById('email').value = email;
@@ -2827,8 +2968,8 @@
 
     function applySavedTheme() {
       const saved = localStorage.getItem('mg_theme') || 'dark';
-      document.body.classList.remove('theme-light', 'theme-amoled', 'theme-aurora', 'theme-velvet');
-      if (['light', 'amoled', 'aurora', 'velvet'].includes(saved)) document.body.classList.add('theme-' + saved);
+      document.body.classList.remove('theme-light', 'theme-emerald', 'theme-amoled', 'theme-aurora', 'theme-velvet');
+      if (['light', 'emerald', 'amoled', 'aurora', 'velvet'].includes(saved)) document.body.classList.add('theme-' + saved);
       const sel = document.getElementById('edit-theme-select');
       if (sel) sel.value = saved;
     }
@@ -2850,8 +2991,7 @@
     }
 
     function getPinnedChatIds() { try { return JSON.parse(localStorage.getItem('mg_pinned_chats') || '[]'); } catch { return []; } }
-    function togglePinChat(chatId, e) {
-      if (e) e.stopPropagation();
+    function togglePinChat(chatId) {
       const list = getPinnedChatIds();
       const idx = list.indexOf(chatId);
       if (idx >= 0) { list.splice(idx, 1); showToast('Чат откреплён'); }
@@ -2901,6 +3041,13 @@
       return escapeHtml(letter);
     }
 
+    function highlightSearchInHtml(htmlStr, query) {
+      if (!query) return htmlStr;
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`(?![^<]*>)(${safeQ})`, 'gi');
+      return htmlStr.replace(re, '<mark class="search-hit">$1</mark>');
+    }
+
     function formatMessageText(rawText) {
       let safe = escapeHtml(rawText || '');
       if (localStorage.getItem('mg_link_preview') !== 'off') {
@@ -2911,6 +3058,8 @@
       safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
       safe = safe.replace(/\|\|([^|]+)\|\|/g, '<span class="spoiler" onclick="this.classList.toggle(\'revealed\')">$1</span>');
       safe = safe.replace(/(^|\s)@([a-zA-Z0-9_.-]+)/g, '$1<strong style="color:var(--accent);">@$2</strong>');
+      const q = (document.getElementById('room-search-input')?.value || '').trim();
+      if (q) safe = highlightSearchInHtml(safe, q);
       return safe.replace(/\n/g, '<br/>');
     }
 
@@ -3368,9 +3517,25 @@
       document.getElementById('admin-stars-msg').textContent = '';
       document.getElementById('admin-channel-msg').textContent = '';
       document.getElementById('admin-broadcast-msg').textContent = '';
+      renderAdminStatsSummary();
       renderAdminUsersList();
       await renderAdminChannelsQuickList();
       renderAdminLogs();
+    }
+
+    function renderAdminStatsSummary() {
+      const box = document.getElementById('admin-stats-summary');
+      if (!box) return;
+      const all = Object.values(profilesCache);
+      const adminsCnt = all.filter(isProfileAnyAdmin).length;
+      const verifCnt = all.filter(u => u.is_verified).length;
+      const bannedCnt = all.filter(u => u.is_banned).length;
+      box.innerHTML = `
+        <span class="role-tag">👥 Всего: ${all.length}</span>
+        <span class="admin-crown-badge">🛡️ Админов: ${adminsCnt}</span>
+        <span class="role-tag dev">✓ Вериф: ${verifCnt}</span>
+        <span class="status-pill banned">⛔ Бан: ${bannedCnt}</span>
+      `;
     }
 
     function renderAdminUsersList() {
@@ -3547,6 +3712,7 @@
 
       await loadProfiles();
       document.getElementById('dock-admin-btn').classList.toggle('hidden', !isAdminUser());
+      renderAdminStatsSummary();
       renderAdminUsersList();
       logAdminAction(label);
       msgEl.style.color = '#22c55e';
@@ -3657,7 +3823,7 @@
       const { error } = await db.from('user_gifts').insert({ recipient_id: currentPeerId, sender_id: currentUser.id, gift_emoji: emoji, gift_name: name, price: cost, note: 'Повтор подарка' });
       if (error) { showToast('Ошибка отправки подарка'); return; }
 
-      logStarTransaction(`Подарок «${name}» (-${cost} ⭐)`);
+      logStarTransaction(`Подарок «${name}» (-${cost} ⭐)`, 'spend');
       await addRatingPoints(currentUser.id, cost);
       if (currentChatId) {
         const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
@@ -3695,6 +3861,12 @@
       const rInfo = getRatingInfo(me.rating_points);
       document.getElementById('my-rating-badge').textContent = `👑 Уровень ${rInfo.level} · ${rInfo.pts}`;
       document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}${adminHighlightBadgeHtml(me)}${specialBadgeHtml(me)}${moodChipHtml(me)}${statusPillsHtml(me)}`;
+
+      const firstTs = parseInt(localStorage.getItem('mg_first_seen_ts') || String(Date.now()), 10);
+      const days = Math.max(1, Math.floor((Date.now() - firstTs) / 86400000) + 1);
+      const dBadge = document.getElementById('profile-days-badge');
+      if (dBadge) dBadge.textContent = `На устройстве в MiniGram: дн. ${days}`;
+
       refreshStarsUI();
       applyCustomizationFromProfile(me);
     }
@@ -3783,6 +3955,7 @@
       document.getElementById('edit-start-screen').value = localStorage.getItem('mg_start_screen') || 'chats';
       document.getElementById('edit-auto-lock').value = localStorage.getItem('mg_auto_lock') || '0';
       document.getElementById('edit-avatar-shape').value = localStorage.getItem('mg_av_shape') || 'squircle';
+      document.getElementById('edit-card-radius').value = localStorage.getItem('mg_card_radius') || 'normal';
       document.getElementById('edit-chat-wallpaper').value = me.chat_wallpaper || localStorage.getItem('mg_wp') || 'dots';
       document.getElementById('edit-bubble-style').value = me.bubble_style || 'tg';
       document.getElementById('edit-msg-font-size').value = me.msg_font_size || 'md';
@@ -3920,9 +4093,11 @@
         document.getElementById('peer-rating-badge').classList.add('hidden');
         document.getElementById('peer-gifts-count-badge').classList.add('hidden');
         document.getElementById('peer-verify-box').className = 'verify-status ' + (currentChatMeta.isVerified ? (currentChatMeta.badgeType === 'gold' ? 'gold' : 'ok') : 'ok');
+        const ownerNick = profilesCache[currentChatMeta.ownerId]?.username || 'создатель';
+        const postsCount = Object.values(messagesCache).filter(m => !m.is_system).length;
         document.getElementById('peer-verify-box').textContent = currentChatMeta.isChannel
-          ? (currentChatMeta.isVerified ? `Официальный верифицированный канал (${currentChatMeta.badgeType === 'gold' ? 'Gold' : 'Синяя галочка'})` : 'Публичный канал MiniGram')
-          : (currentChatMeta.readOnly ? 'Режим «Только чтение» включён' : (canEdit ? 'Вы администратор/создатель группы' : 'Участник группы'));
+          ? `${currentChatMeta.isVerified ? 'Официальный верифицированный канал' : 'Публичный канал'} · Владелец @${ownerNick} · Постов: ${postsCount}`
+          : `${currentChatMeta.readOnly ? 'Режим «Только чтение»' : 'Группа'} · Владелец @${ownerNick} · Сообщений: ${postsCount}`;
         document.getElementById('peer-mod-reason').classList.add('hidden');
         document.getElementById('peer-daily-status-wrap').classList.add('hidden');
         document.getElementById('send-gift-btn').classList.add('hidden');
@@ -3946,11 +4121,15 @@
           const p = profilesCache[row.user_id];
           const name = p?.username || 'Участник';
           const isOwner = row.user_id === currentChatMeta.ownerId;
+          const online = isUserOnline(row.user_id);
           const item = document.createElement('div');
-          item.style.cssText = 'display:flex; align-items:center; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:14px; cursor:pointer;';
+          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:14px; cursor:pointer;';
           item.innerHTML = `
-            <div class="avatar ${frameClassFor(p)} ${adminAvatarClass(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
-            <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${adminHighlightBadgeHtml(p)}${specialBadgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="avatar ${frameClassFor(p)} ${adminAvatarClass(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
+              <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${adminHighlightBadgeHtml(p)}${specialBadgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
+            </div>
+            <span style="font-size:11px; color:${online ? '#22c55e' : 'var(--text-secondary)'};">${online ? '● онлайн' : '○'}</span>
           `;
           item.onclick = () => {
             closePeerView();
@@ -4019,7 +4198,7 @@
       const { error } = await db.from('user_gifts').insert({ recipient_id: currentPeerId, sender_id: currentUser.id, gift_emoji: selectedGift.emoji, gift_name: selectedGift.name, price: selectedGift.price, note });
       if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
 
-      logStarTransaction(`Подарок «${selectedGift.name}» (-${selectedGift.price} ⭐)`);
+      logStarTransaction(`Подарок «${selectedGift.name}» (-${selectedGift.price} ⭐)`, 'spend');
       await addRatingPoints(currentUser.id, selectedGift.price);
       if (postToChat && currentChatId) {
         const myNick = profilesCache[currentUser.id]?.username || currentUser.email.split('@')[0];
@@ -4099,7 +4278,7 @@
       const frameCost = FRAME_COSTS[chosenFrame] || 0;
       if (chosenFrame !== currentFrame && frameCost > 0) {
         if (!(await spendMyStars(frameCost))) return;
-        logStarTransaction(`Покупка рамки «${chosenFrame}» (-${frameCost} ⭐)`);
+        logStarTransaction(`Покупка рамки «${chosenFrame}» (-${frameCost} ⭐)`, 'spend');
       }
 
       if (pinCode) localStorage.setItem('mg_app_pin', pinCode);
@@ -4282,6 +4461,8 @@
         if (chatFilter === 'direct' && !isDir) return false;
         if (chatFilter === 'group' && !isGrp) return false;
         if (chatFilter === 'channel' && !isChan) return false;
+        if (chatFilter === 'unread_only' && !(item.unreadCount > 0)) return false;
+        if (chatFilter === 'important_only' && !importantIds.includes(item.chat.id)) return false;
         if (chatFilter === 'pinned' && !pinnedIds.includes(item.chat.id)) return false;
         if (chatFilter.startsWith('folder:')) {
           const fName = chatFilter.slice(7).toLowerCase();
@@ -4296,11 +4477,16 @@
         filtered.sort((a, b) => a.title.localeCompare(b.title));
       } else if (sortMode === 'unread') {
         filtered.sort((a, b) => (b.unreadCount || 0) - (a.unreadCount || 0));
+      } else if (sortMode === 'channels_first') {
+        filtered.sort((a, b) => (b.chat.is_channel ? 1 : 0) - (a.chat.is_channel ? 1 : 0));
       } else {
         filtered.sort((a, b) => (pinnedIds.includes(b.chat.id) ? 1 : 0) - (pinnedIds.includes(a.chat.id) ? 1 : 0));
       }
 
-      if (filtered.length === 0) { list.innerHTML = '<div style="padding:28px; text-align:center; color:var(--text-secondary);">Чатов в этом разделе пока нет</div>'; return; }
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="padding:28px; text-align:center; color:var(--text-secondary);">${chatFilter === 'archive' ? 'Архив пуст' : 'Чатов в этом разделе пока нет'}</div>`;
+        return;
+      }
 
       for (const item of filtered) {
         const isPinned = pinnedIds.includes(item.chat.id);
@@ -4318,21 +4504,18 @@
           ? badgeHtml(item.otherProfile) + adminHighlightBadgeHtml(item.otherProfile) + specialBadgeHtml(item.otherProfile) + moodChipHtml(item.otherProfile) + statusPillsHtml(item.otherProfile)
           : (isChan ? `<span class="status-pill owner">📣 Канал</span>${channelBadgeHtml(item.chat)}` : '');
 
+        /* Чистая строка чата — без лишних кнопок справа */
         div.innerHTML = `
           <div class="avatar-wrap">
             <div class="avatar ${avClass}">${avContent}</div>
             ${online ? '<span class="online-badge-dot"></span>' : ''}
           </div>
           <div class="chat-body">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
               <div class="name-row" style="min-width:0;"><strong>${escapeHtml(item.title)}</strong>${badges}</div>
-              <div style="display:flex; align-items:center; gap:2px;">
-                ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
-                <button class="chat-pin-btn ${isPinned ? 'active' : ''}" onclick="togglePinChat('${item.chat.id}', event)" title="Закрепить">📌</button>
-                <button class="chat-pin-btn" onclick="toggleArchiveChat('${item.chat.id}', event)" title="Архив">📦</button>
-              </div>
+              ${item.lastTime ? `<span class="chat-time">${item.lastTime}</span>` : ''}
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:3px;">
               <div class="chat-sub" style="margin-top:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${subHtml}</div>
               ${item.unreadCount > 0 ? `<span class="unread-pill">${item.unreadCount}</span>` : ''}
             </div>
@@ -4504,15 +4687,21 @@
       document.getElementById('quick-bar').classList.add('hidden');
     }
 
-    async function copyMessageText(msgId, el, asQuote = false) {
+    async function copyMessageText(msgId, el, mode = 'raw') {
       const msg = messagesCache[msgId];
       if (!msg || !msg.content) return;
       const author = profilesCache[msg.sender_id]?.username || 'user';
-      const payload = asQuote ? `> @${author}: ${msg.content}` : msg.content;
+      let payload = msg.content;
+      if (mode === 'quote') payload = `> @${author}: ${msg.content}`;
+      else if (mode === 'plain') payload = msg.content.replace(/(\*\*|\*|`|~|\|\|)/g, '');
+      else if (mode === 'url') {
+        const m = msg.content.match(/https?:\/\/[^\s]+/i);
+        payload = m ? m[0] : msg.content;
+      }
       try {
         await navigator.clipboard.writeText(payload);
         if (el) { const prev = el.textContent; el.textContent = '✓'; setTimeout(() => { el.textContent = prev; }, 900); }
-        showToast(asQuote ? 'Цитата скопирована' : 'Скопировано');
+        showToast('Скопировано в буфер');
       } catch { showToast('Не удалось скопировать'); }
     }
 
