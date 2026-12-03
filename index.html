@@ -73,7 +73,6 @@
 
     body.rad-soft { --card-radius: 24px; }
     body.rad-sharp { --card-radius: 12px; }
-
     body.av-circle { --av-radius: 50%; }
     body.av-squircle { --av-radius: 16px; }
     body.av-oval { --av-radius: 22px; }
@@ -90,31 +89,19 @@
     body.msg-sm .msg { font-size: 13.5px; }
     body.msg-md .msg { font-size: 15px; }
     body.msg-lg .msg { font-size: 17px; line-height: 1.48; }
-
     body.bubble-soft .msg { border-radius: 22px; }
     body.bubble-square .msg { border-radius: 8px; }
     body.bubble-neon .msg.mine { box-shadow: 0 0 0 1px rgba(59, 158, 255, 0.75), 0 6px 18px rgba(43, 125, 233, 0.25); }
     body.bubble-neon .msg.other { box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.45), 0 4px 14px rgba(0, 0, 0, 0.25); }
-
     body.density-compact .chat-item { padding: 7px 14px; gap: 10px; }
     body.density-compact .chat-item .avatar { width: 44px; height: 44px; font-size: 16px; }
-
-    body.text-only-mode .msg-img,
-    body.text-only-mode .msg-sticker { display: none !important; }
-
-    body.no-ui-animations *,
-    body.no-ui-animations *::before,
-    body.no-ui-animations *::after {
-      transition: none !important;
-      animation: none !important;
-    }
+    body.text-only-mode .msg-img, body.text-only-mode .msg-sticker { display: none !important; }
+    body.no-ui-animations *, body.no-ui-animations *::before, body.no-ui-animations *::after { transition: none !important; animation: none !important; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(59, 158, 255, 0.12), transparent 44%),
-        var(--bg-canvas);
+      background: radial-gradient(circle at 50% 0%, rgba(59, 158, 255, 0.14), transparent 46%), var(--bg-canvas);
       color: var(--text-primary);
       height: 100dvh;
       display: flex;
@@ -124,13 +111,65 @@
 
     .hidden { display: none !important; }
 
+    /* Плавающие значки / иконки в шапке профиля */
+    .floating-badges-stage {
+      position: relative;
+      width: 100%;
+      padding: 22px 18px 18px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(59, 158, 255, 0.16) 0%, rgba(139, 92, 246, 0.08) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .float-deco {
+      position: absolute;
+      font-size: 20px;
+      opacity: 0.72;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      animation: floatBob 4.2s ease-in-out infinite;
+    }
+    .float-deco.d1 { top: 14px; left: 12%; animation-delay: 0s; }
+    .float-deco.d2 { top: 22px; right: 14%; animation-delay: 0.9s; }
+    .float-deco.d3 { bottom: 18px; left: 16%; animation-delay: 1.7s; font-size: 18px; }
+    .float-deco.d4 { bottom: 20px; right: 12%; animation-delay: 2.4s; font-size: 18px; }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
+
+    /* Мини-плеер музыки внизу */
+    #music-mini-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 66px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 750px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 25;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
     .bg-theme-ocean { background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 46%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.2), transparent 52%); background-size: cover; }
     .bg-theme-aurora { background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.22), transparent 46%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.18), transparent 52%); background-size: cover; }
     .bg-theme-cosmos { background-image: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.25), transparent 46%), radial-gradient(circle at 78% 75%, rgba(236, 72, 153, 0.16), transparent 52%); background-size: cover; }
     .bg-theme-sunset { background-image: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.22), transparent 46%), radial-gradient(circle at 82% 78%, rgba(239, 68, 68, 0.18), transparent 52%); background-size: cover; }
     .bg-theme-plain { background-image: none !important; }
 
-    #toast-banner { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); color: var(--text-primary); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 115; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #toast-banner { position: fixed; left: 50%; bottom: 118px; transform: translateX(-50%); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); color: var(--text-primary); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 115; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     #pin-lock-screen { position: fixed; inset: 0; background: rgba(10, 14, 20, 0.96); backdrop-filter: blur(20px); z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
     .pin-box { width: 100%; max-width: 320px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
@@ -210,7 +249,7 @@
     .tab-pill.active { background: var(--accent); color: #fff; }
     .tab-pill .pill-cnt { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: rgba(255,255,255,0.16); }
 
-    #chat-list, #contacts-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 88px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
+    #chat-list, #contacts-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 116px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
     .chat-item { padding: 9px 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.12s ease; }
     .chat-item:hover { background: var(--bg-row-hover); }
     .chat-item.pinned-chat { background: rgba(59, 158, 255, 0.06); }
@@ -241,7 +280,7 @@
     body.theme-light .msg.mine .read-check { color: #2b7de9; }
     .read-check.seen { color: #38bdf8; font-weight: 700; }
 
-    #bottom-dock { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg-elevated); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-top: 1px solid var(--border-subtle); padding: 6px 8px 10px; display: flex; justify-content: space-around; align-items: center; z-index: 20; }
+    #bottom-dock { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg-elevated); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-top: 1px solid var(--border-subtle); padding: 6px 8px 10px; display: flex; justify-content: space-around; align-items: center; z-index: 30; max-width: 780px; margin: 0 auto; }
     #bottom-dock.dock-solid { background: var(--bg-card); backdrop-filter: none; }
     #bottom-dock.dock-accent { border-top-color: var(--accent); }
     .dock-item { background: none; border: none; padding: 4px 6px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; }
@@ -249,68 +288,23 @@
     .dock-icon { font-size: 19px; line-height: 1; }
     .dock-count { position: absolute; top: 0; right: 16%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
-    /* Мягкий баннер в настройках и профиле */
-    .soft-promo-banner {
-      margin: 12px 14px 0;
-      padding: 14px 16px;
-      border-radius: var(--card-radius);
-      background: linear-gradient(125deg, rgba(59, 158, 255, 0.16), rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.12));
-      border: 1px solid rgba(147, 197, 253, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .soft-promo-banner { margin: 12px 14px 0; padding: 14px 16px; border-radius: var(--card-radius); background: linear-gradient(125deg, rgba(59, 158, 255, 0.16), rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.12)); border: 1px solid rgba(147, 197, 253, 0.22); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 
-    .tg-group-label {
-      margin: 16px 18px 4px;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
-    .tg-group-note {
-      margin: 6px 18px 0;
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--text-secondary);
-    }
+    .tg-group-label { margin: 16px 18px 4px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-secondary); }
+    .tg-group-note { margin: 6px 18px 0; font-size: 12px; line-height: 1.4; color: var(--text-secondary); }
 
     .tg-menu-group { margin: 6px 14px 0; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
     .tg-menu-btn { width: 100%; background: transparent; color: var(--text-primary); border: none; border-bottom: 1px solid var(--border-subtle); border-radius: 0; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; text-align: left; }
     .tg-menu-btn:last-child { border-bottom: none; }
     .tg-menu-btn:hover { background: var(--bg-row-hover); }
     .tg-menu-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .tg-menu-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
     .tg-menu-icon { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; flex-shrink: 0; }
     .tg-menu-right { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 13.5px; flex-shrink: 0; }
     .tg-menu-arrow { color: var(--text-secondary); font-size: 18px; }
 
-    /* Рабочий iOS-тумблер */
-    .ios-switch {
-      width: 44px;
-      height: 26px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.35);
-      position: relative;
-      transition: background 0.18s ease;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
+    .ios-switch { width: 44px; height: 26px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); position: relative; transition: background 0.18s ease; flex-shrink: 0; cursor: pointer; }
     .ios-switch.on { background: var(--success); }
-    .ios-switch::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-      transition: transform 0.18s ease;
-    }
+    .ios-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transition: transform 0.18s ease; }
     .ios-switch.on::after { transform: translateX(18px); }
 
     .tg-theme-preview-box { margin: 12px 14px 0; border-radius: var(--card-radius); border: 1px solid var(--border-subtle); padding: 14px; background: linear-gradient(135deg, rgba(59, 158, 255, 0.16), rgba(168, 85, 247, 0.16)); display: flex; flex-direction: column; gap: 8px; }
@@ -318,7 +312,6 @@
     .tg-preview-bubble-out { align-self: flex-end; background: var(--mine-grad); color: #fff; padding: 8px 12px; border-radius: 14px; border-bottom-right-radius: 4px; font-size: 13.5px; max-width: 82%; }
     body.theme-light .tg-preview-bubble-out { color: #0f172a; }
 
-    .tg-profile-hero { padding: 22px 18px 18px; text-align: center; background: linear-gradient(180deg, rgba(59, 158, 255, 0.14) 0%, transparent 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .tg-profile-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .tg-profile-sub { font-size: 13px; color: var(--text-secondary); }
     .tg-quick-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
@@ -330,7 +323,7 @@
     .tg-info-val { font-size: 14.5px; color: var(--text-primary); word-break: break-word; }
     .tg-info-link { color: var(--accent); font-weight: 500; }
 
-    #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 92px; }
+    #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 120px; }
 
     #pin-banner { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
     .pin-left { border-left: 2.5px solid var(--accent); padding-left: 9px; overflow: hidden; }
@@ -390,7 +383,7 @@
     .spoiler { background: #475569; color: transparent; border-radius: 6px; padding: 0 6px; cursor: pointer; user-select: none; }
     .spoiler.revealed { background: rgba(255, 255, 255, 0.14); color: inherit; user-select: text; }
 
-    #scroll-nav-group { position: absolute; right: 14px; bottom: 82px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
+    #scroll-nav-group { position: absolute; right: 14px; bottom: 118px; display: flex; flex-direction: column; gap: 6px; z-index: 8; }
     .nav-fab { width: 36px; height: 36px; border-radius: 50%; background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); display: flex; align-items: center; justify-content: center; font-size: 15px; padding: 0; }
 
     #quick-bar { display: flex; gap: 6px; padding: 8px 12px 4px; background: var(--tg-elevated); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; }
@@ -410,7 +403,7 @@
 
     @keyframes pulseRec { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 
-    #profile-view, #peer-view, #admin-view, #contacts-view { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 92px; }
+    #profile-view, #peer-view, #admin-view, #contacts-view { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 120px; }
 
     .profile-card { margin: 12px 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); }
@@ -560,6 +553,7 @@
           <h3 id="room-title">Чат</h3>
           <div id="typing-indicator" class="header-sub"></div>
         </div>
+        <button class="icon-btn ghost" onclick="sendCurrentTrackToChat()" title="Поделиться треком">🎵</button>
         <button class="icon-btn ghost" onclick="openBookmarksModal()" title="Закладки чата">🔖</button>
         <button class="icon-btn ghost" onclick="cycleDisappearingTimer()" title="Таймер исчезновения">⏱️</button>
         <button class="icon-btn ghost" onclick="toggleRoomSearchBar()" title="Поиск и фильтры">🔎</button>
@@ -811,7 +805,11 @@
         <button class="icon-btn red" onclick="signOut()">Выйти</button>
       </div>
 
-      <div id="my-profile-card" class="tg-profile-hero">
+      <div id="my-profile-card" class="floating-badges-stage">
+        <span class="float-deco d1">🎵</span>
+        <span class="float-deco d2">✨</span>
+        <span class="float-deco d3">🎧</span>
+        <span class="float-deco d4">💎</span>
         <div id="profile-avatar" class="avatar lg">U</div>
         <div id="profile-display-name" class="tg-profile-title">@user</div>
         <div id="profile-who-am-i" class="tg-profile-sub"></div>
@@ -820,23 +818,27 @@
           <span id="profile-stars-balance" class="stars-pill">⭐ 0</span>
           <span id="my-gifts-count-badge" class="gifts-count-pill">🎁 0</span>
         </div>
+        <div id="profile-music-line" class="tg-profile-sub">🎵 Трек не выбран</div>
         <div id="profile-email" class="tg-profile-sub"></div>
         <div id="profile-days-badge" class="tg-profile-sub"></div>
       </div>
 
-      <!-- Мягкий баннер комфорта и быстрого перехода -->
       <div class="soft-promo-banner">
         <div>
-          <strong style="font-size:13.5px; display:block;">✨ Комфортный вид MiniGram</strong>
-          <span style="font-size:12px; color:var(--text-secondary);">Мягкие градиенты, живые тумблеры и обои экранов</span>
+          <strong style="font-size:13.5px; display:block;">🎵 Музыка и атмосфера MiniGram</strong>
+          <span style="font-size:12px; color:var(--text-secondary);">Включай треки, настраивай плавающие значки и обои</span>
         </div>
-        <button class="icon-btn" onclick="openSettingsSection('sec-appearance')">Темы</button>
+        <button class="icon-btn" onclick="openSettingsSection('sec-music')">Плеер</button>
       </div>
 
       <div class="tg-menu-group">
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-profile')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">👤</span><span>Мой профиль и юзы</span></span>
           <span class="tg-menu-right"><span id="menu-sub-username">@user</span><span class="tg-menu-arrow">›</span></span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-music')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ec4899;">🎵</span><span>Музыка и треки</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-music">Lo-Fi</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-appearance')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🎨</span><span>Оформление</span></span>
@@ -875,6 +877,19 @@
         <button class="icon-btn ghost" onclick="closeSettingsSection()">← Настройки</button>
         <h3 id="settings-subview-title">Раздел</h3>
         <div style="width:60px;"></div>
+      </div>
+
+      <!-- Раздел Музыка -->
+      <div id="sec-music" class="profile-card hidden">
+        <strong>🎵 Плейлист MiniGram</strong>
+        <div id="music-playlist-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div>
+          <label class="field-label" for="custom-music-title">Свой трек в профиль / чат</label>
+          <div class="admin-row">
+            <input id="custom-music-title" type="text" placeholder="Например: Night Drive — Synthwave" style="flex:1;" />
+            <button type="button" onclick="setCustomMusicTrack()">Сохранить</button>
+          </div>
+        </div>
       </div>
 
       <!-- Раздел 1: Мой профиль и юзы -->
@@ -1122,7 +1137,7 @@
         </div>
       </div>
 
-      <!-- Раздел 3: Конфиденциальность (как на скринах TG) -->
+      <!-- Раздел 3: Конфиденциальность -->
       <div id="sec-security" class="hidden">
         <div class="tg-group-label">Доступ и защита</div>
         <div class="tg-menu-group">
@@ -1183,7 +1198,6 @@
             </select>
           </div>
         </div>
-        <div class="tg-group-note">Выберите, кому разрешено приглашать вас в группы и каналы.</div>
 
         <div class="profile-card">
           <div class="admin-row">
@@ -1231,7 +1245,6 @@
             <div id="sw-badge-msgs" class="ios-switch on"></div>
           </div>
         </div>
-        <div class="tg-group-note">Когда выключено, счётчик показывает число непрочитанных чатов.</div>
 
         <div class="profile-card">
           <button type="button" class="danger" onclick="resetNotificationPrefs()">Сбросить настройки уведомлений</button>
@@ -1267,7 +1280,6 @@
             <div id="sw-raise-listen" class="ios-switch on"></div>
           </div>
         </div>
-        <div class="tg-group-note">Функция «Поднять, чтобы слушать» помогает быстрее прослушивать голосовые сообщения.</div>
       </div>
 
       <!-- Раздел 6: Энергосбережение -->
@@ -1287,7 +1299,6 @@
             <div id="sw-bg-sync" class="ios-switch on"></div>
           </div>
         </div>
-        <div class="tg-group-note">Отключение анимаций и фоновой загрузки повышает плавность и экономит заряд.</div>
       </div>
 
       <!-- Раздел 7: Мои звёзды и подарки -->
@@ -1385,7 +1396,11 @@
         <div style="width:52px;"></div>
       </div>
 
-      <div class="tg-profile-hero">
+      <div class="floating-badges-stage">
+        <span class="float-deco d1">✨</span>
+        <span class="float-deco d2">💫</span>
+        <span class="float-deco d3">🌟</span>
+        <span class="float-deco d4">🎵</span>
         <div id="peer-avatar" class="avatar lg">U</div>
         <input id="group-avatar-input" type="file" accept="image/*" class="hidden" onchange="uploadGroupAvatar(event)" />
         <div id="peer-display-name" class="tg-profile-title">@user</div>
@@ -1444,6 +1459,22 @@
       <div class="admin-row" style="margin:0 14px 12px;">
         <button id="peer-admin-jump-btn" class="secondary hidden" style="flex:1;" onclick="jumpToPeerInAdmin()">🛡️ В админку</button>
         <button id="block-peer-btn" class="danger hidden" style="flex:1;" onclick="toggleBlockCurrentPeer()">🚫 Заблокировать</button>
+      </div>
+    </div>
+
+    <!-- Мини-плеер музыки -->
+    <div id="music-mini-bar">
+      <div style="display:flex; align-items:center; gap:8px; min-width:0; flex:1;" onclick="openSettingsSection('sec-music')">
+        <span style="font-size:17px;">🎵</span>
+        <div style="min-width:0;">
+          <div id="music-track-label" style="font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Lo-Fi Chill — MiniGram</div>
+          <div id="music-status-sub" style="font-size:10.5px; color:var(--text-secondary);">Нажми для выбора трека</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button type="button" class="icon-btn" onclick="prevMusicTrack()">⏮</button>
+        <button type="button" class="icon-btn" id="music-play-btn" onclick="toggleMusicPlayback()">▶</button>
+        <button type="button" class="icon-btn" onclick="nextMusicTrack()">⏭</button>
       </div>
     </div>
 
@@ -1703,6 +1734,11 @@
     const SUPABASE_KEY = 'sb_publishable_96pkXRvGoYO7UZXRiJq6mA_-o4_akxb';
     const ADMIN_EMAIL = 'yaroslavkashin40@gmail.com';
     const EMOJIS = ['👍', '❤️', '🔥', '😂', '😮', '👏', '💯'];
+    const MUSIC_TRACKS = [
+      { title: 'Lo-Fi Chill — MiniGram', notes: [261.63, 329.63, 392.0, 493.88] },
+      { title: 'Midnight Synth — Neon Wave', notes: [220.0, 277.18, 329.63, 440.0] },
+      { title: 'Morning Breeze — Acoustic', notes: [293.66, 369.99, 440.0, 587.33] }
+    ];
     const GIFTS_CATALOG = [
       { emoji: '🌹', name: 'Роза', price: 15 },
       { emoji: '🌷', name: 'Тюльпан', price: 20 },
@@ -1739,6 +1775,7 @@
     ];
     const SETTINGS_SECTION_TITLES = {
       'sec-profile': 'Мой профиль и юзы',
+      'sec-music': 'Музыка и треки',
       'sec-appearance': 'Оформление',
       'sec-security': 'Конфиденциальность',
       'sec-notifications': 'Уведомления и звуки',
@@ -1780,6 +1817,97 @@
     let audioChunks = [];
     let toastTimer = null;
     let lastActivityTs = Date.now();
+    let musicIdx = 0;
+    let musicPlaying = false;
+    let musicTimer = null;
+
+    function getActiveTrack() {
+      const custom = localStorage.getItem('mg_custom_track');
+      if (custom) return { title: custom, notes: MUSIC_TRACKS[musicIdx % MUSIC_TRACKS.length].notes };
+      return MUSIC_TRACKS[musicIdx % MUSIC_TRACKS.length];
+    }
+
+    function updateMusicUI() {
+      const tr = getActiveTrack();
+      const lbl = document.getElementById('music-track-label');
+      const sub = document.getElementById('music-status-sub');
+      const btn = document.getElementById('music-play-btn');
+      const profLine = document.getElementById('profile-music-line');
+      const menuSub = document.getElementById('menu-sub-music');
+
+      if (lbl) lbl.textContent = tr.title;
+      if (sub) sub.textContent = musicPlaying ? 'Играет сейчас' : 'На паузе · тап для выбора';
+      if (btn) btn.textContent = musicPlaying ? '⏸' : '▶';
+      if (profLine) profLine.textContent = `🎵 ${tr.title}`;
+      if (menuSub) menuSub.textContent = tr.title.split('—')[0].trim();
+
+      const listBox = document.getElementById('music-playlist-list');
+      if (listBox) {
+        listBox.innerHTML = MUSIC_TRACKS.map((t, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:12px;">
+            <span style="font-size:13.5px; font-weight:600;">${idx === musicIdx ? '▶ ' : '🎵 '}${escapeHtml(t.title)}</span>
+            <button type="button" class="icon-btn" onclick="selectMusicTrack(${idx})">Выбрать</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function playChordStep(freq) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+        gain.gain.value = 0.035;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.25);
+      } catch {}
+    }
+
+    function toggleMusicPlayback() {
+      musicPlaying = !musicPlaying;
+      clearInterval(musicTimer);
+      if (musicPlaying) {
+        let step = 0;
+        const notes = getActiveTrack().notes;
+        playChordStep(notes[0]);
+        musicTimer = setInterval(() => {
+          step = (step + 1) % notes.length;
+          playChordStep(notes[step]);
+        }, 700);
+      }
+      updateMusicUI();
+      showToast(musicPlaying ? 'Музыка включена 🎵' : 'Пауза');
+    }
+
+    function selectMusicTrack(idx) {
+      localStorage.removeItem('mg_custom_track');
+      musicIdx = idx % MUSIC_TRACKS.length;
+      if (musicPlaying) { toggleMusicPlayback(); toggleMusicPlayback(); }
+      else updateMusicUI();
+      showToast(`Трек: ${getActiveTrack().title}`);
+    }
+
+    function nextMusicTrack() { selectMusicTrack(musicIdx + 1); }
+    function prevMusicTrack() { selectMusicTrack((musicIdx - 1 + MUSIC_TRACKS.length) % MUSIC_TRACKS.length); }
+
+    function setCustomMusicTrack() {
+      const val = (document.getElementById('custom-music-title')?.value || '').trim();
+      if (!val) { localStorage.removeItem('mg_custom_track'); updateMusicUI(); return; }
+      localStorage.setItem('mg_custom_track', val);
+      updateMusicUI();
+      showToast('Трек обновлён');
+    }
+
+    async function sendCurrentTrackToChat() {
+      if (!currentChatId || !ensureCanAct('отправка трека')) return;
+      const tr = getActiveTrack();
+      await db.from('messages').insert({ chat_id: currentChatId, sender_id: currentUser.id, content: `🎵 Сейчас играет: ${tr.title}` });
+      showToast('Трек отправлен в чат');
+    }
 
     function showToast(text) {
       const el = document.getElementById('toast-banner');
@@ -1877,7 +2005,7 @@
     function openSettingsSection(sectionId) {
       document.getElementById('profile-view').classList.add('hidden');
       document.getElementById('settings-subview').classList.remove('hidden');
-      ['sec-profile', 'sec-appearance', 'sec-security', 'sec-notifications', 'sec-data', 'sec-battery', 'sec-economy', 'sec-accounts'].forEach(id => {
+      ['sec-profile', 'sec-music', 'sec-appearance', 'sec-security', 'sec-notifications', 'sec-data', 'sec-battery', 'sec-economy', 'sec-accounts'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== sectionId);
       });
       document.getElementById('settings-subview-title').textContent = SETTINGS_SECTION_TITLES[sectionId] || 'Настройки';
@@ -1885,6 +2013,7 @@
       if (bCount) bCount.textContent = String(getBlockedSet().size);
       const secStarsBig = document.getElementById('sec-stars-big');
       if (secStarsBig) secStarsBig.textContent = `⭐ ${getMyStars()}`;
+      updateMusicUI();
       syncSettingsSwitchesUI();
     }
 
@@ -3439,6 +3568,7 @@
     async function init() {
       applySavedTheme();
       applyRuntimePreferences();
+      updateMusicUI();
       updateSoundButtonUI();
       updatePrivacyTogglesUI();
       renderCustomTemplatesUI();
@@ -4028,6 +4158,7 @@
       const dBadge = document.getElementById('profile-days-badge');
       if (dBadge) dBadge.textContent = `В MiniGram на устройстве: дн. ${days}`;
 
+      updateMusicUI();
       refreshStarsUI();
       applyCustomizationFromProfile(me);
     }
@@ -4277,7 +4408,7 @@
           const name = p?.username || 'Участник';
           const online = isUserOnline(row.user_id);
           const item = document.createElement('div');
-          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--tg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
+          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
           item.innerHTML = `
             <div style="display:flex; align-items:center; gap:10px;">
               <div class="avatar ${frameClassFor(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
