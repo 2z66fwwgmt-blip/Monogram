@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>MiniGram</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#0f141c" />
+  <meta name="theme-color" content="#0d1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -13,12 +13,12 @@
     :root {
       --bg-canvas: #0d1117;
       --bg-surface: #121720;
-      --bg-elevated: rgba(22, 28, 38, 0.86);
+      --bg-elevated: rgba(22, 28, 38, 0.88);
       --bg-card: #18202c;
       --bg-row-hover: rgba(255, 255, 255, 0.045);
       --bg-input: #1f2837;
       --border-subtle: rgba(255, 255, 255, 0.075);
-      --border-focus: rgba(74, 158, 255, 0.85);
+      --border-focus: rgba(59, 158, 255, 0.85);
       --accent: #3b9eff;
       --accent-soft: rgba(59, 158, 255, 0.16);
       --accent-grad: linear-gradient(135deg, #43a3ff 0%, #2b7de9 100%);
@@ -30,14 +30,13 @@
       --success: #22c55e;
       --star-gold: #fbbf24;
       --av-radius: 50%;
-      --card-radius: 18px;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --card-radius: 20px;
     }
 
     body.theme-light {
       --bg-canvas: #e9eef5;
       --bg-surface: #f7f9fc;
-      --bg-elevated: rgba(255, 255, 255, 0.88);
+      --bg-elevated: rgba(255, 255, 255, 0.9);
       --bg-card: #ffffff;
       --bg-row-hover: rgba(15, 23, 42, 0.04);
       --bg-input: #eef2f7;
@@ -54,7 +53,7 @@
     body.theme-amoled {
       --bg-canvas: #000000;
       --bg-surface: #05070a;
-      --bg-elevated: rgba(10, 13, 18, 0.9);
+      --bg-elevated: rgba(10, 13, 18, 0.92);
       --bg-card: #0e131b;
       --bg-row-hover: rgba(255, 255, 255, 0.05);
       --bg-input: #141b26;
@@ -64,7 +63,7 @@
     body.theme-emerald {
       --bg-canvas: #061210;
       --bg-surface: #0a1916;
-      --bg-elevated: rgba(12, 31, 27, 0.88);
+      --bg-elevated: rgba(12, 31, 27, 0.9);
       --bg-card: #102722;
       --bg-input: #16332d;
       --accent: #22c55e;
@@ -72,8 +71,8 @@
       --accent-grad: linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%);
     }
 
-    body.rad-soft { --card-radius: 24px; }
-    body.rad-sharp { --card-radius: 12px; }
+    body.rad-soft { --card-radius: 26px; }
+    body.rad-sharp { --card-radius: 14px; }
 
     body.av-circle { --av-radius: 50%; }
     body.av-squircle { --av-radius: 16px; }
@@ -106,9 +105,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background:
-        radial-gradient(circle at 50% 0%, rgba(59, 158, 255, 0.11), transparent 44%),
-        var(--bg-canvas);
+      background: var(--bg-canvas);
       color: var(--text-primary);
       height: 100dvh;
       display: flex;
@@ -118,139 +115,30 @@
 
     .hidden { display: none !important; }
 
-    .bg-theme-ocean {
-      background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 46%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.2), transparent 52%);
-      background-size: cover;
-    }
-    .bg-theme-aurora {
-      background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.22), transparent 46%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.18), transparent 52%);
-      background-size: cover;
-    }
-    .bg-theme-cosmos {
-      background-image: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.25), transparent 46%), radial-gradient(circle at 78% 75%, rgba(236, 72, 153, 0.16), transparent 52%);
-      background-size: cover;
-    }
-    .bg-theme-sunset {
-      background-image: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.22), transparent 46%), radial-gradient(circle at 82% 78%, rgba(239, 68, 68, 0.18), transparent 52%);
-      background-size: cover;
-    }
+    .bg-theme-ocean { background-image: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 46%), radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.2), transparent 52%); background-size: cover; }
+    .bg-theme-aurora { background-image: radial-gradient(circle at 15% 25%, rgba(168, 85, 247, 0.22), transparent 46%), radial-gradient(circle at 85% 75%, rgba(16, 185, 129, 0.18), transparent 52%); background-size: cover; }
+    .bg-theme-cosmos { background-image: radial-gradient(circle at 25% 20%, rgba(99, 102, 241, 0.25), transparent 46%), radial-gradient(circle at 78% 75%, rgba(236, 72, 153, 0.16), transparent 52%); background-size: cover; }
+    .bg-theme-sunset { background-image: radial-gradient(circle at 18% 22%, rgba(245, 158, 11, 0.22), transparent 46%), radial-gradient(circle at 82% 78%, rgba(239, 68, 68, 0.18), transparent 52%); background-size: cover; }
     .bg-theme-plain { background-image: none !important; }
 
-    #toast-banner {
-      position: fixed;
-      left: 50%;
-      bottom: 86px;
-      transform: translateX(-50%);
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      color: var(--text-primary);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 115;
-      max-width: 90vw;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    #toast-banner { position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%); background: var(--bg-card); border: 1px solid var(--border-subtle); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); color: var(--text-primary); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 115; max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    #pin-lock-screen {
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 14, 20, 0.96);
-      backdrop-filter: blur(20px);
-      z-index: 120;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 24px;
-    }
-    .pin-box {
-      width: 100%;
-      max-width: 320px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      text-align: center;
-    }
+    #pin-lock-screen { position: fixed; inset: 0; background: rgba(10, 14, 20, 0.96); backdrop-filter: blur(20px); z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; }
+    .pin-box { width: 100%; max-width: 320px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 24px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
 
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      background: var(--bg-canvas);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      z-index: 100;
-      transition: opacity 0.2s ease;
-    }
+    #splash-screen { position: fixed; inset: 0; background: var(--bg-canvas); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 100; transition: opacity 0.2s ease; }
     #splash-screen.fade-out { opacity: 0; pointer-events: none; }
 
-    #auth-screen {
-      margin: auto;
-      width: 92%;
-      max-width: 376px;
-      background: var(--bg-card);
-      padding: 28px 22px;
-      border-radius: var(--card-radius);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .brand-logo {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: var(--accent-grad);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      margin: 0 auto 4px;
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(43, 125, 233, 0.32);
-    }
-
+    #auth-screen { margin: auto; width: 92%; max-width: 376px; background: var(--bg-card); padding: 28px 22px; border-radius: var(--card-radius); border: 1px solid var(--border-subtle); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; gap: 12px; }
+    .brand-logo { width: 62px; height: 62px; border-radius: 50%; background: var(--accent-grad); display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 4px; color: #fff; }
     #auth-screen h2 { text-align: center; font-size: 23px; font-weight: 700; }
     .auth-sub { text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
 
-    input, textarea, select {
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      padding: 10px 14px;
-      border-radius: 13px;
-      font-size: 14.5px;
-      outline: none;
-      width: 100%;
-    }
+    input, textarea, select { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px 14px; border-radius: 13px; font-size: 14.5px; outline: none; width: 100%; }
     input:focus, textarea:focus, select:focus { border-color: var(--border-focus); }
     textarea { resize: none; min-height: 76px; }
 
-    button {
-      background: var(--accent-grad);
-      color: #fff;
-      border: none;
-      padding: 11px 15px;
-      border-radius: 13px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.14s ease;
-    }
+    button { background: var(--accent-grad); color: #fff; border: none; padding: 11px 15px; border-radius: 13px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.1s ease, opacity 0.14s ease; }
     button:active { transform: scale(0.98); opacity: 0.92; }
     button.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); }
     button.danger { background: var(--danger); color: #fff; }
@@ -259,45 +147,10 @@
     button.star-btn { background: var(--star-gold); color: #111827; }
     #auth-error { color: #f87171; font-size: 13px; text-align: center; }
 
-    #app-screen {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      max-width: 780px;
-      width: 100%;
-      margin: 0 auto;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-subtle);
-      border-right: 1px solid var(--border-subtle);
-      position: relative;
-    }
+    #app-screen { display: flex; flex-direction: column; height: 100dvh; max-width: 780px; width: 100%; margin: 0 auto; background: var(--bg-surface); border-left: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); position: relative; }
 
-    /* Чистая шапка в стиле второго снимка */
-    .header {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--border-subtle);
-      z-index: 10;
-    }
-
-    .header h3 {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.25px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
+    .header { background: var(--bg-elevated); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--border-subtle); z-index: 10; }
+    .header h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 7px; }
     .header-sub { font-size: 11.5px; color: var(--accent); margin-top: 1px; min-height: 14px; }
 
     .net-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
@@ -309,25 +162,21 @@
     .rating-pill.r-violet { background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.42); color: #c084fc; }
     .gifts-count-pill { display: inline-flex; align-items: center; gap: 4px; background: rgba(236, 72, 153, 0.14); border: 1px solid rgba(236, 72, 153, 0.32); color: #f472b6; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
 
-    .compose-circle-btn { width: 34px; height: 34px; border-radius: 11px; padding: 0; background: var(--accent-grad); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+    .compose-circle-btn { width: 34px; height: 34px; border-radius: 50%; padding: 0; background: var(--accent-grad); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
     .icon-btn { background: var(--bg-input); border: 1px solid var(--border-subtle); padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text-primary); white-space: nowrap; }
     .icon-btn.ghost { background: none; border: none; padding: 6px 7px; font-size: 15px; color: var(--accent); }
     .icon-btn.red { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
     body.theme-light .icon-btn.red { color: #dc2626; }
 
+    /* Только галочка */
     .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--accent-grad); color: #fff; font-size: 9.5px; font-weight: 800; flex-shrink: 0; }
     .verified-badge.gold { background: var(--star-gold); color: #111827; }
     .verified-badge.lg { width: 20px; height: 20px; font-size: 12px; }
     .name-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-    .role-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border-subtle); background: var(--bg-input); color: var(--text-primary); white-space: nowrap; }
-    .admin-crown-badge { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.38); color: var(--star-gold); white-space: nowrap; }
-    .admin-crown-badge.super { background: rgba(168, 85, 247, 0.16); border-color: rgba(168, 85, 247, 0.42); color: #d8b4fe; }
-    body.theme-light .admin-crown-badge.super { color: #7c3aed; }
-    .avatar.admin-ring { box-shadow: 0 0 0 2px var(--star-gold); }
-    .msg-author .admin-name-highlight { color: var(--star-gold); font-weight: 700; }
-
-    .mood-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--bg-input); color: var(--text-secondary); font-weight: 500; }
+    /* Роли и статусы — видны ТОЛЬКО внутри профиля */
+    .profile-only-role { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+    .profile-only-role.admin { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: var(--star-gold); }
     .status-pill { font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 700; text-transform: uppercase; }
     .status-pill.frozen { background: var(--accent-soft); color: var(--accent); }
     .status-pill.banned { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
@@ -337,7 +186,6 @@
 
     #freeze-banner { background: rgba(2, 132, 199, 0.16); border-bottom: 1px solid rgba(59, 158, 255, 0.32); color: var(--text-primary); padding: 8px 14px; font-size: 12px; text-align: center; }
 
-    /* Лента историй как на втором снимке */
     #stories-strip { display: flex; gap: 12px; padding: 10px 14px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; background: transparent; }
     .story-bubble-item { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 62px; flex-shrink: 0; cursor: pointer; }
     .story-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #38bdf8, #3b82f6, #a855f7); display: flex; align-items: center; justify-content: center; }
@@ -346,27 +194,16 @@
     .story-ring-inner img { width: 100%; height: 100%; object-fit: cover; }
     .story-label { font-size: 11px; color: var(--text-secondary); max-width: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
 
-    /* Поиск без обрезки текста */
     .search-wrap { padding: 6px 14px 8px; background: transparent; display: flex; gap: 8px; }
     .search-input { flex: 1; min-width: 0; border-radius: 999px; padding: 9px 14px; font-size: 14px; background: var(--bg-input); border: 1px solid transparent; }
     .search-input:focus { border-color: var(--border-focus); }
 
-    /* Вкладки-фильтры с плавным горизонтальным скроллом */
-    .tabs-row { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--border-subtle); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; background: transparent; }
-    .tab-pill { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--bg-input); color: var(--text-secondary); cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: background 0.14s ease, color 0.14s ease; }
+    .tabs-row { display: flex; gap: 6px; padding: 4px 14px 10px; border-bottom: 1px solid var(--border-subtle); overflow-x: auto; -webkit-overflow-scrolling: touch; align-items: center; }
+    .tab-pill { padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--bg-input); color: var(--text-secondary); cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .tab-pill.active { background: var(--accent); color: #fff; }
     .tab-pill .pill-cnt { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10.5px; background: rgba(255,255,255,0.16); }
 
-    #chat-list, #contacts-list {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 4px 0 88px;
-      background-color: var(--bg-surface);
-      background-position: center;
-      background-repeat: no-repeat;
-    }
-
+    #chat-list, #contacts-list { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 0 88px; background-color: var(--bg-surface); background-position: center; background-repeat: no-repeat; }
     .chat-item { padding: 9px 14px; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: background 0.12s ease; }
     .chat-item:hover { background: var(--bg-row-hover); }
     .chat-item.pinned-chat { background: rgba(59, 158, 255, 0.06); }
@@ -379,10 +216,10 @@
     .avatar.frame-gold { box-shadow: 0 0 0 2px #fbbf24; }
     .avatar.frame-violet { box-shadow: 0 0 0 2px #a855f7; }
     .avatar.frame-cyberpink { box-shadow: 0 0 0 2px #ec4899; }
-    .avatar.group-av { background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%); }
-    .avatar.channel-av { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
-    .avatar.saved-av { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-    .avatar.lg { width: 88px; height: 88px; border-radius: var(--av-radius); font-size: 30px; margin: 0 auto; }
+    .avatar.group-av { background: linear-gradient(135deg, #5c6bc0 0%, #3949ab 100%); }
+    .avatar.channel-av { background: linear-gradient(135deg, #ab47bc 0%, #7e57c2 100%); }
+    .avatar.saved-av { background: linear-gradient(135deg, #26a69a 0%, #00897b 100%); }
+    .avatar.lg { width: 96px; height: 96px; border-radius: 50%; font-size: 34px; margin: 0 auto; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35); }
     .avatar img, .msg-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .online-badge-dot { position: absolute; right: 1px; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: var(--success); border: 2px solid var(--bg-surface); }
@@ -397,105 +234,71 @@
     body.theme-light .msg.mine .read-check { color: #2b7de9; }
     .read-check.seen { color: #38bdf8; font-weight: 700; }
 
-    /* Нижний док как на втором снимке */
-    #bottom-dock {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--bg-elevated);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 6px 8px 10px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      z-index: 20;
-    }
+    #bottom-dock { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg-elevated); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border-top: 1px solid var(--border-subtle); padding: 6px 8px 10px; display: flex; justify-content: space-around; align-items: center; z-index: 20; }
     #bottom-dock.dock-solid { background: var(--bg-card); backdrop-filter: none; }
     #bottom-dock.dock-accent { border-top-color: var(--accent); }
-
     .dock-item { background: none; border: none; padding: 4px 6px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 600; color: var(--text-secondary); position: relative; flex: 1; }
     .dock-item.active { color: var(--accent); }
     .dock-icon { font-size: 19px; line-height: 1; }
     .dock-count { position: absolute; top: 0; right: 16%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
-    .tg-menu-group {
-      margin: 12px 14px 0;
+    .tg-menu-group { margin: 12px 14px 0; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
+    .tg-menu-btn { width: 100%; background: transparent; color: var(--text-primary); border: none; border-bottom: 1px solid var(--border-subtle); border-radius: 0; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; text-align: left; }
+    .tg-menu-btn:last-child { border-bottom: none; }
+    .tg-menu-btn:hover { background: var(--bg-row-hover); }
+    .tg-menu-left { display: flex; align-items: center; gap: 12px; }
+    .tg-menu-icon { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; flex-shrink: 0; }
+    .tg-menu-arrow { color: var(--text-secondary); font-size: 18px; }
+
+    /* Шапка профиля в стиле 2-го снимка */
+    .tg-profile-hero {
+      padding: 24px 18px 20px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(59, 158, 255, 0.14) 0%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .tg-profile-title { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .tg-profile-sub { font-size: 13px; color: var(--text-secondary); }
+    .tg-quick-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+
+    /* Строки информации в стиле карточки TG */
+    .tg-info-list {
+      margin: 0 14px 12px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--card-radius);
       overflow: hidden;
     }
-    .tg-menu-btn {
-      width: 100%;
-      background: transparent;
-      color: var(--tg-text);
-      border: none;
+    .tg-info-row {
+      padding: 11px 16px;
       border-bottom: 1px solid var(--border-subtle);
-      border-radius: 0;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 500;
-      text-align: left;
-    }
-    .tg-menu-btn:last-child { border-bottom: none; }
-    .tg-menu-btn:hover { background: var(--bg-row-hover); }
-    .tg-menu-left { display: flex; align-items: center; gap: 12px; }
-    .tg-menu-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .tg-menu-arrow { color: var(--text-secondary); font-size: 18px; }
-
-    #settings-subview {
       display: flex;
       flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background-color: var(--bg-canvas);
-      padding-bottom: 92px;
+      gap: 2px;
     }
+    .tg-info-row:last-child { border-bottom: none; }
+    .tg-info-label { font-size: 12px; color: var(--text-secondary); }
+    .tg-info-val { font-size: 14.5px; color: var(--text-primary); word-break: break-word; }
+    .tg-info-link { color: var(--accent); font-weight: 500; }
 
-    #pin-banner { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
+    #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 92px; }
+
+    #pin-banner { background: var(--tg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
     .pin-left { border-left: 2.5px solid var(--accent); padding-left: 9px; overflow: hidden; }
     .pin-title { color: var(--accent); font-weight: 700; font-size: 11px; }
     .pin-text { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    #room-search-bar { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+    #room-search-bar { background: var(--tg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
     .msg-highlight .msg { outline: 2px solid var(--star-gold); }
     mark.search-hit { background: rgba(251, 191, 36, 0.35); color: inherit; border-radius: 4px; padding: 0 2px; }
 
-    #bulk-action-bar { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    #bulk-action-bar { background: var(--tg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
 
     #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
-    #messages {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      background-color: var(--bg-canvas);
-      background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-      background-size: 20px 20px;
-      background-position: center;
-      background-repeat: repeat;
-    }
+    #messages { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; display: flex; flex-direction: column; gap: 6px; background-color: var(--bg-canvas); background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px); background-size: 20px 20px; background-position: center; background-repeat: repeat; }
 
     .system-msg { align-self: center; background: rgba(0, 0, 0, 0.28); color: #e2e8f0; font-size: 12px; padding: 4px 12px; border-radius: 999px; max-width: 90%; text-align: center; margin: 4px 0; }
     body.theme-light .system-msg { background: rgba(15, 23, 42, 0.08); color: #334155; }
@@ -505,16 +308,7 @@
     .msg-wrap.other { align-self: flex-start; align-items: flex-start; }
     .msg-wrap.selected-msg .msg { outline: 2px solid var(--accent); }
 
-    .msg {
-      padding: 9px 13px;
-      border-radius: 17px;
-      font-size: 15px;
-      line-height: 1.42;
-      word-break: break-word;
-      width: fit-content;
-      max-width: 100%;
-      cursor: pointer;
-    }
+    .msg { padding: 9px 13px; border-radius: 17px; font-size: 15px; line-height: 1.42; word-break: break-word; width: fit-content; max-width: 100%; cursor: pointer; }
     .msg.mine { background: var(--mine-grad); color: #fff; border-bottom-right-radius: 4px; }
     body.theme-light .msg.mine { color: #0f172a; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); }
     .msg.other { background: var(--other-bg); color: var(--text-primary); border-bottom-left-radius: 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12); }
@@ -533,28 +327,8 @@
     .reaction-pill { background: var(--bg-card); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 999px; padding: 2px 8px; font-size: 11.5px; cursor: pointer; font-weight: 600; }
     .reaction-pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    #msg-action-sheet {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 85;
-      padding: 14px;
-    }
-    .msg-sheet-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    #msg-action-sheet { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(6px); display: flex; align-items: flex-end; justify-content: center; z-index: 85; padding: 14px; }
+    .msg-sheet-card { width: 100%; max-width: 430px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .sheet-emoji-bar { display: flex; justify-content: space-around; background: var(--bg-input); padding: 8px; border-radius: 14px; }
     .sheet-emoji-btn { font-size: 22px; background: none; border: none; padding: 4px 8px; border-radius: 10px; }
     .sheet-emoji-btn:hover { background: var(--bg-row-hover); }
@@ -577,17 +351,7 @@
     .quick-chip { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 5px 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; cursor: pointer; }
     .sticker-chip { background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 3px 8px; font-size: 18px; cursor: pointer; }
 
-    #photo-preview-bar, #reply-banner, #queue-banner {
-      background: var(--tg-elevated);
-      border-top: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--accent);
-      padding: 7px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-    }
+    #photo-preview-bar, #reply-banner, #queue-banner { background: var(--tg-elevated); border-top: 1px solid var(--border-subtle); border-left: 3px solid var(--accent); padding: 7px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
     #reply-text-preview { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     #char-counter-bar { background: var(--tg-elevated); padding: 3px 14px 0; font-size: 11px; color: var(--text-secondary); display: flex; justify-content: space-between; }
@@ -600,35 +364,14 @@
 
     @keyframes pulseRec { 0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); } 70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } }
 
-    #profile-view, #peer-view, #admin-view, #contacts-view {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      background-color: var(--bg-canvas);
-      background-position: center;
-      background-repeat: no-repeat;
-      padding-bottom: 92px;
-    }
+    #profile-view, #peer-view, #admin-view, #contacts-view { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); background-position: center; background-repeat: no-repeat; padding-bottom: 92px; }
 
-    .profile-card {
-      margin: 12px 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .profile-card { margin: 12px 14px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .profile-card.accent-purple { border-color: rgba(168, 85, 247, 0.45); }
     .profile-card.accent-pink { border-color: rgba(236, 72, 153, 0.45); }
     .profile-card.accent-emerald { border-color: rgba(16, 185, 129, 0.45); }
     .profile-card.accent-gold { border-color: rgba(251, 191, 36, 0.5); }
 
-    .profile-top { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-    .profile-nick { font-size: 20px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .avatar-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .avatar-actions button { padding: 8px 13px; font-size: 13px; border-radius: 12px; }
     .verify-status { font-size: 13px; padding: 8px 12px; border-radius: 12px; background: var(--bg-input); color: var(--text-secondary); text-align: center; }
@@ -651,17 +394,7 @@
     .gift-name { font-size: 11px; font-weight: 600; color: var(--text-primary); }
     .gift-from { font-size: 10px; color: var(--text-secondary); }
 
-    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal, #rating-modal, #poll-modal, #gift-detail-modal, #story-create-modal, #story-view-modal, #mini-profile-modal, #comments-modal, #bookmarks-modal, #trash-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 60;
-      padding: 16px;
-    }
+    #forward-modal, #lightbox-modal, #gift-modal, #new-chat-modal, #rating-modal, #poll-modal, #gift-detail-modal, #story-create-modal, #story-view-modal, #mini-profile-modal, #comments-modal, #bookmarks-modal, #trash-modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; z-index: 60; padding: 16px; }
     .modal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); width: 100%; max-width: 390px; max-height: 85dvh; display: flex; flex-direction: column; overflow: hidden; }
     .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
     .modal-list { overflow-y: auto; }
@@ -723,7 +456,7 @@
   <div id="app-screen" class="hidden">
     <div id="freeze-banner" class="hidden"></div>
 
-    <!-- Список чатов (чистая шапка как на 2-м снимке) -->
+    <!-- Список чатов -->
     <div id="list-view" style="display:flex; flex-direction:column; height:100%;">
       <div class="header">
         <button class="icon-btn ghost" style="padding-left:0;" onclick="markAllChatsRead()">✓ Проч.</button>
@@ -875,7 +608,7 @@
     <div id="admin-view" class="hidden">
       <div class="header">
         <h3>🛡️ Админ-панель</h3>
-        <span id="admin-role-indicator" class="admin-crown-badge super">👑 Админ</span>
+        <span id="admin-role-indicator" class="profile-only-role admin">Админ</span>
       </div>
 
       <div class="profile-card">
@@ -936,19 +669,19 @@
           <button class="secondary" style="flex:1;" onclick="adminActionFromScreen('verify_off')">Снять галочку</button>
         </div>
         <div>
-          <label class="field-label" for="admin-special-badge">Значок роли / статуса</label>
+          <label class="field-label" for="admin-special-badge">Роль в профиле</label>
           <select id="admin-special-badge">
-            <option value="none">Без спец-значка</option>
-            <option value="blogger">🎬 Блогер</option>
-            <option value="dev">💻 Разработчик</option>
-            <option value="vip">💎 VIP</option>
-            <option value="sponsor">🌟 Спонсор</option>
-            <option value="legend">👑 Легенда</option>
+            <option value="none">Без роли</option>
+            <option value="blogger">Блогер</option>
+            <option value="dev">Разработчик</option>
+            <option value="vip">VIP</option>
+            <option value="sponsor">Спонсор</option>
+            <option value="legend">Легенда</option>
           </select>
         </div>
         <div class="admin-row">
-          <button style="flex:1;" onclick="adminSetSpecialBadge(false)">Применить значок</button>
-          <button class="secondary" style="flex:1;" onclick="adminSetSpecialBadge(true)">Убрать значок</button>
+          <button style="flex:1;" onclick="adminSetSpecialBadge(false)">Применить роль</button>
+          <button class="secondary" style="flex:1;" onclick="adminSetSpecialBadge(true)">Убрать роль</button>
         </div>
         <div class="admin-row">
           <button style="flex:1;" onclick="adminActionFromScreen('admin_on')">🛡️ Назначить админом</button>
@@ -1032,24 +765,22 @@
         <button class="icon-btn red" onclick="signOut()">Выйти</button>
       </div>
 
-      <div id="my-profile-card" class="profile-card">
-        <div class="profile-top">
-          <div id="profile-avatar" class="avatar lg">U</div>
-          <div id="profile-display-name" class="profile-nick">@user</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <span id="my-rating-badge" class="rating-pill" onclick="openRatingModal(currentUser.id)">👑 Уровень 1 · 100</span>
-            <span id="profile-stars-balance" class="stars-pill">⭐ 0</span>
-            <span id="my-gifts-count-badge" class="gifts-count-pill">🎁 0</span>
-          </div>
-          <div id="profile-email" class="chat-sub"></div>
-          <div id="profile-days-badge" class="chat-sub"></div>
+      <div id="my-profile-card" class="tg-profile-hero">
+        <div id="profile-avatar" class="avatar lg">U</div>
+        <div id="profile-display-name" class="tg-profile-title">@user</div>
+        <div id="profile-who-am-i" class="tg-profile-sub"></div>
+        <div class="tg-quick-pills">
+          <span id="my-rating-badge" class="rating-pill" onclick="openRatingModal(currentUser.id)">👑 Уровень 1 · 100</span>
+          <span id="profile-stars-balance" class="stars-pill">⭐ 0</span>
+          <span id="my-gifts-count-badge" class="gifts-count-pill">🎁 0</span>
         </div>
-        <div id="profile-verify-box" class="verify-status">Верификация не выдана</div>
+        <div id="profile-email" class="tg-profile-sub"></div>
+        <div id="profile-days-badge" class="tg-profile-sub"></div>
       </div>
 
       <div class="tg-menu-group">
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-profile')">
-          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b82f6;">👤</span><span>Мой профиль и юзы</span></span>
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">👤</span><span>Мой профиль и юзы</span></span>
           <span class="tg-menu-arrow">›</span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-appearance')">
@@ -1423,61 +1154,73 @@
     <div id="peer-view" class="hidden">
       <div class="header">
         <button class="icon-btn ghost" onclick="closePeerView()">← Назад</button>
-        <h3 id="peer-header-title">Информация</h3>
+        <h3 id="peer-header-title">Профиль</h3>
         <div style="width:52px;"></div>
       </div>
-      <div id="peer-profile-card" class="profile-card">
-        <div class="profile-top">
-          <div id="peer-avatar" class="avatar lg">U</div>
-          <input id="group-avatar-input" type="file" accept="image/*" class="hidden" onchange="uploadGroupAvatar(event)" />
-          <div id="group-avatar-actions" class="avatar-actions hidden">
-            <button type="button" class="secondary" onclick="document.getElementById('group-avatar-input').click()">Сменить аватар</button>
-            <button type="button" id="toggle-readonly-btn" class="secondary" onclick="toggleGroupReadOnly()">🔇 Режим чтения</button>
-            <button type="button" id="toggle-channel-comments-btn" class="secondary" onclick="toggleChannelComments()">💬 Комменты</button>
-            <button type="button" id="toggle-channel-author-btn" class="secondary" onclick="toggleChannelShowAuthor()">✍️ Подпись автора</button>
-          </div>
-          <div id="peer-display-name" class="profile-nick">@user</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <span id="peer-rating-badge" class="rating-pill hidden">👑 Уровень 1 · 100</span>
-            <span id="peer-gifts-count-badge" class="gifts-count-pill hidden">🎁 0</span>
-          </div>
+
+      <div class="tg-profile-hero">
+        <div id="peer-avatar" class="avatar lg">U</div>
+        <input id="group-avatar-input" type="file" accept="image/*" class="hidden" onchange="uploadGroupAvatar(event)" />
+        <div id="peer-display-name" class="tg-profile-title">@user</div>
+        <div id="peer-who-is-he" class="tg-profile-sub"></div>
+        <div class="tg-quick-pills">
+          <span id="peer-rating-badge" class="rating-pill hidden">👑 Уровень 1 · 100</span>
+          <span id="peer-gifts-count-badge" class="gifts-count-pill hidden">🎁 0</span>
         </div>
-        <div id="peer-verify-box" class="verify-status">Обычный аккаунт</div>
-        <div id="peer-mod-reason" class="hint-box hidden"></div>
-        <div class="admin-row">
-          <button id="peer-write-btn" class="hidden" style="flex:1;" onclick="writeToCurrentPeer()">💬 Написать</button>
-          <button id="send-gift-btn" class="gift-btn hidden" style="flex:1;" onclick="openGiftModal()">🎁 Подарить за ⭐</button>
+      </div>
+
+      <div id="group-avatar-actions" class="avatar-actions hidden" style="margin-bottom:10px;">
+        <button type="button" class="secondary" onclick="document.getElementById('group-avatar-input').click()">Аватар</button>
+        <button type="button" id="toggle-readonly-btn" class="secondary" onclick="toggleGroupReadOnly()">🔇 Чтение</button>
+        <button type="button" id="toggle-channel-comments-btn" class="secondary" onclick="toggleChannelComments()">💬 Комменты</button>
+        <button type="button" id="toggle-channel-author-btn" class="secondary" onclick="toggleChannelShowAuthor()">✍️ Автор</button>
+      </div>
+
+      <div class="admin-row" style="margin:0 14px 12px;">
+        <button id="peer-write-btn" class="hidden" style="flex:1;" onclick="writeToCurrentPeer()">💬 Написать</button>
+        <button id="send-gift-btn" class="gift-btn hidden" style="flex:1;" onclick="openGiftModal()">🎁 Подарить</button>
+      </div>
+
+      <div class="tg-info-list">
+        <div id="peer-info-username-row" class="tg-info-row">
+          <span class="tg-info-label">имя пользователя</span>
+          <span id="peer-info-username-val" class="tg-info-val tg-info-link">@user</span>
         </div>
-        <button id="peer-admin-jump-btn" class="secondary hidden" onclick="jumpToPeerInAdmin()">🛡️ Управлять в Админке</button>
-        <button id="block-peer-btn" class="danger hidden" onclick="toggleBlockCurrentPeer()">🚫 Заблокировать</button>
-        <div id="peer-private-note-wrap" class="hidden">
-          <span class="field-label">Личная заметка о собеседнике (видна только тебе)</span>
-          <div class="admin-row">
+        <div id="peer-daily-status-wrap" class="tg-info-row hidden">
+          <span class="tg-info-label">статус дня</span>
+          <span id="peer-daily-status" class="tg-info-val"></span>
+        </div>
+        <div id="peer-bio-wrap" class="tg-info-row">
+          <span class="tg-info-label" id="peer-bio-label">о себе</span>
+          <span id="peer-bio" class="tg-info-val">Пользователь пока ничего не написал о себе.</span>
+          <button id="edit-chat-desc-btn" class="secondary hidden" style="margin-top:8px; width:100%;" onclick="editCurrentChatDescription()">✏️ Изменить описание</button>
+        </div>
+        <div id="peer-private-note-wrap" class="tg-info-row hidden">
+          <span class="tg-info-label">личная заметка (видна только вам)</span>
+          <div class="admin-row" style="margin-top:4px;">
             <input id="peer-private-note-input" type="text" placeholder="Заметка..." style="flex:1;" />
             <button type="button" class="secondary" onclick="savePeerPrivateNote()">💾</button>
           </div>
         </div>
-        <div id="peer-daily-status-wrap" class="hidden">
-          <span class="field-label">Статус дня</span>
-          <div id="peer-daily-status" class="bio-box"></div>
-        </div>
-        <div id="peer-bio-wrap">
-          <span class="field-label" id="peer-bio-label">О себе</span>
-          <div id="peer-bio" class="bio-box">Пользователь пока ничего не написал о себе.</div>
-          <button id="edit-chat-desc-btn" class="secondary hidden" style="margin-top:8px; width:100%;" onclick="editCurrentChatDescription()">✏️ Изменить описание</button>
-        </div>
-        <div id="peer-gifts-wrap" class="hidden">
-          <span class="field-label">Подарки пользователя (нажми на подарок)</span>
-          <div id="peer-gifts-list" class="gifts-grid"></div>
-        </div>
-        <div id="group-members-wrap" class="hidden">
-          <span class="field-label">Участники (тап по нику — упомянуть в чате)</span>
-          <div id="group-members-list" style="display:flex; flex-direction:column; gap:8px; margin-top:6px;"></div>
-        </div>
+      </div>
+
+      <div id="peer-gifts-wrap" class="profile-card hidden">
+        <strong>🎁 Подарки</strong>
+        <div id="peer-gifts-list" class="gifts-grid"></div>
+      </div>
+
+      <div id="group-members-wrap" class="profile-card hidden">
+        <strong>Участники (тап по нику — упомянуть)</strong>
+        <div id="group-members-list" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+      </div>
+
+      <div class="admin-row" style="margin:0 14px 12px;">
+        <button id="peer-admin-jump-btn" class="secondary hidden" style="flex:1;" onclick="jumpToPeerInAdmin()">🛡️ В админку</button>
+        <button id="block-peer-btn" class="danger hidden" style="flex:1;" onclick="toggleBlockCurrentPeer()">🚫 Заблокировать</button>
       </div>
     </div>
 
-    <!-- Нижняя панель навигации в стиле 2-го снимка -->
+    <!-- Нижняя панель навигации -->
     <div id="bottom-dock">
       <button class="dock-item" data-tab="contacts" onclick="switchDockTab('contacts')">
         <span class="dock-icon">👤</span>
@@ -1532,7 +1275,7 @@
       </div>
     </div>
 
-    <!-- Всплывающий мини-профиль -->
+    <!-- Всплывающий мини-профиль (только галочка, без ролей) -->
     <div id="mini-profile-modal" class="hidden" onclick="closeMiniProfileModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
         <div class="modal-head">
@@ -1754,11 +1497,11 @@
       { emoji: '🪐', name: 'Планета', price: 300 }
     ];
     const SPECIAL_BADGES = {
-      blogger: { label: 'Блогер', icon: '🎬', cls: 'blogger' },
-      dev: { label: 'Разработчик', icon: '💻', cls: 'dev' },
-      vip: { label: 'VIP', icon: '💎', cls: 'vip' },
-      sponsor: { label: 'Спонсор', icon: '🌟', cls: 'sponsor' },
-      legend: { label: 'Легенда', icon: '👑', cls: 'legend' }
+      blogger: { label: 'Блогер', icon: '🎬' },
+      dev: { label: 'Разработчик', icon: '💻' },
+      vip: { label: 'VIP', icon: '💎' },
+      sponsor: { label: 'Спонсор', icon: '🌟' },
+      legend: { label: 'Легенда', icon: '👑' }
     };
     const FRAME_COSTS = { none: 0, neon: 0, emerald: 30, violet: 40, gold: 50, cyberpink: 60 };
     const TIMER_STEPS = [
@@ -1815,6 +1558,21 @@
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
+    }
+
+    /* Роль и статус — видны ТОЛЬКО в профиле */
+    function profileRoleDescriptionHtml(profile) {
+      if (!profile) return '';
+      const parts = [];
+      if (isProfileSuperAdmin(profile)) parts.push('<span class="profile-only-role admin">👑 Главный администратор</span>');
+      else if (profile.is_staff_admin) parts.push('<span class="profile-only-role admin">🛡️ Администратор</span>');
+      if (profile.special_badge && SPECIAL_BADGES[profile.special_badge]) {
+        const b = SPECIAL_BADGES[profile.special_badge];
+        parts.push(`<span class="profile-only-role">${b.icon} ${b.label}</span>`);
+      }
+      if (profile.is_frozen) parts.push('<span class="status-pill frozen">❄️ Заморожен</span>');
+      if (profile.is_banned) parts.push('<span class="status-pill banned">⛔ Заблокирован</span>');
+      return parts.join('');
     }
 
     function openSettingsSection(sectionId) {
@@ -2472,6 +2230,7 @@
       showToast(`Папка «${name}» добавлена`);
     }
 
+    /* Мини-профиль: только галочка, без ролей */
     async function openMiniProfileModal(userId) {
       if (!userId) return;
       const u = profilesCache[userId];
@@ -2483,10 +2242,10 @@
       const online = isUserOnline(userId);
 
       document.getElementById('mini-profile-body').innerHTML = `
-        <div class="avatar lg ${frameClassFor(u)} ${adminAvatarClass(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
-        <div class="profile-nick"><span>@${escapeHtml(nick)}</span>${badgeHtml(u, true)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}</div>
-        <div class="chat-sub">${online ? '🟢 В сети' : '⚫ Был(а) недавно'}</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+        <div class="avatar lg ${frameClassFor(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
+        <div class="tg-profile-title"><span>@${escapeHtml(nick)}</span>${badgeHtml(u, true)}</div>
+        <div class="tg-profile-sub">${online ? 'в сети' : 'был(а) недавно'}</div>
+        <div class="tg-quick-pills">
           <span class="rating-pill">👑 Ур.${rInfo.level} · ${rInfo.pts}</span>
           <span class="gifts-count-pill">🎁 ${gifts.length}</span>
         </div>
@@ -2494,7 +2253,7 @@
         ${isNotMe ? `
           <div class="admin-row" style="width:100%;">
             <button style="flex:1;" onclick="closeMiniProfileModal(); startDirectWithProfile(profilesCache['${userId}']);">💬 Написать</button>
-            <button class="gift-btn" style="flex:1;" onclick="closeMiniProfileModal(); currentPeerId='${userId}'; openGiftModal();">🎁 Подарить ⭐</button>
+            <button class="gift-btn" style="flex:1;" onclick="closeMiniProfileModal(); currentPeerId='${userId}'; openGiftModal();">🎁 Подарить</button>
           </div>
         ` : ''}
       `;
@@ -3115,41 +2874,14 @@
       renderChatList();
     }
 
+    /* В списках и сообщениях — ТОЛЬКО галочка */
     function badgeHtml(profile, large = false) {
       if (!profile || !profile.is_verified) return '';
       const isGold = profile.badge_type === 'gold';
       const cls = ['verified-badge', isGold ? 'gold' : '', large ? 'lg' : ''].filter(Boolean).join(' ');
       return `<span class="${cls}">✓</span>`;
     }
-    function specialBadgeHtml(profile) {
-      const key = profile?.special_badge;
-      if (!key || !SPECIAL_BADGES[key]) return '';
-      const b = SPECIAL_BADGES[key];
-      return `<span class="role-tag ${b.cls}">${b.icon} ${b.label}</span>`;
-    }
-    function isProfileSuperAdmin(profile) { return Boolean(profile && profile.email && profile.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
-    function isProfileAnyAdmin(profile) { return Boolean(profile && (profile.is_staff_admin || isProfileSuperAdmin(profile))); }
-    function adminHighlightBadgeHtml(profile) {
-      if (!profile) return '';
-      if (isProfileSuperAdmin(profile)) return `<span class="admin-crown-badge super">👑 Главный админ</span>`;
-      if (profile.is_staff_admin) return `<span class="admin-crown-badge">🛡️ Админ</span>`;
-      return '';
-    }
-    function adminAvatarClass(profile) { return isProfileAnyAdmin(profile) ? 'admin-ring' : ''; }
-    function moodChipHtml(profile) {
-      if (!profile) return '';
-      const em = (profile.status_emoji || '').trim();
-      const txt = (profile.status_text || '').trim();
-      if (!em && !txt) return '';
-      return `<span class="mood-chip">${escapeHtml(em)}${em && txt ? ' ' : ''}${escapeHtml(txt)}</span>`;
-    }
-    function statusPillsHtml(profile) {
-      if (!profile) return '';
-      let out = '';
-      if (profile.is_frozen) out += `<span class="status-pill frozen">❄️ Заморожен</span>`;
-      if (profile.is_banned) out += `<span class="status-pill banned">⛔ Бан</span>`;
-      return out;
-    }
+
     function avatarInnerHtml(avatarUrl, fallbackLetter) {
       const letter = (fallbackLetter || 'U')[0].toUpperCase();
       if (avatarUrl) return `<img src="${escapeHtml(avatarUrl)}" alt="avatar" onerror="this.remove(); this.parentElement.textContent='${escapeHtml(letter)}';" />`;
@@ -3180,6 +2912,8 @@
 
     function isSuperAdmin() { return (currentUser?.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase(); }
     function isAdminUser() { return isSuperAdmin() || Boolean(profilesCache[currentUser?.id]?.is_staff_admin); }
+    function isProfileSuperAdmin(profile) { return Boolean(profile && profile.email && profile.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()); }
+    function isProfileAnyAdmin(profile) { return Boolean(profile && (profile.is_staff_admin || isProfileSuperAdmin(profile))); }
     function getMyProfile() { return profilesCache[currentUser?.id] || null; }
     function getBlockedSet() {
       const arr = getMyProfile()?.blocked_ids;
@@ -3555,16 +3289,15 @@
       for (const u of users) {
         const nick = u.username || 'user';
         const online = isUserOnline(u.id);
-        const rInfo = getRatingInfo(u.rating_points);
         const div = document.createElement('div');
         div.className = 'chat-item';
         div.innerHTML = `
           <div class="avatar-wrap">
-            <div class="avatar ${frameClassFor(u)} ${adminAvatarClass(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
+            <div class="avatar ${frameClassFor(u)}">${avatarInnerHtml(u.avatar_url, nick)}</div>
             ${online ? '<span class="online-badge-dot"></span>' : ''}
           </div>
           <div class="chat-body">
-            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:var(--accent); font-weight:700;">👑 Ур.${rInfo.level}</span>${moodChipHtml(u)}${statusPillsHtml(u)}</div>
+            <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}</div>
             <div class="chat-sub">${online ? 'в сети' : escapeHtml(u.daily_status || u.bio || 'Нажми, чтобы написать')}</div>
           </div>
         `;
@@ -3627,7 +3360,7 @@
       await loadProfiles();
       hideAllMainScreens();
       document.getElementById('admin-view').classList.remove('hidden');
-      document.getElementById('admin-role-indicator').textContent = isSuperAdmin() ? '👑 Главный админ' : '🛡️ Назначенный админ';
+      document.getElementById('admin-role-indicator').textContent = isSuperAdmin() ? '👑 Главный админ' : '🛡️ Админ';
       document.getElementById('admin-screen-msg').textContent = '';
       document.getElementById('admin-stars-msg').textContent = '';
       document.getElementById('admin-channel-msg').textContent = '';
@@ -3647,7 +3380,7 @@
       const bannedCnt = all.filter(u => u.is_banned).length;
       box.innerHTML = `
         <span class="role-tag">👥 Всего: ${all.length}</span>
-        <span class="admin-crown-badge">🛡️ Админов: ${adminsCnt}</span>
+        <span class="profile-only-role admin">🛡️ Админов: ${adminsCnt}</span>
         <span class="role-tag">✓ Вериф: ${verifCnt}</span>
         <span class="status-pill banned">⛔ Бан: ${bannedCnt}</span>
       `;
@@ -3674,7 +3407,7 @@
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:12px;">
             <div style="min-width:0;">
-              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}${adminHighlightBadgeHtml(u)}${specialBadgeHtml(u)}<span style="font-size:11px; color:var(--star-gold);">⭐ ${stars}</span><span style="font-size:11px; color:var(--accent);">👑 ${rInfo.pts}</span>${statusPillsHtml(u)}</div>
+              <div class="name-row"><strong>@${escapeHtml(nick)}</strong>${badgeHtml(u)}<span style="font-size:11px; color:var(--star-gold);">⭐ ${stars}</span><span style="font-size:11px; color:var(--accent);">👑 ${rInfo.pts}</span></div>
               <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(reasonNote ? 'Причина: ' + reasonNote : (u.bio || 'Без описания'))}</div>
             </div>
             <button class="icon-btn" onclick="selectAdminUserNick('${escapeHtml(nick)}')">Выбрать</button>
@@ -3712,7 +3445,7 @@
 
       await loadProfiles();
       renderAdminUsersList();
-      const label = badgeVal === 'none' ? `Снят спец-значок с @${target.username}` : `Выдан значок «${SPECIAL_BADGES[badgeVal].label}» для @${target.username}`;
+      const label = badgeVal === 'none' ? `Снята роль с @${target.username}` : `Выдана роль «${SPECIAL_BADGES[badgeVal].label}» для @${target.username}`;
       logAdminAction(label);
       msgEl.style.color = '#22c55e';
       msgEl.textContent = label;
@@ -3967,15 +3700,13 @@
     function renderProfileHeader(me) {
       const nick = me.username || currentUser.email.split('@')[0];
       const avEl = document.getElementById('profile-avatar');
-      avEl.className = `avatar lg ${frameClassFor(me)} ${adminAvatarClass(me)}`;
+      avEl.className = `avatar lg ${frameClassFor(me)}`;
       avEl.innerHTML = avatarInnerHtml(me.avatar_url, nick);
-
-      const card = document.getElementById('my-profile-card');
-      card.className = `profile-card ${accentClassFor(me)}`;
 
       const rInfo = getRatingInfo(me.rating_points);
       document.getElementById('my-rating-badge').textContent = `👑 Уровень ${rInfo.level} · ${rInfo.pts}`;
-      document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}${adminHighlightBadgeHtml(me)}${specialBadgeHtml(me)}${moodChipHtml(me)}${statusPillsHtml(me)}`;
+      document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}`;
+      document.getElementById('profile-who-am-i').innerHTML = profileRoleDescriptionHtml(me);
 
       const firstTs = parseInt(localStorage.getItem('mg_first_seen_ts') || String(Date.now()), 10);
       const days = Math.max(1, Math.floor((Date.now() - firstTs) / 86400000) + 1);
@@ -4103,7 +3834,7 @@
       const vBox = document.getElementById('profile-verify-box');
       if (me.is_verified) {
         vBox.className = 'verify-status ' + (me.badge_type === 'gold' ? 'gold' : 'ok');
-        vBox.textContent = me.badge_type === 'gold' ? 'Аккаунт верифицирован · Золотая галочка' : 'Аккаунт верифицирован · Синяя галочка';
+        vBox.textContent = me.badge_type === 'gold' ? 'Верифицирован · Золотая галочка' : 'Верифицирован · Синяя галочка';
       } else {
         vBox.className = 'verify-status';
         vBox.textContent = 'Верификация не выдана';
@@ -4128,6 +3859,7 @@
       showToast('Заметка сохранена');
     }
 
+    /* Профиль собеседника или канала — здесь видны роли и статусы */
     async function openRoomInfo() {
       if (!currentChatMeta || currentChatMeta.isSaved) return;
       document.getElementById('room-view').classList.add('hidden');
@@ -4138,29 +3870,24 @@
         const peer = profilesCache[currentChatMeta.dmProfile.id] || currentChatMeta.dmProfile;
         currentPeerId = peer.id;
 
-        document.getElementById('peer-profile-card').className = `profile-card ${accentClassFor(peer)}`;
         document.getElementById('group-avatar-actions').classList.add('hidden');
         document.getElementById('edit-chat-desc-btn').classList.add('hidden');
         document.getElementById('peer-header-title').textContent = 'Профиль';
-        document.getElementById('peer-avatar').className = `avatar lg ${frameClassFor(peer)} ${adminAvatarClass(peer)}`;
+        document.getElementById('peer-avatar').className = `avatar lg ${frameClassFor(peer)}`;
         document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(peer.avatar_url, peer.username);
-        document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}${adminHighlightBadgeHtml(peer)}${specialBadgeHtml(peer)}${moodChipHtml(peer)}${statusPillsHtml(peer)}`;
+        document.getElementById('peer-display-name').innerHTML = `<span>@${escapeHtml(peer.username)}</span>${badgeHtml(peer, true)}`;
+
+        const online = isUserOnline(peer.id);
+        const roleHtml = profileRoleDescriptionHtml(peer);
+        document.getElementById('peer-who-is-he').innerHTML = `${online ? 'в сети' : 'был(а) недавно'}${roleHtml ? ' · ' + roleHtml : ''}`;
+
+        document.getElementById('peer-info-username-val').textContent = `@${peer.username}`;
 
         const rInfo = getRatingInfo(peer.rating_points);
         const rBadge = document.getElementById('peer-rating-badge');
         rBadge.classList.remove('hidden');
         rBadge.textContent = `👑 Уровень ${rInfo.level} · ${rInfo.pts}`;
         rBadge.onclick = () => openRatingModal(peer.id);
-
-        const vBox = document.getElementById('peer-verify-box');
-        if (isProfileAnyAdmin(peer)) { vBox.className = 'verify-status gold'; vBox.textContent = 'Администрация MiniGram · Расширенные права'; }
-        else if (peer.is_verified) { vBox.className = 'verify-status ' + (peer.badge_type === 'gold' ? 'gold' : 'ok'); vBox.textContent = peer.badge_type === 'gold' ? 'Подтверждённый аккаунт (Gold)' : 'Подтверждённый аккаунт'; }
-        else { vBox.className = 'verify-status'; vBox.textContent = 'Пользователь MiniGram'; }
-
-        const modBox = document.getElementById('peer-mod-reason');
-        const reason = peer.ban_reason || peer.freeze_reason || '';
-        if ((peer.is_banned || peer.is_frozen) && reason) { modBox.classList.remove('hidden'); modBox.innerHTML = `<strong>Причина статуса:</strong> ${escapeHtml(reason)}`; }
-        else modBox.classList.add('hidden');
 
         const dailyWrap = document.getElementById('peer-daily-status-wrap');
         if (peer.daily_status && peer.daily_status.trim()) { dailyWrap.classList.remove('hidden'); document.getElementById('peer-daily-status').textContent = peer.daily_status; }
@@ -4178,7 +3905,7 @@
         blkBtn.textContent = getBlockedSet().has(peer.id) ? '✅ Разблокировать' : '🚫 Заблокировать';
 
         document.getElementById('peer-bio-wrap').classList.remove('hidden');
-        document.getElementById('peer-bio-label').textContent = 'О себе';
+        document.getElementById('peer-bio-label').textContent = 'о себе';
         document.getElementById('peer-gifts-wrap').classList.remove('hidden');
         document.getElementById('group-members-wrap').classList.add('hidden');
         document.getElementById('peer-bio').textContent = peer.bio && peer.bio.trim() ? peer.bio : 'Пользователь пока ничего не написал о себе.';
@@ -4195,7 +3922,6 @@
         currentPeerId = null;
         await loadProfiles();
         const canEdit = canManageCurrentGroup();
-        document.getElementById('peer-profile-card').className = 'profile-card';
         document.getElementById('peer-header-title').textContent = currentChatMeta.isChannel ? 'О канале' : 'О группе';
         document.getElementById('peer-avatar').className = 'avatar lg ' + (currentChatMeta.isChannel ? 'channel-av' : 'group-av');
         document.getElementById('peer-avatar').innerHTML = avatarInnerHtml(currentChatMeta.avatarUrl, currentChatMeta.title || 'К');
@@ -4208,16 +3934,12 @@
           ? channelBadgeHtml({ is_channel: true, is_verified: currentChatMeta.isVerified, badge_type: currentChatMeta.badgeType }, true)
           : '';
         document.getElementById('peer-display-name').innerHTML = `<span>${escapeHtml(currentChatMeta.title)}</span>${chBadge}`;
+        const ownerNick = profilesCache[currentChatMeta.ownerId]?.username || 'создатель';
+        document.getElementById('peer-who-is-he').textContent = `${currentChatMeta.isChannel ? 'Канал' : 'Группа'} · владелец @${ownerNick}`;
+        document.getElementById('peer-info-username-val').textContent = `@${ownerNick}`;
 
         document.getElementById('peer-rating-badge').classList.add('hidden');
         document.getElementById('peer-gifts-count-badge').classList.add('hidden');
-        document.getElementById('peer-verify-box').className = 'verify-status ' + (currentChatMeta.isVerified ? (currentChatMeta.badgeType === 'gold' ? 'gold' : 'ok') : 'ok');
-        const ownerNick = profilesCache[currentChatMeta.ownerId]?.username || 'создатель';
-        const postsCount = Object.values(messagesCache).filter(m => !m.is_system).length;
-        document.getElementById('peer-verify-box').textContent = currentChatMeta.isChannel
-          ? `${currentChatMeta.isVerified ? 'Официальный верифицированный канал' : 'Публичный канал'} · Владелец @${ownerNick} · Постов: ${postsCount}`
-          : `${currentChatMeta.readOnly ? 'Режим «Только чтение»' : 'Группа'} · Владелец @${ownerNick} · Сообщений: ${postsCount}`;
-        document.getElementById('peer-mod-reason').classList.add('hidden');
         document.getElementById('peer-daily-status-wrap').classList.add('hidden');
         document.getElementById('send-gift-btn').classList.add('hidden');
         document.getElementById('peer-write-btn').classList.add('hidden');
@@ -4226,7 +3948,7 @@
         document.getElementById('peer-private-note-wrap').classList.add('hidden');
 
         document.getElementById('peer-bio-wrap').classList.remove('hidden');
-        document.getElementById('peer-bio-label').textContent = currentChatMeta.isChannel ? 'Описание канала' : 'Описание группы';
+        document.getElementById('peer-bio-label').textContent = currentChatMeta.isChannel ? 'описание канала' : 'описание группы';
         document.getElementById('peer-bio').textContent = currentChatMeta.description && currentChatMeta.description.trim() ? currentChatMeta.description : 'Описание пока не добавлено.';
         document.getElementById('edit-chat-desc-btn').classList.toggle('hidden', !canEdit);
 
@@ -4239,14 +3961,13 @@
         (data || []).forEach(row => {
           const p = profilesCache[row.user_id];
           const name = p?.username || 'Участник';
-          const isOwner = row.user_id === currentChatMeta.ownerId;
           const online = isUserOnline(row.user_id);
           const item = document.createElement('div');
           item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
           item.innerHTML = `
             <div style="display:flex; align-items:center; gap:10px;">
-              <div class="avatar ${frameClassFor(p)} ${adminAvatarClass(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
-              <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}${adminHighlightBadgeHtml(p)}${specialBadgeHtml(p)}${moodChipHtml(p)}${isOwner ? '<span class="status-pill owner">Создатель</span>' : ''}${statusPillsHtml(p)}</div>
+              <div class="avatar ${frameClassFor(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
+              <div class="name-row"><strong>@${escapeHtml(name)}</strong>${badgeHtml(p)}</div>
             </div>
             <span style="font-size:11px; color:${online ? '#22c55e' : 'var(--text-secondary)'};">${online ? '● онлайн' : '○'}</span>
           `;
@@ -4623,15 +4344,16 @@
         const isChan = Boolean(item.chat.is_channel);
         const div = document.createElement('div');
         div.className = 'chat-item' + (isPinned ? ' pinned-chat' : '') + (isImportant ? ' important-chat' : '');
-        const avClass = item.isSaved ? 'saved-av' : (isChan ? 'channel-av' : (item.chat.is_group ? 'group-av' : `${frameClassFor(item.otherProfile)} ${adminAvatarClass(item.otherProfile)}`));
+        const avClass = item.isSaved ? 'saved-av' : (isChan ? 'channel-av' : (item.chat.is_group ? 'group-av' : `${frameClassFor(item.otherProfile)}`));
         const avUrl = (item.chat.is_group || isChan) ? item.chat.avatar_url : item.otherProfile?.avatar_url;
         const avContent = item.isSaved ? '🔖' : avatarInnerHtml(avUrl, item.title);
         const online = !item.chat.is_group && !isChan && !item.isSaved && item.otherProfile?.id && isUserOnline(item.otherProfile.id);
 
         const subHtml = item.draftText ? `<span class="draft-label">Черновик:</span> ${escapeHtml(item.draftText)}` : escapeHtml(item.subtitle);
+        /* В списке чатов — ТОЛЬКО галочка */
         const badges = (!item.chat.is_group && !isChan && !item.isSaved)
-          ? badgeHtml(item.otherProfile) + adminHighlightBadgeHtml(item.otherProfile) + moodChipHtml(item.otherProfile) + statusPillsHtml(item.otherProfile)
-          : (isChan ? `<span class="status-pill owner">Канал</span>${channelBadgeHtml(item.chat)}` : '');
+          ? badgeHtml(item.otherProfile)
+          : (isChan ? channelBadgeHtml(item.chat) : '');
 
         div.innerHTML = `
           <div class="avatar-wrap">
@@ -4866,11 +4588,11 @@
       document.getElementById('msg-input').value = getDraftsMap()[chatId] || '';
       onMessageInputChange();
 
-      const headerMood = dmProfile && !isSaved ? moodChipHtml(dmProfile) : '';
+      /* В шапке чата — ТОЛЬКО галочка */
       const extraTitleBadge = isChannel
         ? channelBadgeHtml({ is_channel: true, is_verified: currentChatMeta.isVerified, badge_type: currentChatMeta.badgeType })
-        : (dmProfile && !isSaved ? badgeHtml(dmProfile) + adminHighlightBadgeHtml(dmProfile) : '');
-      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${extraTitleBadge}${headerMood}`;
+        : (dmProfile && !isSaved ? badgeHtml(dmProfile) : '');
+      document.getElementById('room-title').innerHTML = `<span>${escapeHtml(title)}</span>${extraTitleBadge}`;
       hideAllMainScreens();
       document.getElementById('room-view').classList.remove('hidden');
 
@@ -5166,7 +4888,6 @@
       const seen = isMine && isMessageSeenByOthers(msg);
       const isPoll = Boolean(msg.poll_data);
       const stickerMatch = !isPoll && msg.content && msg.content.match(/^\[STICKER:(.+)\]$/);
-      const authorClass = isProfileAnyAdmin(senderProfile) ? 'admin-name-highlight' : '';
       const viewsTag = currentChatMeta?.isChannel ? `<span>👁️ ${Number(msg.views_count || 1)}</span>` : '';
       const timerTag = msg.expire_at ? '<span>⏱️</span>' : '';
       const channelAuthorFoot = (currentChatMeta?.isChannel && currentChatMeta?.showPostAuthor)
@@ -5195,9 +4916,10 @@
 
       const quoteClick = msg.reply_to_id ? `onclick="event.stopPropagation(); document.getElementById('wrap-${msg.reply_to_id}')?.scrollIntoView({behavior:'smooth', block:'center'})"` : '';
 
+      /* Над сообщением — ТОЛЬКО ник и галочка */
       wrap.innerHTML = `
         <div class="msg ${isMine ? 'mine' : 'other'}" onclick="openMsgActionSheet('${msg.id}')" ondblclick="event.stopPropagation(); toggleReaction('${msg.id}', '❤️')">
-          ${!isMine && !currentChatMeta?.isChannel ? `<div class="msg-author" onclick="event.stopPropagation(); openMiniProfileModal('${msg.sender_id}')"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span class="${authorClass}">${escapeHtml(author)}</span>${badgeHtml(senderProfile)}${adminHighlightBadgeHtml(senderProfile)}${specialBadgeHtml(senderProfile)}</div>` : ''}
+          ${!isMine && !currentChatMeta?.isChannel ? `<div class="msg-author" onclick="event.stopPropagation(); openMiniProfileModal('${msg.sender_id}')"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span>${escapeHtml(author)}</span>${badgeHtml(senderProfile)}</div>` : ''}
           ${msg.reply_preview ? `<div class="msg-reply-quote" ${quoteClick}>${escapeHtml(msg.reply_preview)}</div>` : ''}
           ${renderAttachmentHtml(msg.image_url)}
           ${bodyContent}
