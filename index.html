@@ -30,7 +30,7 @@
       --success: #22c55e;
       --star-gold: #fbbf24;
       --av-radius: 50%;
-      --card-radius: 20px;
+      --card-radius: 18px;
     }
 
     body.theme-light {
@@ -71,8 +71,8 @@
       --accent-grad: linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%);
     }
 
-    body.rad-soft { --card-radius: 26px; }
-    body.rad-sharp { --card-radius: 14px; }
+    body.rad-soft { --card-radius: 24px; }
+    body.rad-sharp { --card-radius: 12px; }
 
     body.av-circle { --av-radius: 50%; }
     body.av-squircle { --av-radius: 16px; }
@@ -134,11 +134,11 @@
     #auth-screen h2 { text-align: center; font-size: 23px; font-weight: 700; }
     .auth-sub { text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 4px; }
 
-    input, textarea, select { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px 14px; border-radius: 13px; font-size: 14.5px; outline: none; width: 100%; }
+    input, textarea, select { background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 10px 14px; border-radius: 12px; font-size: 14px; outline: none; width: 100%; }
     input:focus, textarea:focus, select:focus { border-color: var(--border-focus); }
     textarea { resize: none; min-height: 76px; }
 
-    button { background: var(--accent-grad); color: #fff; border: none; padding: 11px 15px; border-radius: 13px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.1s ease, opacity 0.14s ease; }
+    button { background: var(--accent-grad); color: #fff; border: none; padding: 11px 15px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.1s ease, opacity 0.14s ease; }
     button:active { transform: scale(0.98); opacity: 0.92; }
     button.secondary { background: var(--bg-input); color: var(--text-primary); border: 1px solid var(--border-subtle); }
     button.danger { background: var(--danger); color: #fff; }
@@ -168,13 +168,11 @@
     .icon-btn.red { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.3); color: #fca5a5; }
     body.theme-light .icon-btn.red { color: #dc2626; }
 
-    /* Только галочка */
     .verified-badge { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; border-radius: 50%; background: var(--accent-grad); color: #fff; font-size: 9.5px; font-weight: 800; flex-shrink: 0; }
     .verified-badge.gold { background: var(--star-gold); color: #111827; }
     .verified-badge.lg { width: 20px; height: 20px; font-size: 12px; }
     .name-row { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
-    /* Роли и статусы — видны ТОЛЬКО внутри профиля */
     .profile-only-role { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--bg-input); border: 1px solid var(--border-subtle); color: var(--text-secondary); }
     .profile-only-role.admin { background: rgba(251, 191, 36, 0.14); border-color: rgba(251, 191, 36, 0.4); color: var(--star-gold); }
     .status-pill { font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 700; text-transform: uppercase; }
@@ -242,43 +240,56 @@
     .dock-icon { font-size: 19px; line-height: 1; }
     .dock-count { position: absolute; top: 0; right: 16%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
+    /* TG-стиль строк меню с иконками, значением и стрелкой > */
     .tg-menu-group { margin: 12px 14px 0; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
-    .tg-menu-btn { width: 100%; background: transparent; color: var(--text-primary); border: none; border-bottom: 1px solid var(--border-subtle); border-radius: 0; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; font-weight: 500; text-align: left; }
+    .tg-menu-btn { width: 100%; background: transparent; color: var(--text-primary); border: none; border-bottom: 1px solid var(--border-subtle); border-radius: 0; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; text-align: left; }
     .tg-menu-btn:last-child { border-bottom: none; }
     .tg-menu-btn:hover { background: var(--bg-row-hover); }
-    .tg-menu-left { display: flex; align-items: center; gap: 12px; }
-    .tg-menu-icon { width: 30px; height: 30px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; flex-shrink: 0; }
+    .tg-menu-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .tg-menu-icon { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; flex-shrink: 0; }
+    .tg-menu-right { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 14px; flex-shrink: 0; }
     .tg-menu-arrow { color: var(--text-secondary); font-size: 18px; }
 
-    /* Шапка профиля в стиле 2-го снимка */
-    .tg-profile-hero {
-      padding: 24px 18px 20px;
-      text-align: center;
-      background: linear-gradient(180deg, rgba(59, 158, 255, 0.14) 0%, transparent 100%);
+    /* Живое превью чата в разделе Оформление (как в TG) */
+    .tg-theme-preview-box {
+      margin: 12px 14px 0;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--border-subtle);
+      padding: 14px;
+      background: linear-gradient(135deg, rgba(59, 158, 255, 0.16), rgba(168, 85, 247, 0.16));
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      gap: 8px;
     }
-    .tg-profile-title { font-size: 23px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .tg-preview-bubble-in {
+      align-self: flex-start;
+      background: var(--other-bg);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 12px;
+      border-radius: 14px;
+      border-bottom-left-radius: 4px;
+      font-size: 13.5px;
+      max-width: 82%;
+    }
+    .tg-preview-bubble-out {
+      align-self: flex-end;
+      background: var(--mine-grad);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border-bottom-right-radius: 4px;
+      font-size: 13.5px;
+      max-width: 82%;
+    }
+    body.theme-light .tg-preview-bubble-out { color: #0f172a; }
+
+    .tg-profile-hero { padding: 22px 18px 18px; text-align: center; background: linear-gradient(180deg, rgba(59, 158, 255, 0.13) 0%, transparent 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .tg-profile-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .tg-profile-sub { font-size: 13px; color: var(--text-secondary); }
     .tg-quick-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
 
-    /* Строки информации в стиле карточки TG */
-    .tg-info-list {
-      margin: 0 14px 12px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--card-radius);
-      overflow: hidden;
-    }
-    .tg-info-row {
-      padding: 11px 16px;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .tg-info-list { margin: 0 14px 12px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
+    .tg-info-row { padding: 11px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 2px; }
     .tg-info-row:last-child { border-bottom: none; }
     .tg-info-label { font-size: 12px; color: var(--text-secondary); }
     .tg-info-val { font-size: 14.5px; color: var(--text-primary); word-break: break-word; }
@@ -286,16 +297,16 @@
 
     #settings-subview { display: flex; flex-direction: column; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; background-color: var(--bg-canvas); padding-bottom: 92px; }
 
-    #pin-banner { background: var(--tg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
+    #pin-banner { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; cursor: pointer; }
     .pin-left { border-left: 2.5px solid var(--accent); padding-left: 9px; overflow: hidden; }
     .pin-title { color: var(--accent); font-weight: 700; font-size: 11px; }
     .pin-text { color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    #room-search-bar { background: var(--tg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+    #room-search-bar { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
     .msg-highlight .msg { outline: 2px solid var(--star-gold); }
     mark.search-hit { background: rgba(251, 191, 36, 0.35); color: inherit; border-radius: 4px; padding: 0 2px; }
 
-    #bulk-action-bar { background: var(--tg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    #bulk-action-bar { background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle); padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
 
     #room-view { display: flex; flex-direction: column; height: 100%; position: relative; }
     #messages { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px; display: flex; flex-direction: column; gap: 6px; background-color: var(--bg-canvas); background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px); background-size: 20px 20px; background-position: center; background-repeat: repeat; }
@@ -758,7 +769,7 @@
       </div>
     </div>
 
-    <!-- Главный экран Настроек -->
+    <!-- Главный экран Настроек в стиле Telegram -->
     <div id="profile-view" class="hidden">
       <div class="header">
         <h3>Настройки</h3>
@@ -781,23 +792,23 @@
       <div class="tg-menu-group">
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-profile')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">👤</span><span>Мой профиль и юзы</span></span>
-          <span class="tg-menu-arrow">›</span>
+          <span class="tg-menu-right"><span id="menu-sub-username">@user</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-appearance')">
-          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🎨</span><span>Оформление и обои</span></span>
-          <span class="tg-menu-arrow">›</span>
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🎨</span><span>Оформление</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-theme">Тёмная</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-security')">
-          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔒</span><span>Безопасность и приватность</span></span>
-          <span class="tg-menu-arrow">›</span>
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔒</span><span>Конфиденциальность</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-pin">PIN</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-economy')">
-          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">⭐</span><span>MiniStars, подарки и биржа</span></span>
-          <span class="tg-menu-arrow">›</span>
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">⭐</span><span>Мои звёзды и подарки</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-stars">0 ⭐</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-accounts')">
-          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">🔄</span><span>Аккаунты и резервные копии</span></span>
-          <span class="tg-menu-arrow">›</span>
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">🔄</span><span>Аккаунты и данные</span></span>
+          <span class="tg-menu-right"><span>Бэкап</span><span class="tg-menu-arrow">›</span></span>
         </button>
       </div>
     </div>
@@ -810,24 +821,25 @@
         <div style="width:60px;"></div>
       </div>
 
+      <!-- Раздел 1: Мой профиль и юзы -->
       <div id="sec-profile" class="profile-card hidden">
         <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="uploadAvatar(event)" />
         <div class="avatar-actions">
-          <button type="button" class="secondary" onclick="document.getElementById('avatar-file-input').click()">Сменить аватарку</button>
-          <button type="button" class="secondary" onclick="removeAvatar()">Убрать аватарку</button>
+          <button type="button" class="secondary" onclick="document.getElementById('avatar-file-input').click()">Изменить фотографию</button>
+          <button type="button" class="secondary" onclick="removeAvatar()">Убрать фото</button>
         </div>
 
         <div>
-          <label class="field-label" for="edit-username">Основной уникальный юз (без @)</label>
+          <label class="field-label" for="edit-username">Имя пользователя (без @)</label>
           <input id="edit-username" type="text" placeholder="Например: yaroslav_01" oninput="checkUsernameAvailability()" />
           <div id="username-check-hint" style="font-size:12px; margin-top:4px; min-height:16px;"></div>
         </div>
 
         <div>
-          <strong>🔖 Все мои юзы (до 5 запасных)</strong>
+          <strong>🔖 Дополнительные юзы (до 5)</strong>
           <div id="all-my-usernames-summary" class="bio-box" style="margin-top:6px;"></div>
           <div id="extra-usernames-list" style="display:flex; flex-direction:column; gap:8px; margin-top:8px;"></div>
-          <button type="button" class="secondary" style="width:100%; margin-top:8px;" onclick="addExtraUsername()">+ Добавить запасной @юз</button>
+          <button type="button" class="secondary" style="width:100%; margin-top:8px;" onclick="addExtraUsername()">+ Добавить юз</button>
         </div>
 
         <div>
@@ -838,7 +850,7 @@
             <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value='На прогулке 🚶'">На прогулке</span>
             <span class="mood-preset-chip" onclick="document.getElementById('edit-daily-status').value=''">✕ Очистить</span>
           </div>
-          <input id="edit-daily-status" type="text" placeholder="Короткая мысль или статус на сегодня" />
+          <input id="edit-daily-status" type="text" placeholder="Короткая мысль или статус" />
         </div>
 
         <div>
@@ -858,130 +870,146 @@
 
         <div>
           <label class="field-label" for="edit-bio">О себе</label>
-          <textarea id="edit-bio" placeholder="Напиши пару слов о себе..."></textarea>
+          <textarea id="edit-bio" placeholder="Расскажите о себе..."></textarea>
         </div>
 
-        <button onclick="saveProfile()">Сохранить профиль</button>
-        <button type="button" class="secondary" onclick="copyInviteLink()">🔗 Скопировать приглашение (@юз)</button>
+        <button onclick="saveProfile()">Сохранить</button>
+        <button type="button" class="secondary" onclick="copyInviteLink()">🔗 Скопировать ссылку (@юз)</button>
         <div id="profile-msg" class="status-msg"></div>
       </div>
 
-      <div id="sec-appearance" class="profile-card hidden">
-        <div>
-          <span class="field-label">Пресеты оформления в один клик</span>
-          <div class="admin-row">
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('classic')">🌌 TG Dark</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('light')">☀️ TG Light</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('emerald')">🌿 Emerald</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="applyDesignPreset('amoled')">🖤 AMOLED</button>
+      <!-- Раздел 2: Оформление (с живым превью чата в стиле TG) -->
+      <div id="sec-appearance" class="hidden">
+        <div class="tg-theme-preview-box">
+          <div class="tg-preview-bubble-in">Привет! Как новое оформление?</div>
+          <div class="tg-preview-bubble-out">Выглядит чисто и аккуратно ✓✓</div>
+        </div>
+
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">🌙</span><span>Тема приложения</span></span>
+            <select id="edit-theme-select" onchange="setAppTheme(this.value)" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="dark">TG Dark</option>
+              <option value="light">TG Light</option>
+              <option value="emerald">Emerald</option>
+              <option value="aurora">Aurora</option>
+              <option value="velvet">Velvet</option>
+              <option value="amoled">AMOLED</option>
+            </select>
+          </div>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">💬</span><span>Стиль пузырей</span></span>
+            <select id="edit-bubble-style" onchange="previewCustomization()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="tg">TG</option>
+              <option value="soft">Мягкие</option>
+              <option value="square">Строгие</option>
+              <option value="neon">Неон</option>
+            </select>
+          </div>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔤</span><span>Размер текста</span></span>
+            <select id="edit-msg-font-size" onchange="previewCustomization()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="sm">Мелкий</option>
+              <option value="md">Средний</option>
+              <option value="lg">Крупный</option>
+            </select>
+          </div>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">📐</span><span>Углы карточек</span></span>
+            <select id="edit-card-radius" onchange="setCardRadius(this.value)" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="normal">Стандарт</option>
+              <option value="soft">Мягкие</option>
+              <option value="sharp">Строгие</option>
+            </select>
+          </div>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">⭕</span><span>Форма аватаров</span></span>
+            <select id="edit-avatar-shape" onchange="setAvatarShape(this.value)" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="circle">Круг</option>
+              <option value="squircle">Скругл.</option>
+              <option value="oval">Овал</option>
+            </select>
           </div>
         </div>
 
-        <div>
-          <span class="field-label">Тема, форма аватаров и скругление карточек</span>
-          <div class="admin-row">
-            <select id="edit-theme-select" style="flex:1;" onchange="setAppTheme(this.value)">
-              <option value="dark">🌙 TG Dark</option>
-              <option value="light">☀️ TG Light</option>
-              <option value="emerald">🌿 Emerald</option>
-              <option value="aurora">🌊 Aurora</option>
-              <option value="velvet">🌸 Velvet</option>
-              <option value="amoled">🖤 AMOLED</option>
-            </select>
-            <select id="edit-avatar-shape" style="flex:1;" onchange="setAvatarShape(this.value)">
-              <option value="circle">Аватар: Круг</option>
-              <option value="squircle">Аватар: Скругл.</option>
-              <option value="oval">Аватар: Овал</option>
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ec4899;">🖼️</span><span>Обои чатов</span></span>
+            <select id="edit-chat-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="dots">Точки</option>
+              <option value="ocean">Океан</option>
+              <option value="aurora">Аврора</option>
+              <option value="cosmos">Космос</option>
+              <option value="sunset">Закат</option>
+              <option value="plain">Сплошной</option>
             </select>
           </div>
-          <div class="admin-row" style="margin-top:8px;">
-            <select id="edit-card-radius" style="flex:1;" onchange="setCardRadius(this.value)">
-              <option value="normal">Карточки: Стандарт</option>
-              <option value="soft">Карточки: Мягкие</option>
-              <option value="sharp">Карточки: Строгие</option>
-            </select>
-            <select id="edit-start-screen" style="flex:1;">
-              <option value="chats">Старт: Чаты</option>
-              <option value="contacts">Старт: Контакты</option>
-              <option value="saved">Старт: Избранное</option>
-            </select>
-          </div>
-        </div>
 
-        <div>
-          <span class="field-label">Обои для переписки (Чат)</span>
-          <select id="edit-chat-wallpaper" onchange="previewAllWallpapers()">
-            <option value="dots">Точки (классика)</option>
-            <option value="ocean">Океан</option>
-            <option value="aurora">Аврора</option>
-            <option value="cosmos">Космос</option>
-            <option value="sunset">Закат</option>
-            <option value="plain">Сплошной фон</option>
-          </select>
-          <input id="wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('chat', event)" />
-          <button type="button" class="secondary" style="width:100%; margin-top:6px;" onclick="document.getElementById('wallpaper-file-input').click()">🖼️ Свои обои для чата</button>
-        </div>
-
-        <div>
-          <span class="field-label">Обои для списка чатов, контактов и профиля</span>
-          <div class="admin-row">
-            <select id="edit-list-wallpaper" style="flex:1;" onchange="previewAllWallpapers()">
-              <option value="none">Список: стандарт</option>
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#6366f1;">📋</span><span>Обои списка чатов</span></span>
+            <select id="edit-list-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="none">Стандарт</option>
               <option value="ocean">Океан</option>
               <option value="aurora">Аврора</option>
               <option value="cosmos">Космос</option>
               <option value="sunset">Закат</option>
             </select>
-            <select id="edit-contacts-wallpaper" style="flex:1;" onchange="previewAllWallpapers()">
-              <option value="none">Контакты: стандарт</option>
+          </div>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#14b8a6;">👥</span><span>Обои контактов</span></span>
+            <select id="edit-contacts-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="none">Стандарт</option>
               <option value="ocean">Океан</option>
               <option value="aurora">Аврора</option>
               <option value="cosmos">Космос</option>
               <option value="sunset">Закат</option>
             </select>
           </div>
-          <div class="admin-row" style="margin-top:8px;">
-            <select id="edit-profile-wallpaper" style="flex:1;" onchange="previewAllWallpapers()">
-              <option value="none">Профиль: стандарт</option>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#a855f7;">⚙️</span><span>Обои профиля</span></span>
+            <select id="edit-profile-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="none">Стандарт</option>
               <option value="ocean">Океан</option>
               <option value="aurora">Аврора</option>
               <option value="cosmos">Космос</option>
               <option value="sunset">Закат</option>
             </select>
-            <select id="edit-wallpaper-dim" style="flex:1;" onchange="previewAllWallpapers()">
-              <option value="0.62">Затемнение фото: 62%</option>
-              <option value="0.45">Затемнение фото: 45%</option>
-              <option value="0.78">Затемнение фото: 78%</option>
-            </select>
           </div>
-          <input id="list-wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('list', event)" />
-          <input id="contacts-wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('contacts', event)" />
-          <input id="profile-wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('profile', event)" />
-          <div class="admin-row" style="margin-top:8px;">
-            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('list-wallpaper-file-input').click()">🖼️ Обои списка</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('contacts-wallpaper-file-input').click()">🖼️ Обои контактов</button>
-            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('profile-wallpaper-file-input').click()">🖼️ Обои профиля</button>
+
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#475569;">🌓</span><span>Затемнение фото</span></span>
+            <select id="edit-wallpaper-dim" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="0.62">62%</option>
+              <option value="0.45">45%</option>
+              <option value="0.78">78%</option>
+            </select>
           </div>
         </div>
 
-        <div>
-          <span class="field-label">Пузыри, шрифт, плотность и док</span>
+        <input id="wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('chat', event)" />
+        <input id="list-wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('list', event)" />
+        <input id="contacts-wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('contacts', event)" />
+        <input id="profile-wallpaper-file-input" type="file" accept="image/*" class="hidden" onchange="uploadScreenWallpaper('profile', event)" />
+
+        <div class="profile-card">
           <div class="admin-row">
-            <select id="edit-bubble-style" style="flex:1;" onchange="previewCustomization()">
-              <option value="tg">Пузыри: TG</option>
-              <option value="soft">Пузыри: Мягкие</option>
-              <option value="square">Пузыри: Строгие</option>
-              <option value="neon">Пузыри: Неон</option>
-            </select>
-            <select id="edit-msg-font-size" style="flex:1;" onchange="previewCustomization()">
-              <option value="sm">Текст: мелкий</option>
-              <option value="md">Текст: средний</option>
-              <option value="lg">Текст: крупный</option>
-            </select>
+            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('wallpaper-file-input').click()">🖼️ Фото чата</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('list-wallpaper-file-input').click()">🖼️ Фото списка</button>
           </div>
-          <div class="admin-row" style="margin-top:8px;">
+          <div class="admin-row">
+            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('contacts-wallpaper-file-input').click()">🖼️ Фото контактов</button>
+            <button type="button" class="secondary" style="flex:1;" onclick="document.getElementById('profile-wallpaper-file-input').click()">🖼️ Фото профиля</button>
+          </div>
+
+          <div class="admin-row">
             <select id="edit-ui-font-style" style="flex:1;" onchange="previewCustomization()">
-              <option value="system">Шрифт: современный</option>
+              <option value="system">Шрифт: системный</option>
               <option value="rounded">Шрифт: округлый</option>
               <option value="mono">Шрифт: моно</option>
             </select>
@@ -990,22 +1018,20 @@
               <option value="compact">Список: плотный</option>
             </select>
           </div>
-          <div class="admin-row" style="margin-top:8px;">
+
+          <div class="admin-row">
             <select id="edit-dock-style" style="flex:1;" onchange="previewCustomization()">
               <option value="glass">Док: стекло</option>
               <option value="solid">Док: матовый</option>
               <option value="accent">Док: акцент</option>
             </select>
             <select id="edit-rating-badge-style" style="flex:1;" onchange="previewCustomization()">
-              <option value="blue">Рейтинг 👑: синий</option>
-              <option value="gold">Рейтинг 👑: золотой</option>
-              <option value="violet">Рейтинг 👑: фиолет</option>
+              <option value="blue">Рейтинг: синий</option>
+              <option value="gold">Рейтинг: золотой</option>
+              <option value="violet">Рейтинг: фиолет</option>
             </select>
           </div>
-        </div>
 
-        <div>
-          <span class="field-label">Рамка аватара и акцент карточки</span>
           <div class="admin-row">
             <select id="edit-avatar-frame" style="flex:1;">
               <option value="none">Рамка: нет</option>
@@ -1023,56 +1049,65 @@
               <option value="gold">Золотой</option>
             </select>
           </div>
-        </div>
 
-        <div>
-          <span class="field-label">Личные шаблоны быстрых фраз (кнопка ⚡ в чате)</span>
-          <div class="admin-row">
-            <input id="new-template-input" type="text" placeholder="Новая быстрая фраза..." style="flex:1;" />
-            <button type="button" class="secondary" onclick="addCustomQuickTemplate()">+</button>
+          <select id="edit-start-screen">
+            <option value="chats">Стартовый экран: Чаты</option>
+            <option value="contacts">Стартовый экран: Контакты</option>
+            <option value="saved">Стартовый экран: Избранное</option>
+          </select>
+
+          <div>
+            <span class="field-label">Быстрые фразы (кнопка ⚡ в чате)</span>
+            <div class="admin-row">
+              <input id="new-template-input" type="text" placeholder="Новая быстрая фраза..." style="flex:1;" />
+              <button type="button" class="secondary" onclick="addCustomQuickTemplate()">+</button>
+            </div>
+            <div id="custom-templates-list" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
           </div>
-          <div id="custom-templates-list" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;"></div>
-        </div>
 
-        <button onclick="saveProfile()">Сохранить оформление</button>
+          <button onclick="saveProfile()">Сохранить оформление</button>
+        </div>
       </div>
 
-      <div id="sec-security" class="profile-card hidden">
-        <div>
-          <span class="field-label">PIN-код блокировки приложения и автоблокировка</span>
-          <div class="admin-row">
-            <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код (пусто = выкл)" style="flex:1;" />
-            <select id="edit-auto-lock" style="flex:1;">
-              <option value="0">Автоблок: Выкл</option>
-              <option value="60">Автоблок: 1 мин</option>
-              <option value="300">Автоблок: 5 мин</option>
+      <!-- Раздел 3: Безопасность и приватность -->
+      <div id="sec-security" class="hidden">
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">⏱️</span><span>Автоблокировка</span></span>
+            <select id="edit-auto-lock" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="0">Выкл</option>
+              <option value="60">1 мин</option>
+              <option value="300">5 мин</option>
             </select>
           </div>
-          <div class="admin-row" style="margin-top:8px;">
-            <button type="button" class="secondary" style="flex:1;" onclick="lockAppNow()">🔒 Заблокировать сейчас</button>
-            <button type="button" onclick="saveProfile()" style="flex:1;">Сохранить PIN</button>
-          </div>
+          <button class="tg-menu-btn" onclick="lockAppNow()">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b82f6;">🔒</span><span>Заблокировать сейчас</span></span>
+            <span class="tg-menu-arrow">›</span>
+          </button>
         </div>
 
-        <div>
-          <span class="field-label">Звук, статус сети и скрытые настройки</span>
-          <div class="admin-row">
+        <div class="profile-card">
+          <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код приложения (пусто = выкл)" />
+          <button type="button" onclick="saveProfile()">Сохранить PIN-код</button>
+
+          <div class="admin-row" style="margin-top:4px;">
             <button type="button" id="sound-toggle-btn" class="secondary" style="flex:1;" onclick="toggleSoundNotify()">🔔 Звук: Вкл</button>
             <button type="button" id="hide-online-btn" class="secondary" style="flex:1;" onclick="toggleHideOnline()">👻 Скрывать сеть: Выкл</button>
           </div>
-          <div class="admin-row" style="margin-top:8px;">
+          <div class="admin-row">
             <button type="button" id="hide-typing-btn" class="secondary" style="flex:1;" onclick="toggleHideTyping()">⌨️ Печатает: Вкл</button>
             <button type="button" id="link-preview-btn" class="secondary" style="flex:1;" onclick="toggleLinkPreview()">🔗 Ссылки: Вкл</button>
           </div>
-          <button type="button" id="hide-saved-list-btn" class="secondary" style="width:100%; margin-top:8px;" onclick="toggleHideSavedInList()">🔖 Показывать Избранное в списке чатов: Вкл</button>
-        </div>
+          <button type="button" id="hide-saved-list-btn" class="secondary" style="width:100%;" onclick="toggleHideSavedInList()">🔖 Показывать Избранное в списке чатов: Вкл</button>
 
-        <div>
-          <span class="field-label">Чёрный список</span>
-          <div id="blocked-users-manage-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <div>
+            <span class="field-label">Чёрный список</span>
+            <div id="blocked-users-manage-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
         </div>
       </div>
 
+      <!-- Раздел 4: MiniStars, подарки и биржа -->
       <div id="sec-economy" class="profile-card hidden">
         <div>
           <strong>💸 Перевод MiniStars другу</strong>
@@ -1135,10 +1170,11 @@
         </div>
       </div>
 
+      <!-- Раздел 5: Аккаунты и резервные копии -->
       <div id="sec-accounts" class="profile-card hidden">
         <strong>🔄 Аккаунты на устройстве</strong>
         <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
-        <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить / войти в другой аккаунт</button>
+        <button type="button" class="secondary" onclick="addAnotherAccountPrompt()">+ Добавить аккаунт</button>
         <div class="admin-row" style="margin-top:8px;">
           <button type="button" class="secondary" style="flex:1;" onclick="exportLocalBackupJson()">📤 Бэкап настроек</button>
           <button type="button" class="secondary" style="flex:1;" onclick="importLocalBackupJson()">📥 Импорт</button>
@@ -1275,7 +1311,7 @@
       </div>
     </div>
 
-    <!-- Всплывающий мини-профиль (только галочка, без ролей) -->
+    <!-- Всплывающий мини-профиль -->
     <div id="mini-profile-modal" class="hidden" onclick="closeMiniProfileModal()">
       <div class="modal-card" onclick="event.stopPropagation()">
         <div class="modal-head">
@@ -1512,10 +1548,10 @@
     ];
     const SETTINGS_SECTION_TITLES = {
       'sec-profile': 'Мой профиль и юзы',
-      'sec-appearance': 'Оформление и обои',
-      'sec-security': 'Безопасность и приватность',
-      'sec-economy': 'MiniStars, подарки и биржа',
-      'sec-accounts': 'Аккаунты и бэкап'
+      'sec-appearance': 'Оформление',
+      'sec-security': 'Конфиденциальность',
+      'sec-economy': 'Мои звёзды и подарки',
+      'sec-accounts': 'Аккаунты и данные'
     };
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1560,7 +1596,6 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
     }
 
-    /* Роль и статус — видны ТОЛЬКО в профиле */
     function profileRoleDescriptionHtml(profile) {
       if (!profile) return '';
       const parts = [];
@@ -2230,7 +2265,6 @@
       showToast(`Папка «${name}» добавлена`);
     }
 
-    /* Мини-профиль: только галочка, без ролей */
     async function openMiniProfileModal(userId) {
       if (!userId) return;
       const u = profilesCache[userId];
@@ -2417,7 +2451,7 @@
 
     function getSavedAppPin() { return localStorage.getItem('mg_app_pin') || ''; }
     function lockAppNow() {
-      if (!getSavedAppPin()) { showToast('Сначала задай PIN в разделе Безопасность'); return; }
+      if (!getSavedAppPin()) { showToast('Сначала задай PIN в разделе Конфиденциальность'); return; }
       document.getElementById('pin-unlock-input').value = '';
       document.getElementById('pin-unlock-err').textContent = '';
       document.getElementById('pin-lock-screen').classList.remove('hidden');
@@ -2846,6 +2880,8 @@
       if (['light', 'emerald', 'amoled', 'aurora', 'velvet'].includes(saved)) document.body.classList.add('theme-' + saved);
       const sel = document.getElementById('edit-theme-select');
       if (sel) sel.value = saved;
+      const subTheme = document.getElementById('menu-sub-theme');
+      if (subTheme) subTheme.textContent = saved;
     }
     function setAppTheme(theme) {
       localStorage.setItem('mg_theme', theme);
@@ -2874,7 +2910,6 @@
       renderChatList();
     }
 
-    /* В списках и сообщениях — ТОЛЬКО галочка */
     function badgeHtml(profile, large = false) {
       if (!profile || !profile.is_verified) return '';
       const isGold = profile.badge_type === 'gold';
@@ -2929,6 +2964,8 @@
       if (profBal) profBal.textContent = `⭐ ${stars}`;
       const modBal = document.getElementById('gift-modal-balance');
       if (modBal) modBal.textContent = `⭐ ${stars}`;
+      const menuStars = document.getElementById('menu-sub-stars');
+      if (menuStars) menuStars.textContent = `${stars} ⭐`;
     }
 
     async function addRatingPoints(userId, delta) {
@@ -3708,6 +3745,11 @@
       document.getElementById('profile-display-name').innerHTML = `<span>@${escapeHtml(nick)}</span>${badgeHtml(me, true)}`;
       document.getElementById('profile-who-am-i').innerHTML = profileRoleDescriptionHtml(me);
 
+      const menuNick = document.getElementById('menu-sub-username');
+      if (menuNick) menuNick.textContent = `@${nick}`;
+      const menuPin = document.getElementById('menu-sub-pin');
+      if (menuPin) menuPin.textContent = getSavedAppPin() ? 'PIN вкл.' : 'Выкл';
+
       const firstTs = parseInt(localStorage.getItem('mg_first_seen_ts') || String(Date.now()), 10);
       const days = Math.max(1, Math.floor((Date.now() - firstTs) / 86400000) + 1);
       const dBadge = document.getElementById('profile-days-badge');
@@ -3830,15 +3872,6 @@
       const gifts = await loadGiftsForUser(currentUser.id);
       document.getElementById('my-gifts-count-badge').textContent = `🎁 ${gifts.length}`;
       renderGiftsGrid('my-gifts-list', gifts, null, true);
-
-      const vBox = document.getElementById('profile-verify-box');
-      if (me.is_verified) {
-        vBox.className = 'verify-status ' + (me.badge_type === 'gold' ? 'gold' : 'ok');
-        vBox.textContent = me.badge_type === 'gold' ? 'Верифицирован · Золотая галочка' : 'Верифицирован · Синяя галочка';
-      } else {
-        vBox.className = 'verify-status';
-        vBox.textContent = 'Верификация не выдана';
-      }
     }
 
     async function editCurrentChatDescription() {
@@ -3859,7 +3892,6 @@
       showToast('Заметка сохранена');
     }
 
-    /* Профиль собеседника или канала — здесь видны роли и статусы */
     async function openRoomInfo() {
       if (!currentChatMeta || currentChatMeta.isSaved) return;
       document.getElementById('room-view').classList.add('hidden');
@@ -3880,7 +3912,6 @@
         const online = isUserOnline(peer.id);
         const roleHtml = profileRoleDescriptionHtml(peer);
         document.getElementById('peer-who-is-he').innerHTML = `${online ? 'в сети' : 'был(а) недавно'}${roleHtml ? ' · ' + roleHtml : ''}`;
-
         document.getElementById('peer-info-username-val').textContent = `@${peer.username}`;
 
         const rInfo = getRatingInfo(peer.rating_points);
@@ -4114,9 +4145,9 @@
       const autoLock = document.getElementById('edit-auto-lock').value;
       const msgEl = document.getElementById('profile-msg');
 
-      if (!isValidUsernameFormat(cleanNick)) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Юз должен быть 3–20 символов (a-z, 0-9, _)'; return; }
+      if (!isValidUsernameFormat(cleanNick)) { if (msgEl) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Юз должен быть 3–20 символов (a-z, 0-9, _)'; } return; }
       await loadProfiles();
-      if (isUsernameTakenByOther(cleanNick)) { msgEl.style.color = '#f87171'; msgEl.textContent = `Юз @${cleanNick} уже занят другим пользователем`; return; }
+      if (isUsernameTakenByOther(cleanNick)) { if (msgEl) { msgEl.style.color = '#f87171'; msgEl.textContent = `Юз @${cleanNick} уже занят другим пользователем`; } return; }
 
       const currentFrame = getMyProfile()?.avatar_frame || 'none';
       const frameCost = FRAME_COSTS[chosenFrame] || 0;
@@ -4153,7 +4184,7 @@
         rating_badge_style: ratingBadgeStyle,
         gifts_view_mode: giftsViewMode
       }).eq('id', currentUser.id);
-      if (error) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; return; }
+      if (error) { if (msgEl) { msgEl.style.color = '#f87171'; msgEl.textContent = 'Ошибка: ' + error.message; } return; }
 
       await loadProfiles();
       saveCurrentAccountToDevice();
@@ -4350,7 +4381,6 @@
         const online = !item.chat.is_group && !isChan && !item.isSaved && item.otherProfile?.id && isUserOnline(item.otherProfile.id);
 
         const subHtml = item.draftText ? `<span class="draft-label">Черновик:</span> ${escapeHtml(item.draftText)}` : escapeHtml(item.subtitle);
-        /* В списке чатов — ТОЛЬКО галочка */
         const badges = (!item.chat.is_group && !isChan && !item.isSaved)
           ? badgeHtml(item.otherProfile)
           : (isChan ? channelBadgeHtml(item.chat) : '');
@@ -4588,7 +4618,6 @@
       document.getElementById('msg-input').value = getDraftsMap()[chatId] || '';
       onMessageInputChange();
 
-      /* В шапке чата — ТОЛЬКО галочка */
       const extraTitleBadge = isChannel
         ? channelBadgeHtml({ is_channel: true, is_verified: currentChatMeta.isVerified, badge_type: currentChatMeta.badgeType })
         : (dmProfile && !isSaved ? badgeHtml(dmProfile) : '');
@@ -4916,7 +4945,6 @@
 
       const quoteClick = msg.reply_to_id ? `onclick="event.stopPropagation(); document.getElementById('wrap-${msg.reply_to_id}')?.scrollIntoView({behavior:'smooth', block:'center'})"` : '';
 
-      /* Над сообщением — ТОЛЬКО ник и галочка */
       wrap.innerHTML = `
         <div class="msg ${isMine ? 'mine' : 'other'}" onclick="openMsgActionSheet('${msg.id}')" ondblclick="event.stopPropagation(); toggleReaction('${msg.id}', '❤️')">
           ${!isMine && !currentChatMeta?.isChannel ? `<div class="msg-author" onclick="event.stopPropagation(); openMiniProfileModal('${msg.sender_id}')"><span class="msg-avatar">${avatarInnerHtml(senderProfile?.avatar_url, author)}</span><span>${escapeHtml(author)}</span>${badgeHtml(senderProfile)}</div>` : ''}
