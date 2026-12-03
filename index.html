@@ -102,10 +102,19 @@
     body.text-only-mode .msg-img,
     body.text-only-mode .msg-sticker { display: none !important; }
 
+    body.no-ui-animations *,
+    body.no-ui-animations *::before,
+    body.no-ui-animations *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: var(--bg-canvas);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59, 158, 255, 0.12), transparent 44%),
+        var(--bg-canvas);
       color: var(--text-primary);
       height: 100dvh;
       display: flex;
@@ -240,50 +249,76 @@
     .dock-icon { font-size: 19px; line-height: 1; }
     .dock-count { position: absolute; top: 0; right: 16%; background: var(--accent); color: #fff; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; }
 
-    /* TG-стиль строк меню с иконками, значением и стрелкой > */
-    .tg-menu-group { margin: 12px 14px 0; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
+    /* Мягкий баннер в настройках и профиле */
+    .soft-promo-banner {
+      margin: 12px 14px 0;
+      padding: 14px 16px;
+      border-radius: var(--card-radius);
+      background: linear-gradient(125deg, rgba(59, 158, 255, 0.16), rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.12));
+      border: 1px solid rgba(147, 197, 253, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tg-group-label {
+      margin: 16px 18px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .tg-group-note {
+      margin: 6px 18px 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .tg-menu-group { margin: 6px 14px 0; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); overflow: hidden; }
     .tg-menu-btn { width: 100%; background: transparent; color: var(--text-primary); border: none; border-bottom: 1px solid var(--border-subtle); border-radius: 0; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; text-align: left; }
     .tg-menu-btn:last-child { border-bottom: none; }
     .tg-menu-btn:hover { background: var(--bg-row-hover); }
     .tg-menu-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .tg-menu-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
     .tg-menu-icon { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; color: #fff; flex-shrink: 0; }
-    .tg-menu-right { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 14px; flex-shrink: 0; }
+    .tg-menu-right { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 13.5px; flex-shrink: 0; }
     .tg-menu-arrow { color: var(--text-secondary); font-size: 18px; }
 
-    /* Живое превью чата в разделе Оформление (как в TG) */
-    .tg-theme-preview-box {
-      margin: 12px 14px 0;
-      border-radius: var(--card-radius);
-      border: 1px solid var(--border-subtle);
-      padding: 14px;
-      background: linear-gradient(135deg, rgba(59, 158, 255, 0.16), rgba(168, 85, 247, 0.16));
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    /* Рабочий iOS-тумблер */
+    .ios-switch {
+      width: 44px;
+      height: 26px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+      position: relative;
+      transition: background 0.18s ease;
+      flex-shrink: 0;
+      cursor: pointer;
     }
-    .tg-preview-bubble-in {
-      align-self: flex-start;
-      background: var(--other-bg);
-      border: 1px solid var(--border-subtle);
-      padding: 8px 12px;
-      border-radius: 14px;
-      border-bottom-left-radius: 4px;
-      font-size: 13.5px;
-      max-width: 82%;
+    .ios-switch.on { background: var(--success); }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.18s ease;
     }
-    .tg-preview-bubble-out {
-      align-self: flex-end;
-      background: var(--mine-grad);
-      color: #fff;
-      padding: 8px 12px;
-      border-radius: 14px;
-      border-bottom-right-radius: 4px;
-      font-size: 13.5px;
-      max-width: 82%;
-    }
+    .ios-switch.on::after { transform: translateX(18px); }
+
+    .tg-theme-preview-box { margin: 12px 14px 0; border-radius: var(--card-radius); border: 1px solid var(--border-subtle); padding: 14px; background: linear-gradient(135deg, rgba(59, 158, 255, 0.16), rgba(168, 85, 247, 0.16)); display: flex; flex-direction: column; gap: 8px; }
+    .tg-preview-bubble-in { align-self: flex-start; background: var(--other-bg); border: 1px solid var(--border-subtle); padding: 8px 12px; border-radius: 14px; border-bottom-left-radius: 4px; font-size: 13.5px; max-width: 82%; }
+    .tg-preview-bubble-out { align-self: flex-end; background: var(--mine-grad); color: #fff; padding: 8px 12px; border-radius: 14px; border-bottom-right-radius: 4px; font-size: 13.5px; max-width: 82%; }
     body.theme-light .tg-preview-bubble-out { color: #0f172a; }
 
-    .tg-profile-hero { padding: 22px 18px 18px; text-align: center; background: linear-gradient(180deg, rgba(59, 158, 255, 0.13) 0%, transparent 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .tg-profile-hero { padding: 22px 18px 18px; text-align: center; background: linear-gradient(180deg, rgba(59, 158, 255, 0.14) 0%, transparent 100%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .tg-profile-title { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .tg-profile-sub { font-size: 13px; color: var(--text-secondary); }
     .tg-quick-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
@@ -769,7 +804,7 @@
       </div>
     </div>
 
-    <!-- Главный экран Настроек в стиле Telegram -->
+    <!-- Главный экран Настроек -->
     <div id="profile-view" class="hidden">
       <div class="header">
         <h3>Настройки</h3>
@@ -789,6 +824,15 @@
         <div id="profile-days-badge" class="tg-profile-sub"></div>
       </div>
 
+      <!-- Мягкий баннер комфорта и быстрого перехода -->
+      <div class="soft-promo-banner">
+        <div>
+          <strong style="font-size:13.5px; display:block;">✨ Комфортный вид MiniGram</strong>
+          <span style="font-size:12px; color:var(--text-secondary);">Мягкие градиенты, живые тумблеры и обои экранов</span>
+        </div>
+        <button class="icon-btn" onclick="openSettingsSection('sec-appearance')">Темы</button>
+      </div>
+
       <div class="tg-menu-group">
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-profile')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">👤</span><span>Мой профиль и юзы</span></span>
@@ -796,18 +840,30 @@
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-appearance')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🎨</span><span>Оформление</span></span>
-          <span class="tg-menu-right"><span id="menu-sub-theme">Тёмная</span><span class="tg-menu-arrow">›</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-theme">dark</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-security')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔒</span><span>Конфиденциальность</span></span>
-          <span class="tg-menu-right"><span id="menu-sub-pin">PIN</span><span class="tg-menu-arrow">›</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-pin">Выкл</span><span class="tg-menu-arrow">›</span></span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-notifications')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ef4444;">🔔</span><span>Уведомления и звуки</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-notif">Вкл</span><span class="tg-menu-arrow">›</span></span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-data')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#22c55e;">💾</span><span>Данные и память</span></span>
+          <span class="tg-menu-right"><span>Медиа</span><span class="tg-menu-arrow">›</span></span>
+        </button>
+        <button class="tg-menu-btn" onclick="openSettingsSection('sec-battery')">
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#eab308;">⚡</span><span>Энергосбережение</span></span>
+          <span class="tg-menu-right"><span id="menu-sub-battery">Авто</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-economy')">
           <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">⭐</span><span>Мои звёзды и подарки</span></span>
           <span class="tg-menu-right"><span id="menu-sub-stars">0 ⭐</span><span class="tg-menu-arrow">›</span></span>
         </button>
         <button class="tg-menu-btn" onclick="openSettingsSection('sec-accounts')">
-          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">🔄</span><span>Аккаунты и данные</span></span>
+          <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">🔄</span><span>Аккаунты и резервные копии</span></span>
           <span class="tg-menu-right"><span>Бэкап</span><span class="tg-menu-arrow">›</span></span>
         </button>
       </div>
@@ -878,7 +934,7 @@
         <div id="profile-msg" class="status-msg"></div>
       </div>
 
-      <!-- Раздел 2: Оформление (с живым превью чата в стиле TG) -->
+      <!-- Раздел 2: Оформление -->
       <div id="sec-appearance" class="hidden">
         <div class="tg-theme-preview-box">
           <div class="tg-preview-bubble-in">Привет! Как новое оформление?</div>
@@ -899,7 +955,7 @@
           </div>
 
           <div class="tg-menu-btn" style="cursor:default;">
-            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">💬</span><span>Стиль пузырей</span></span>
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">💬</span><span>Углы блоков с сообщениями</span></span>
             <select id="edit-bubble-style" onchange="previewCustomization()" style="width:auto; padding:6px 10px; font-size:13px;">
               <option value="tg">TG</option>
               <option value="soft">Мягкие</option>
@@ -918,7 +974,7 @@
           </div>
 
           <div class="tg-menu-btn" style="cursor:default;">
-            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">📐</span><span>Углы карточек</span></span>
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">📐</span><span>Скругление карточек</span></span>
             <select id="edit-card-radius" onchange="setCardRadius(this.value)" style="width:auto; padding:6px 10px; font-size:13px;">
               <option value="normal">Стандарт</option>
               <option value="soft">Мягкие</option>
@@ -936,9 +992,10 @@
           </div>
         </div>
 
+        <div class="tg-group-label">Обои экранов</div>
         <div class="tg-menu-group">
           <div class="tg-menu-btn" style="cursor:default;">
-            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ec4899;">🖼️</span><span>Обои чатов</span></span>
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ec4899;">🖼️</span><span>Обои для чатов</span></span>
             <select id="edit-chat-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
               <option value="dots">Точки</option>
               <option value="ocean">Океан</option>
@@ -948,7 +1005,6 @@
               <option value="plain">Сплошной</option>
             </select>
           </div>
-
           <div class="tg-menu-btn" style="cursor:default;">
             <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#6366f1;">📋</span><span>Обои списка чатов</span></span>
             <select id="edit-list-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
@@ -959,7 +1015,6 @@
               <option value="sunset">Закат</option>
             </select>
           </div>
-
           <div class="tg-menu-btn" style="cursor:default;">
             <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#14b8a6;">👥</span><span>Обои контактов</span></span>
             <select id="edit-contacts-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
@@ -970,7 +1025,6 @@
               <option value="sunset">Закат</option>
             </select>
           </div>
-
           <div class="tg-menu-btn" style="cursor:default;">
             <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#a855f7;">⚙️</span><span>Обои профиля</span></span>
             <select id="edit-profile-wallpaper" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
@@ -981,7 +1035,6 @@
               <option value="sunset">Закат</option>
             </select>
           </div>
-
           <div class="tg-menu-btn" style="cursor:default;">
             <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#475569;">🌓</span><span>Затемнение фото</span></span>
             <select id="edit-wallpaper-dim" onchange="previewAllWallpapers()" style="width:auto; padding:6px 10px; font-size:13px;">
@@ -1069,46 +1122,184 @@
         </div>
       </div>
 
-      <!-- Раздел 3: Безопасность и приватность -->
+      <!-- Раздел 3: Конфиденциальность (как на скринах TG) -->
       <div id="sec-security" class="hidden">
+        <div class="tg-group-label">Доступ и защита</div>
         <div class="tg-menu-group">
+          <button class="tg-menu-btn" onclick="openSettingsSection('sec-accounts')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ef4444;">⛔</span><span>Чёрный список</span></span>
+            <span class="tg-menu-right"><span id="priv-blocked-count">0</span><span class="tg-menu-arrow">›</span></span>
+          </button>
           <div class="tg-menu-btn" style="cursor:default;">
-            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">⏱️</span><span>Автоблокировка</span></span>
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔑</span><span>Код-пароль</span></span>
+            <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код" style="width:120px; padding:6px 10px; font-size:13px;" />
+          </div>
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b82f6;">⏱️</span><span>Автоблокировка</span></span>
             <select id="edit-auto-lock" style="width:auto; padding:6px 10px; font-size:13px;">
               <option value="0">Выкл</option>
               <option value="60">1 мин</option>
               <option value="300">5 мин</option>
             </select>
           </div>
-          <button class="tg-menu-btn" onclick="lockAppNow()">
-            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b82f6;">🔒</span><span>Заблокировать сейчас</span></span>
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🗑️</span><span>Автоудаление сообщений</span></span>
+            <select id="priv-autodelete" onchange="saveExtraPrefs()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="off">Нет</option>
+              <option value="1d">24 часа</option>
+              <option value="7d">7 дней</option>
+            </select>
+          </div>
+        </div>
+        <div class="tg-group-note">Автоматически удалять сообщения спустя выбранное время в новых переписках.</div>
+
+        <div class="tg-group-label">Конфиденциальность</div>
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#22c55e;">👁️</span><span>Время захода</span></span>
+            <button type="button" class="icon-btn" onclick="toggleHideOnline()">Переключить</button>
+          </div>
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ec4899;">↪</span><span>Пересылка сообщений</span></span>
+            <select id="priv-forward" onchange="saveExtraPrefs()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="all">Все</option>
+              <option value="contacts">Контакты</option>
+              <option value="nobody">Никто</option>
+            </select>
+          </div>
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">📞</span><span>Звонки</span></span>
+            <select id="priv-calls" onchange="saveExtraPrefs()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="all">Все</option>
+              <option value="contacts">Контакты</option>
+              <option value="nobody">Никто</option>
+            </select>
+          </div>
+          <div class="tg-menu-btn" style="cursor:default;">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#6366f1;">✉️</span><span>Приглашения</span></span>
+            <select id="priv-invites" onchange="saveExtraPrefs()" style="width:auto; padding:6px 10px; font-size:13px;">
+              <option value="all">Все</option>
+              <option value="contacts">Контакты</option>
+            </select>
+          </div>
+        </div>
+        <div class="tg-group-note">Выберите, кому разрешено приглашать вас в группы и каналы.</div>
+
+        <div class="profile-card">
+          <div class="admin-row">
+            <button type="button" class="secondary" style="flex:1;" onclick="lockAppNow()">🔒 Заблокировать</button>
+            <button type="button" style="flex:1;" onclick="saveProfile()">Сохранить</button>
+          </div>
+          <div class="admin-row">
+            <button type="button" id="hide-online-btn" class="secondary" style="flex:1;" onclick="toggleHideOnline()">👻 Скрывать сеть: Выкл</button>
+            <button type="button" id="hide-typing-btn" class="secondary" style="flex:1;" onclick="toggleHideTyping()">⌨️ Печатает: Вкл</button>
+          </div>
+          <div class="admin-row">
+            <button type="button" id="link-preview-btn" class="secondary" style="flex:1;" onclick="toggleLinkPreview()">🔗 Ссылки: Вкл</button>
+            <button type="button" id="hide-saved-list-btn" class="secondary" style="flex:1;" onclick="toggleHideSavedInList()">🔖 Избранное в списке: Вкл</button>
+          </div>
+          <div id="blocked-users-manage-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </div>
+
+      <!-- Раздел 4: Уведомления и звуки -->
+      <div id="sec-notifications" class="hidden">
+        <div class="tg-group-label">Уведомления в приложении</div>
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" onclick="toggleSoundNotify(); syncSettingsSwitchesUI();">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">🔊</span><span>Звук</span></span>
+            <div id="sw-sound" class="ios-switch on"></div>
+          </div>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_vibrate', 'sw-vibrate', 'Вибрация')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">📳</span><span>Вибрация</span></span>
+            <div id="sw-vibrate" class="ios-switch"></div>
+          </div>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_preview_text', 'sw-preview-text', 'Показывать текст')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">💬</span><span>Показывать текст</span></span>
+            <div id="sw-preview-text" class="ios-switch on"></div>
+          </div>
+        </div>
+
+        <div class="tg-group-label">Счётчик на иконке</div>
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_badge_channels', 'sw-badge-channels', 'Счётчик каналов')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">📣</span><span>Каналы</span></span>
+            <div id="sw-badge-channels" class="ios-switch on"></div>
+          </div>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_badge_msgs', 'sw-badge-msgs', 'Число сообщений')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#0ea5e9;">🔢</span><span>Число сообщений</span></span>
+            <div id="sw-badge-msgs" class="ios-switch on"></div>
+          </div>
+        </div>
+        <div class="tg-group-note">Когда выключено, счётчик показывает число непрочитанных чатов.</div>
+
+        <div class="profile-card">
+          <button type="button" class="danger" onclick="resetNotificationPrefs()">Сбросить настройки уведомлений</button>
+        </div>
+      </div>
+
+      <!-- Раздел 5: Данные и память -->
+      <div id="sec-data" class="hidden">
+        <div class="tg-group-label">Память и медиа</div>
+        <div class="tg-menu-group">
+          <button class="tg-menu-btn" onclick="runDiagnostics()">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#f59e0b;">💿</span><span>Использование памяти</span></span>
+            <span class="tg-menu-right"><span>Кэш</span><span class="tg-menu-arrow">›</span></span>
+          </button>
+          <button class="tg-menu-btn" onclick="exportCurrentChatTxt()">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">📤</span><span>Экспорт переписки (.txt)</span></span>
             <span class="tg-menu-arrow">›</span>
           </button>
         </div>
 
-        <div class="profile-card">
-          <input id="edit-app-pin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN-код приложения (пусто = выкл)" />
-          <button type="button" onclick="saveProfile()">Сохранить PIN-код</button>
-
-          <div class="admin-row" style="margin-top:4px;">
-            <button type="button" id="sound-toggle-btn" class="secondary" style="flex:1;" onclick="toggleSoundNotify()">🔔 Звук: Вкл</button>
-            <button type="button" id="hide-online-btn" class="secondary" style="flex:1;" onclick="toggleHideOnline()">👻 Скрывать сеть: Выкл</button>
+        <div class="tg-group-label">Поведение медиа</div>
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" onclick="toggleTextOnlyMode(); syncSettingsSwitchesUI();">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#6366f1;">🅰️</span><span>Режим «Только текст»</span></span>
+            <div id="sw-text-only" class="ios-switch"></div>
           </div>
-          <div class="admin-row">
-            <button type="button" id="hide-typing-btn" class="secondary" style="flex:1;" onclick="toggleHideTyping()">⌨️ Печатает: Вкл</button>
-            <button type="button" id="link-preview-btn" class="secondary" style="flex:1;" onclick="toggleLinkPreview()">🔗 Ссылки: Вкл</button>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_pause_music', 'sw-pause-music', 'Пауза музыки при записи')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#ec4899;">🎵</span><span>Пауза музыки при записи</span></span>
+            <div id="sw-pause-music" class="ios-switch on"></div>
           </div>
-          <button type="button" id="hide-saved-list-btn" class="secondary" style="width:100%;" onclick="toggleHideSavedInList()">🔖 Показывать Избранное в списке чатов: Вкл</button>
-
-          <div>
-            <span class="field-label">Чёрный список</span>
-            <div id="blocked-users-manage-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_raise_listen', 'sw-raise-listen', 'Поднять, чтобы слушать')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">👂</span><span>Поднять, чтобы слушать</span></span>
+            <div id="sw-raise-listen" class="ios-switch on"></div>
           </div>
         </div>
+        <div class="tg-group-note">Функция «Поднять, чтобы слушать» помогает быстрее прослушивать голосовые сообщения.</div>
       </div>
 
-      <!-- Раздел 4: MiniStars, подарки и биржа -->
+      <!-- Раздел 6: Энергосбережение -->
+      <div id="sec-battery" class="hidden">
+        <div class="tg-group-label">Ресурсоёмкие процессы</div>
+        <div class="tg-menu-group">
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_anim_ui', 'sw-anim-ui', 'Анимации интерфейса')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#3b9eff;">✨</span><span>Анимации интерфейса</span></span>
+            <div id="sw-anim-ui" class="ios-switch on"></div>
+          </div>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_preload_media', 'sw-preload-media', 'Предзагрузка медиа')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#8b5cf6;">🖼️</span><span>Предзагрузка медиа</span></span>
+            <div id="sw-preload-media" class="ios-switch on"></div>
+          </div>
+          <div class="tg-menu-btn" onclick="toggleBoolPref('mg_pref_bg_sync', 'sw-bg-sync', 'Обновление в фоне')">
+            <span class="tg-menu-left"><span class="tg-menu-icon" style="background:#10b981;">🔄</span><span>Обновление в фоне</span></span>
+            <div id="sw-bg-sync" class="ios-switch on"></div>
+          </div>
+        </div>
+        <div class="tg-group-note">Отключение анимаций и фоновой загрузки повышает плавность и экономит заряд.</div>
+      </div>
+
+      <!-- Раздел 7: Мои звёзды и подарки -->
       <div id="sec-economy" class="profile-card hidden">
+        <div class="soft-promo-banner" style="margin:0;">
+          <div>
+            <strong style="font-size:15px;">⭐ MiniStars и подарки</strong>
+            <div style="font-size:12px; color:var(--text-secondary);">Переводи звёзды друзьям, дари подарки и торгуй юзами</div>
+          </div>
+          <span id="sec-stars-big" class="stars-pill">⭐ 0</span>
+        </div>
+
         <div>
           <strong>💸 Перевод MiniStars другу</strong>
           <div class="mood-presets" style="margin-top:6px;">
@@ -1124,8 +1315,8 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
             <select id="stars-tx-filter" onchange="renderStarTransactions()" style="width:auto; padding:6px 10px; font-size:12px;">
               <option value="all">Все операции</option>
-              <option value="spend">Траты</option>
-              <option value="gain">Обмены</option>
+              <option value="spend">Списания</option>
+              <option value="gain">Зачисления</option>
             </select>
             <button type="button" class="icon-btn red" onclick="clearStarTransactions()">Очистить</button>
           </div>
@@ -1170,7 +1361,7 @@
         </div>
       </div>
 
-      <!-- Раздел 5: Аккаунты и резервные копии -->
+      <!-- Раздел 8: Аккаунты и резервные копии -->
       <div id="sec-accounts" class="profile-card hidden">
         <strong>🔄 Аккаунты на устройстве</strong>
         <div id="saved-accounts-list" style="display:flex; flex-direction:column; gap:8px;"></div>
@@ -1550,8 +1741,11 @@
       'sec-profile': 'Мой профиль и юзы',
       'sec-appearance': 'Оформление',
       'sec-security': 'Конфиденциальность',
+      'sec-notifications': 'Уведомления и звуки',
+      'sec-data': 'Данные и память',
+      'sec-battery': 'Энергосбережение',
       'sec-economy': 'Мои звёзды и подарки',
-      'sec-accounts': 'Аккаунты и данные'
+      'sec-accounts': 'Аккаунты и резервные копии'
     };
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -1596,6 +1790,76 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2000);
     }
 
+    function getBoolPref(key, defaultOn = true) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) return defaultOn;
+      return raw === '1';
+    }
+
+    function toggleBoolPref(key, switchId, label) {
+      const next = !getBoolPref(key, true);
+      localStorage.setItem(key, next ? '1' : '0');
+      applyRuntimePreferences();
+      syncSettingsSwitchesUI();
+      showToast(`${label}: ${next ? 'Вкл' : 'Выкл'}`);
+    }
+
+    function applyRuntimePreferences() {
+      const animUi = getBoolPref('mg_pref_anim_ui', true);
+      document.body.classList.toggle('no-ui-animations', !animUi);
+
+      const badgeCountEl = document.getElementById('dock-chats-count');
+      if (badgeCountEl && !getBoolPref('mg_pref_badge_msgs', true)) {
+        const val = parseInt(badgeCountEl.textContent || '0', 10);
+        if (val > 0) badgeCountEl.textContent = '1';
+      }
+
+      const menuNotif = document.getElementById('menu-sub-notif');
+      if (menuNotif) menuNotif.textContent = isSoundEnabled() ? 'Вкл' : 'Выкл';
+
+      const menuBat = document.getElementById('menu-sub-battery');
+      if (menuBat) menuBat.textContent = animUi ? 'Авто' : 'Эконом';
+    }
+
+    function syncSettingsSwitchesUI() {
+      const setSw = (id, isOn) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('on', Boolean(isOn));
+      };
+      setSw('sw-sound', isSoundEnabled());
+      setSw('sw-vibrate', getBoolPref('mg_pref_vibrate', false));
+      setSw('sw-preview-text', getBoolPref('mg_pref_preview_text', true));
+      setSw('sw-badge-channels', getBoolPref('mg_pref_badge_channels', true));
+      setSw('sw-badge-msgs', getBoolPref('mg_pref_badge_msgs', true));
+      setSw('sw-text-only', document.body.classList.contains('text-only-mode'));
+      setSw('sw-pause-music', getBoolPref('mg_pref_pause_music', true));
+      setSw('sw-raise-listen', getBoolPref('mg_pref_raise_listen', true));
+      setSw('sw-anim-ui', getBoolPref('mg_pref_anim_ui', true));
+      setSw('sw-preload-media', getBoolPref('mg_pref_preload_media', true));
+      setSw('sw-bg-sync', getBoolPref('mg_pref_bg_sync', true));
+    }
+
+    function resetNotificationPrefs() {
+      localStorage.setItem('mg_sound', 'on');
+      ['mg_pref_vibrate', 'mg_pref_preview_text', 'mg_pref_badge_channels', 'mg_pref_badge_msgs'].forEach(k => localStorage.removeItem(k));
+      updateSoundButtonUI();
+      applyRuntimePreferences();
+      syncSettingsSwitchesUI();
+      showToast('Уведомления сброшены');
+    }
+
+    function saveExtraPrefs() {
+      const f = document.getElementById('priv-forward')?.value;
+      const c = document.getElementById('priv-calls')?.value;
+      const i = document.getElementById('priv-invites')?.value;
+      const a = document.getElementById('priv-autodelete')?.value;
+      if (f) localStorage.setItem('mg_priv_forward', f);
+      if (c) localStorage.setItem('mg_priv_calls', c);
+      if (i) localStorage.setItem('mg_priv_invites', i);
+      if (a) localStorage.setItem('mg_priv_autodelete', a);
+      showToast('Параметры приватности сохранены');
+    }
+
     function profileRoleDescriptionHtml(profile) {
       if (!profile) return '';
       const parts = [];
@@ -1613,10 +1877,15 @@
     function openSettingsSection(sectionId) {
       document.getElementById('profile-view').classList.add('hidden');
       document.getElementById('settings-subview').classList.remove('hidden');
-      ['sec-profile', 'sec-appearance', 'sec-security', 'sec-economy', 'sec-accounts'].forEach(id => {
+      ['sec-profile', 'sec-appearance', 'sec-security', 'sec-notifications', 'sec-data', 'sec-battery', 'sec-economy', 'sec-accounts'].forEach(id => {
         document.getElementById(id).classList.toggle('hidden', id !== sectionId);
       });
       document.getElementById('settings-subview-title').textContent = SETTINGS_SECTION_TITLES[sectionId] || 'Настройки';
+      const bCount = document.getElementById('priv-blocked-count');
+      if (bCount) bCount.textContent = String(getBlockedSet().size);
+      const secStarsBig = document.getElementById('sec-stars-big');
+      if (secStarsBig) secStarsBig.textContent = `⭐ ${getMyStars()}`;
+      syncSettingsSwitchesUI();
     }
 
     function closeSettingsSection() {
@@ -2575,6 +2844,7 @@
       setAvatarShape(localStorage.getItem('mg_av_shape') || 'circle');
       setCardRadius(localStorage.getItem('mg_card_radius') || 'normal');
       applyAllScreenWallpapers();
+      applyRuntimePreferences();
 
       document.body.classList.remove('bubble-soft', 'bubble-square', 'bubble-neon');
       if (['soft', 'square', 'neon'].includes(bStyle)) document.body.classList.add('bubble-' + bStyle);
@@ -2641,7 +2911,7 @@
         : list.map(acc => {
             const isCurrent = (currentUser?.email || '').toLowerCase() === acc.email.toLowerCase();
             return `
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); padding:10px 12px; border-radius:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--tg-input); padding:10px 12px; border-radius:12px;">
                 <div style="min-width:0;">
                   <strong>@${escapeHtml(acc.username || acc.email.split('@')[0])}</strong>
                   <div class="chat-sub" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(acc.email)}</div>
@@ -2755,7 +3025,7 @@
     }
 
     function isSoundEnabled() { return localStorage.getItem('mg_sound') !== 'off'; }
-    function toggleSoundNotify() { localStorage.setItem('mg_sound', isSoundEnabled() ? 'off' : 'on'); updateSoundButtonUI(); }
+    function toggleSoundNotify() { localStorage.setItem('mg_sound', isSoundEnabled() ? 'off' : 'on'); updateSoundButtonUI(); applyRuntimePreferences(); }
     function updateSoundButtonUI() {
       const btn = document.getElementById('sound-toggle-btn');
       if (btn) btn.textContent = isSoundEnabled() ? '🔔 Звук: Вкл' : '🔕 Звук: Выкл';
@@ -2783,7 +3053,7 @@
       const lBtn = document.getElementById('link-preview-btn');
       if (lBtn) lBtn.textContent = localStorage.getItem('mg_link_preview') === 'off' ? '🔗 Ссылки: Текст' : '🔗 Ссылки: Вкл';
       const sBtn = document.getElementById('hide-saved-list-btn');
-      if (sBtn) sBtn.textContent = localStorage.getItem('mg_hide_saved_list') === 'on' ? '🔖 Показывать Избранное в списке: Выкл' : '🔖 Показывать Избранное в списке: Вкл';
+      if (sBtn) sBtn.textContent = localStorage.getItem('mg_hide_saved_list') === 'on' ? '🔖 Избранное в списке: Выкл' : '🔖 Избранное в списке: Вкл';
     }
 
     function updateHideOnlineButtonUI() {
@@ -2966,6 +3236,8 @@
       if (modBal) modBal.textContent = `⭐ ${stars}`;
       const menuStars = document.getElementById('menu-sub-stars');
       if (menuStars) menuStars.textContent = `${stars} ⭐`;
+      const secStarsBig = document.getElementById('sec-stars-big');
+      if (secStarsBig) secStarsBig.textContent = `⭐ ${stars}`;
     }
 
     async function addRatingPoints(userId, delta) {
@@ -3166,6 +3438,7 @@
 
     async function init() {
       applySavedTheme();
+      applyRuntimePreferences();
       updateSoundButtonUI();
       updatePrivacyTogglesUI();
       renderCustomTemplatesUI();
@@ -3782,6 +4055,8 @@
       await db.from('profiles').update({ blocked_ids: nextArr }).eq('id', currentUser.id);
       if (profilesCache[currentUser.id]) profilesCache[currentUser.id].blocked_ids = nextArr;
       renderBlockedUsersManageList();
+      const bCount = document.getElementById('priv-blocked-count');
+      if (bCount) bCount.textContent = String(blocked.size);
       showToast('Пользователь разблокирован');
     }
 
@@ -3807,6 +4082,7 @@
         const obj = JSON.parse(raw);
         Object.entries(obj).forEach(([k, v]) => { if (k.startsWith('mg_')) localStorage.setItem(k, String(v)); });
         applySavedTheme();
+        applyRuntimePreferences();
         renderCustomTemplatesUI();
         showToast('Настройки импортированы');
       } catch { showToast('Некорректный JSON'); }
@@ -3865,9 +4141,16 @@
       document.getElementById('username-check-hint').textContent = '';
       document.getElementById('edit-bio').value = me.bio || '';
       document.getElementById('profile-msg').textContent = '';
+
+      if (document.getElementById('priv-forward')) document.getElementById('priv-forward').value = localStorage.getItem('mg_priv_forward') || 'all';
+      if (document.getElementById('priv-calls')) document.getElementById('priv-calls').value = localStorage.getItem('mg_priv_calls') || 'all';
+      if (document.getElementById('priv-invites')) document.getElementById('priv-invites').value = localStorage.getItem('mg_priv_invites') || 'all';
+      if (document.getElementById('priv-autodelete')) document.getElementById('priv-autodelete').value = localStorage.getItem('mg_priv_autodelete') || 'off';
+
       updateSoundButtonUI();
       updateHideOnlineButtonUI();
       updatePrivacyTogglesUI();
+      syncSettingsSwitchesUI();
 
       const gifts = await loadGiftsForUser(currentUser.id);
       document.getElementById('my-gifts-count-badge').textContent = `🎁 ${gifts.length}`;
@@ -3994,7 +4277,7 @@
           const name = p?.username || 'Участник';
           const online = isUserOnline(row.user_id);
           const item = document.createElement('div');
-          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
+          item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--tg-input); padding:9px 12px; border-radius:12px; cursor:pointer;';
           item.innerHTML = `
             <div style="display:flex; align-items:center; gap:10px;">
               <div class="avatar ${frameClassFor(p)}" style="width:36px; height:36px; font-size:14px;">${avatarInnerHtml(p?.avatar_url, name)}</div>
@@ -4314,6 +4597,7 @@
       });
 
       updateTabUnreadBadges();
+      applyRuntimePreferences();
       renderChatList();
     }
 
